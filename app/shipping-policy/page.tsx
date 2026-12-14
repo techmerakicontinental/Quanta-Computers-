@@ -1,0 +1,1 @@
+export default function Shipping(){return <div className="shell"><div className="shophead"><div className="eyebrow">DELIVERY</div><h1>Shipping policy</h1><p className="sub">Delivery timelines, rates, serviceable pin codes, and carrier terms have not been configured. Shipping information must be confirmed by the business before launch.</p></div></div>}

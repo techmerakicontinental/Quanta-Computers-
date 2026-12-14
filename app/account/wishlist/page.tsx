@@ -1,0 +1,1 @@
+export default function Wishlist(){return <div className="shell"><div className="shophead"><h1>Wishlist</h1></div><div className="empty">Wishlists require a signed-in account and database connection.</div></div>}

@@ -1,0 +1,1 @@
+export default function SavedBuilds(){return <div className="shell"><div className="shophead"><h1>Saved PC builds</h1></div><div className="empty">Account synced build saving is not enabled yet. The builder can add selected parts to your local browser cart.</div></div>}

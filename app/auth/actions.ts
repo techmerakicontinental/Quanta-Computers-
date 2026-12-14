@@ -1,0 +1,6 @@
+'use server';
+import{z}from'zod';import{redirect}from'next/navigation';import{supabaseServer}from'@/lib/supabase/server';
+const credentials=z.object({email:z.string().email().max(254),password:z.string().min(8).max(128)});
+export async function signIn(form:FormData){const parsed=credentials.safeParse({email:form.get('email'),password:form.get('password')});if(!parsed.success)redirect('/login?error=invalid');const client=await supabaseServer();if(!client)redirect('/login?error=setup');const{error}=await client.auth.signInWithPassword(parsed.data);if(error)redirect('/login?error=credentials');redirect('/account')}
+export async function signUp(form:FormData){const parsed=credentials.extend({name:z.string().trim().min(1).max(100)}).safeParse({email:form.get('email'),password:form.get('password'),name:form.get('name')});if(!parsed.success)redirect('/register?error=invalid');const client=await supabaseServer();if(!client)redirect('/register?error=setup');const{error}=await client.auth.signUp({email:parsed.data.email,password:parsed.data.password,options:{data:{name:parsed.data.name}}});if(error)redirect('/register?error=signup');redirect('/login?registered=1')}
+export async function signOut(){const client=await supabaseServer();if(client)await client.auth.signOut();redirect('/')}

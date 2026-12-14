@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function NotFound(){return <div className="shell empty" style={{marginTop:60}}><h1>Product not found</h1><p>That product may have moved or is not in this catalog.</p><Link className="btn" href="/shop">Browse the shop</Link></div>}

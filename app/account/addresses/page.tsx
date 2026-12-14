@@ -1,0 +1,1 @@
+export default function Addresses(){return <div className="shell"><div className="shophead"><h1>Saved addresses</h1></div><div className="empty">Address management requires the customer database workflow.</div></div>}

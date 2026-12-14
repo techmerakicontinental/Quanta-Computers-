@@ -1,0 +1,1 @@
+export default function Terms(){return <div className="shell"><div className="shophead"><div className="eyebrow">LEGAL</div><h1>Terms of service</h1><p className="sub">Terms of sale, warranty, pricing, and account use must be approved by Quanta Computures before launch. This preview does not create a contract or accept orders.</p></div></div>}

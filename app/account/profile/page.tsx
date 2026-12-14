@@ -1,0 +1,1 @@
+export default function Profile(){return <div className="shell"><div className="shophead"><h1>Profile</h1></div><div className="empty">Profile editing requires the customer profile database workflow.</div></div>}

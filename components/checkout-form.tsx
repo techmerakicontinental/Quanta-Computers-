@@ -1,0 +1,100 @@
+'use client';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Script from 'next/script';
+import { createCheckout, verifyRazorpayPayment } from '@/app/checkout/actions';
+import { money } from '@/lib/catalog';
+import { useCart } from '@/store/cart';
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: {
+      key: string; amount: number; currency: string; name: string; description: string; order_id: string;
+      handler: (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => void;
+      modal: { ondismiss: () => void }; prefill: { name: string; contact: string }; theme: { color: string };
+    }) => { open: () => void };
+  }
+}
+
+export function CheckoutForm() {
+  const router = useRouter();
+  const items = useCart((s) => s.items);
+  const clear = useCart((s) => s.clear);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+
+  async function submit(form: FormData) {
+    setError('');
+    setBusy(true);
+    try {
+      const result = await createCheckout({
+        items: items.map(({ product, quantity }) => ({ productId: product.id, quantity })),
+        name: form.get('name'), phone: form.get('phone'), line1: form.get('line1'), line2: form.get('line2'),
+        city: form.get('city'), state: form.get('state'), postalCode: form.get('postalCode'), method: form.get('method'),
+      });
+      if ('error' in result) { setError(result.error); setBusy(false); return; }
+      if (result.method === 'COD') {
+        clear();
+        router.push(`/account/orders/${result.orderId}`);
+        return;
+      }
+      if (!window.Razorpay || !result.keyId || !result.providerOrderId) {
+        setError('Payment checkout could not be loaded. Your payment has not been confirmed.');
+        setBusy(false);
+        return;
+      }
+      const checkout = new window.Razorpay({
+        key: result.keyId, amount: result.amount, currency: 'INR', name: 'Quanta Computures',
+        description: 'PC hardware order', order_id: result.providerOrderId,
+        handler: async (response) => {
+          const verified = await verifyRazorpayPayment({ orderId: result.orderId, providerOrderId: response.razorpay_order_id, paymentId: response.razorpay_payment_id, signature: response.razorpay_signature });
+          if ('error' in verified) { setError(verified.error); setBusy(false); return; }
+          clear();
+          router.push(`/account/orders/${result.orderId}`);
+        },
+        modal: { ondismiss: () => setBusy(false) },
+        prefill: { name: String(form.get('name') ?? ''), contact: String(form.get('phone') ?? '') },
+        theme: { color: '#59a8ff' },
+      });
+      checkout.open();
+    } catch {
+      setError('Checkout could not be completed. Please try again.');
+      setBusy(false);
+    }
+  }
+
+  return <>
+    <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
+    <form action={submit} className="builder">
+      <div className="partlist">
+        <section className="filters">
+          <h2>Shipping details</h2>
+          <label>Recipient name<input className="search" name="name" autoComplete="name" minLength={2} maxLength={120} required /></label>
+          <label>Mobile number<input className="search" name="phone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" autoComplete="tel" required /></label>
+          <label>Address line 1<input className="search" name="line1" autoComplete="address-line1" minLength={5} maxLength={180} required /></label>
+          <label>Address line 2 (optional)<input className="search" name="line2" autoComplete="address-line2" maxLength={180} /></label>
+          <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+            <label>City<input className="search" name="city" autoComplete="address-level2" required /></label>
+            <label>State<input className="search" name="state" autoComplete="address-level1" required /></label>
+          </div>
+          <label>PIN code<input className="search" name="postalCode" inputMode="numeric" pattern="[0-9]{6}" autoComplete="postal-code" required /></label>
+        </section>
+        <section className="filters">
+          <h2>Payment method</h2>
+          <label><input type="radio" name="method" value="RAZORPAY" defaultChecked /> Pay online with Razorpay</label>
+          <label><input type="radio" name="method" value="COD" /> Cash on delivery</label>
+        </section>
+      </div>
+      <aside className="summary">
+        <h3>Order summary</h3>
+        {items.map((item) => <div className="sumrow" key={item.product.id}><span>{item.product.name} × {item.quantity}</span><strong>{money(item.product.price * item.quantity)}</strong></div>)}
+        <div className="sumrow"><span>Subtotal estimate</span><strong>{money(subtotal)}</strong></div>
+        <p className="spec">Shipping and final prices are recalculated from the database before order creation.</p>
+        {error && <p role="alert" className="spec" style={{ color: '#ff9292' }}>{error}</p>}
+        <button className="btn" type="submit" disabled={busy || !items.length} style={{ width: '100%', justifyContent: 'center', marginTop: 15, opacity: (busy || !items.length) ? 0.55 : 1 }}>{busy ? 'Processing…' : 'Place order'}</button>
+        {!items.length && <p className="spec">Your cart is empty.</p>}
+      </aside>
+    </form>
+  </>;
+}
