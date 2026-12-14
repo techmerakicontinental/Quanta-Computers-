@@ -33,7 +33,7 @@ export function CheckoutForm() {
         name: form.get('name'), phone: form.get('phone'), line1: form.get('line1'), line2: form.get('line2'),
         city: form.get('city'), state: form.get('state'), postalCode: form.get('postalCode'), method: form.get('method'),
       });
-      if ('error' in result) { setError(result.error); setBusy(false); return; }
+      if ('error' in result) { setError(result.error ?? "Checkout failed."); setBusy(false); return; }
       if (result.method === 'COD') {
         clear();
         router.push(`/account/orders/${result.orderId}`);
@@ -49,7 +49,7 @@ export function CheckoutForm() {
         description: 'PC hardware order', order_id: result.providerOrderId,
         handler: async (response) => {
           const verified = await verifyRazorpayPayment({ orderId: result.orderId, providerOrderId: response.razorpay_order_id, paymentId: response.razorpay_payment_id, signature: response.razorpay_signature });
-          if ('error' in verified) { setError(verified.error); setBusy(false); return; }
+          if ('error' in verified) { setError(verified.error ?? "Payment verification failed."); setBusy(false); return; }
           clear();
           router.push(`/account/orders/${result.orderId}`);
         },
