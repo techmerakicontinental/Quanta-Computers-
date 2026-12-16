@@ -26,7 +26,7 @@ export default async function AdminLogin({
   return (
     <section
       style={{
-        background: "#f3f7fb",
+        background: "var(--ice)",
         color: "#18384d",
         padding: "65px 20px",
         minHeight: "65vh",

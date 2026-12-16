@@ -91,7 +91,7 @@ export function CheckoutForm() {
         {items.map((item) => <div className="sumrow" key={item.product.id}><span>{item.product.name} × {item.quantity}</span><strong>{money(item.product.price * item.quantity)}</strong></div>)}
         <div className="sumrow"><span>Subtotal estimate</span><strong>{money(subtotal)}</strong></div>
         <p className="spec">Shipping and final prices are recalculated from the database before order creation.</p>
-        {error && <p role="alert" className="spec" style={{ color: '#ff9292' }}>{error}</p>}
+        {error && <p role="alert" className="spec" style={{ color: '#a12c32' }}>{error}</p>}
         <button className="btn" type="submit" disabled={busy || !items.length} style={{ width: '100%', justifyContent: 'center', marginTop: 15, opacity: (busy || !items.length) ? 0.55 : 1 }}>{busy ? 'Processing…' : 'Place order'}</button>
         {!items.length && <p className="spec">Your cart is empty.</p>}
       </aside>
