@@ -31,7 +31,7 @@ export function CheckoutForm() {
       const result = await createCheckout({
         items: items.map(({ product, quantity }) => ({ productId: product.id, quantity })),
         name: form.get('name'), phone: form.get('phone'), line1: form.get('line1'), line2: form.get('line2'),
-        city: form.get('city'), state: form.get('state'), postalCode: form.get('postalCode'), method: form.get('method'),
+        city: form.get('city'), state: form.get('state'), postalCode: form.get('postalCode'), method: form.get('method'), coupon: form.get('coupon'),
       });
       if ('error' in result) { setError(result.error ?? "Checkout failed."); setBusy(false); return; }
       if (result.method === 'COD') {
@@ -87,7 +87,7 @@ export function CheckoutForm() {
         </section>
       </div>
       <aside className="summary">
-        <h3>Order summary</h3>
+        <h3>Order summary</h3><label className="spec">Coupon code<input name="coupon" className="search" maxLength={40} placeholder="Optional coupon"/></label>
         {items.map((item) => <div className="sumrow" key={item.product.id}><span>{item.product.name} × {item.quantity}</span><strong>{money(item.product.price * item.quantity)}</strong></div>)}
         <div className="sumrow"><span>Subtotal estimate</span><strong>{money(subtotal)}</strong></div>
         <p className="spec">Shipping and final prices are recalculated from the database before order creation.</p>

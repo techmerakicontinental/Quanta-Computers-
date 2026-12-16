@@ -1,0 +1,2 @@
+import {prisma} from '@/lib/db';
+export async function getStoreSettings(){return (process.env.DATABASE_URL?await prisma.storeSettings.findUnique({where:{id:'store'}}):null)??{name:'Quanta Computures',email:'',phone:'',address:'',logoUrl:null,businessInfo:'',shippingCharge:499,freeShippingThreshold:50000,taxRate:0,gstNumber:'',codEnabled:true,orderNotifications:true,lowStockNotifications:true,emailNotifications:false};}

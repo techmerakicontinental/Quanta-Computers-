@@ -1,0 +1,1 @@
+const {spawnSync}=require('node:child_process');const r=spawnSync(process.execPath,['node_modules/eslint/bin/eslint.js','app','components','lib','store','middleware.ts'],{stdio:'inherit',env:{...process.env,ESLINT_USE_FLAT_CONFIG:'false'}});process.exit(r.status??1);
