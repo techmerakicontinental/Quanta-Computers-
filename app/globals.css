@@ -29,13 +29,19 @@ body{color:var(--ink)}
 
 /* Storefront glass surfaces. The opaque default also works without blur support. */
 body:where(:not(:has(.admin-app, .admin-login))) {
+  --brand-dark: #102a43;
+  --brand-teal: #00786f;
+  --ink: var(--brand-dark);
+  --blue: var(--brand-teal);
+  --purple: var(--brand-dark);
+  --ice: linear-gradient(110deg,#fff,#e3f7f3,#fff);
   --glass: #f9fcff;
   --glass-edge: 1px solid #ffffffed;
   --glass-shadow: inset 0 1px 1px white, 0 0 0 1px #81acc438, 0 12px 36px #27557d12;
   background:
-    radial-gradient(ellipse at 9% 19%, #c2edfa 0, transparent 46%),
-    radial-gradient(ellipse at 96% 48%, #d9dffc 0, transparent 47%),
-    radial-gradient(ellipse at 42% 100%, #d9f3ff, transparent 54%), #f4f9fe;
+    radial-gradient(ellipse at 9% 19%, #bdeee5 0, transparent 46%),
+    radial-gradient(ellipse at 96% 48%, #d6e4ef 0, transparent 47%),
+    radial-gradient(ellipse at 42% 100%, #d1f4eb, transparent 54%), #f6fafb;
   background-attachment: fixed;
 
   & > .nav, & :is(.card, .cat, .floatnote, .filters, .summary, .part, .banner, .configurator) {
@@ -67,14 +73,27 @@ body:where(:not(:has(.admin-app, .admin-login))) {
     flex-shrink: 0;
   }
   & .nav .iconlink + .iconlink { margin-left: -20px; }
-  & .navlinks { color: #254962; }
-  & .navlinks a:hover { color: #00699b; }
+  & > .topline { background:var(--brand-dark); color:#f4fffd; border-color:transparent; }
+  & .logo, & .logo b, & .navlinks, & .customer-links { color:var(--brand-dark); }
+  & .logo span { color:var(--brand-teal) !important; font-weight:600 !important; }
+  & .btn:not(.secondary), & .rig-checkout > button, & .customer-links b {
+    background:var(--brand-teal); color:white;
+  }
+  & .btn:not(.secondary):hover, & .rig-checkout > button:enabled:hover { background:var(--brand-dark); }
+  & :is(.btn.secondary,.iconbtn,.cat,.tag,.brand,.welcome-dialog button,.rig-power) {color:var(--brand-dark)}
+  & :is(.customer-links a:hover,.iconbtn[aria-pressed=true],.brand,.tag,.welcome-dialog button:hover) {color:var(--brand-teal)}
+  & .configurator {--cyan:var(--brand-teal);color:var(--brand-dark)}
+  & .configurator .rig-power {background:var(--ice);border-color:#a8d9d3;color:var(--brand-teal)}
+  & :is(.heroart,.detailvisual) {background:radial-gradient(ellipse at 50% 35%,#b8efe5,#edf9f6 65%,white)}
+  & .welcome-dialog {background:linear-gradient(140deg,#fff,#e8faf6)}
+  & :focus-visible {outline-color:var(--brand-teal)}
+  & .navlinks a:hover { color: var(--brand-teal); }
   & :is(.card,.cat,.nav .iconlink,.part):hover {
     background-color: #fff9;
-    border-color: #89cdea;
+    border-color: #70c5b9;
     box-shadow: 0 10px 28px #20639820;
   }
-  & .productvisual { background: radial-gradient(ellipse at center,#fff9,#c3e9fd55); }
+  & .productvisual { background: radial-gradient(ellipse at center,#fff9,#b3e5dc66); }
   & .summary { top: 106px; }
   & > .footer, & > .topline, & .configurator :is(.rig-header,.rig-inspector,.rig-picker,.rig-navigation) {
     background: var(--glass);
@@ -88,7 +107,7 @@ body:where(:not(:has(.admin-app, .admin-login))) {
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     body:where(:not(:has(.admin-app, .admin-login))) {
-      --glass: linear-gradient(125deg, #ffffffd9, #f6fbff88 68%, #ffffffb0);
+      --glass: linear-gradient(125deg, #ffffffd9, #f5fffc88 68%, #ffffffb0);
       --frost: blur(18px) saturate(145%);
     }
 }
