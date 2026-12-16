@@ -123,3 +123,45 @@ body:where(:not(:has(.admin-app, .admin-login))) {
     gap:5px; font-size:12px; padding:6px 0 2px;
   }
 }
+.customer-links,.customer-links a {display:flex;align-items:center}
+.customer-links {gap:18px;font-size:13px;white-space:nowrap;color:#254962}
+.customer-links a {gap:5px;padding:8px 0}
+.customer-links a:hover {color:#00699b}
+.customer-links b {background:#00699b;color:white;border-radius:16px;padding:3px 6px;font-size:10px}
+.nav .search {min-width:0;flex-shrink:2}
+.nav .navlinks {white-space:nowrap}
+.welcome-dialog {
+  margin:auto;width:min(420px,92vw);padding:36px;border:1px solid white;border-radius:24px;
+  background:linear-gradient(140deg,#fff,#edf8fffa);color:#172d40;
+  box-shadow:0 24px 90px #0e324e45;text-align:center;
+}
+.welcome-dialog::backdrop {background:#102e4859;backdrop-filter:blur(7px)}
+.welcome-dialog h2 {font-size:29px;letter-spacing:-1px;margin:22px 0 12px}
+.welcome-dialog p {font-size:15px;line-height:1.6;color:#486277;margin-bottom:24px}
+.welcome-dialog .btn {display:flex;justify-content:center;margin:10px 0}
+.welcome-dialog button {cursor:pointer;background:transparent;border:none;color:#17577b;padding:9px}
+.welcome-dialog button:first-child {position:absolute;top:8px;right:8px}
+.welcome-dialog button:last-child {margin-top:6px;text-decoration:underline;text-underline-offset:4px}
+body:has(.welcome-dialog[open]) {overflow:hidden}
+.profile-form {max-width:620px;margin-bottom:18px;padding:24px}
+.profile-form .search {width:100%;display:block;margin-top:6px}
+.profile-form h3 {margin:24px 0 12px}
+.profile-form label {display:block;margin-bottom:16px}
+@media(max-width:1080px) {
+  body .nav .search {display:none}
+  body .nav .customer-links {margin-left:auto}
+}
+@media(max-width:890px) {
+  body:where(:not(:has(.admin-app, .admin-login))) > .nav {flex-wrap:wrap;height:auto;gap:6px;padding:10px 14px}
+  body .nav .navlinks {display:flex;order:1;flex:1 0 100%;justify-content:space-between;font-size:13px;gap:5px;padding:6px 0}
+}
+@media(max-width:570px) {
+  .customer-links {gap:12px;font-size:11px}
+  .customer-links a {flex-direction:column;position:relative;gap:3px}
+  .customer-links b {position:absolute;top:0;right:0;padding:2px 4px}
+  body .nav .logo {font-size:15px}
+  body .nav .logo span {display:block;font-size:11px;letter-spacing:0}
+}
+@media(max-width:355px) {
+  .customer-links {gap:7px;font-size:10px}
+}
