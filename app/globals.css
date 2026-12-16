@@ -73,7 +73,7 @@ body:where(:not(:has(.admin-app, .admin-login))) {
     flex-shrink: 0;
   }
   & .nav .iconlink + .iconlink { margin-left: -20px; }
-  & > .topline { background:var(--brand-dark); color:#f4fffd; border-color:transparent; }
+  & > div.topline { background:var(--brand-dark); color:#f4fffd; border-color:transparent; }
   & .logo, & .logo b, & .navlinks, & .customer-links { color:var(--brand-dark); }
   & .logo span { color:var(--brand-teal) !important; font-weight:600 !important; }
   & .btn:not(.secondary), & .rig-checkout > button, & .customer-links b {
@@ -95,7 +95,7 @@ body:where(:not(:has(.admin-app, .admin-login))) {
   }
   & .productvisual { background: radial-gradient(ellipse at center,#fff9,#b3e5dc66); }
   & .summary { top: 106px; }
-  & > .footer, & > .topline, & .configurator :is(.rig-header,.rig-inspector,.rig-picker,.rig-navigation) {
+  & > .footer, & .configurator :is(.rig-header,.rig-inspector,.rig-picker,.rig-navigation) {
     background: var(--glass);
     -webkit-backdrop-filter: var(--frost);
     backdrop-filter: var(--frost);
