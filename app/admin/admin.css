@@ -9,8 +9,10 @@
 .admin-sidebar {
   width: 235px;
   flex-shrink: 0;
-  background: #ffffff;
-  border-right: 1px solid #cedfeb;
+  background: #101c30;
+  color-scheme: dark;
+  color: #f5f9ff;
+  border-right: 1px solid #263950;
   padding: 30px 18px;
   position: sticky;
   top: 0;
@@ -23,24 +25,24 @@
   gap: 13px;
   font-size: 32px;
   font-weight: 800;
-  color: #087fae;
+  color: #64ceff;
 }
 .admin-brand > span {
   font-size: 17px;
   letter-spacing: 0.06em;
-  color: #172d40;
+  color: #ffffff;
 }
 .admin-brand small {
   display: block;
   font-size: 8px;
-  color: #49657c;
+  color: #98aec6;
   letter-spacing: 0.1em;
   margin-top: 6px;
 }
 .admin-nav-label {
   font-size: 9px;
   letter-spacing: 0.14em;
-  color: #49657c;
+  color: #98aec6;
   margin: 35px 12px 15px;
 }
 .admin-sidebar nav {
@@ -54,17 +56,25 @@
   gap: 12px;
   padding: 11px 13px;
   border-radius: 7px;
-  color: #49657c;
+  color: #cfdded;
   font-size: 12px;
 }
+.admin-sidebar :focus-visible {
+  outline: 2px solid #64ceff;
+  outline-offset: -2px;
+}
+.admin-sidebar form button:hover,
 .admin-sidebar nav a:hover {
-  background: #edf6fc;
-  color: #172d40;
+  background: #20344e;
+  color: #ffffff;
 }
 .admin-sidebar nav a.active {
-  background: linear-gradient(90deg,#d9f1ff,#eef7fc);
-  color: #005e91;
-  border-left: 2px solid #64aaff;
+  background: linear-gradient(100deg, #154a74, #20395e);
+  color: #ffffff;
+  box-shadow: inset 3px 0 #64ceff;
+}
+.admin-sidebar nav a.active svg {
+  color: #79d7ff;
 }
 .admin-sidebar form {
   margin-top: 25px;
@@ -76,7 +86,7 @@
 .admin-store {
   display: block;
   margin: 18px 13px;
-  color: #036998;
+  color: #79d7ff;
   font-size: 11px;
 }
 .admin-body {
@@ -574,4 +584,4 @@ body:has(.admin-app) .footer {
   }
 }
 
-.admin-header{background:var(--ice)}.admin-panel,.admin-stat,.admin-form,.admin-table-wrap,.admin-profile>div{box-shadow:var(--lift)}.admin-sidebar form button:hover{color:white}.admin-app .admin-link-button{color:white}.admin-app .admin-sidebar nav a.active{border-left-color:var(--blue)}
+.admin-header{background:var(--ice)}.admin-panel,.admin-stat,.admin-form,.admin-table-wrap,.admin-profile>div{box-shadow:var(--lift)}.admin-app .admin-link-button{color:white}
