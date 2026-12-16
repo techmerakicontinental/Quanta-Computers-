@@ -24,18 +24,38 @@ export function CustomerLinks() {
     const dialog = modal.current;
     if (favorites || !dialog || /^\/(admin|login|register|auth|account|checkout|cart)(\/|$)/.test(path)) return;
     try {
-      if (localStorage.getItem("quanta-welcome")) return;
+      if (sessionStorage.getItem("quanta-welcome")) return;
       dialog.showModal();
-      localStorage.setItem("quanta-welcome", "seen");
+      sessionStorage.setItem("quanta-welcome", "seen");
     } catch { /* Browsing still works when storage is disabled. */ }
+
+  }, [favorites, path]);
+  const syncing = useRef(false);
+  const [syncFailed, setSyncFailed] = useState(false);
+  useEffect(() => {
+    if (!favorites || syncing.current || path.startsWith("/admin")) return;
+    let id: string | null;
+    try { id = sessionStorage.getItem("quanta-pending-heart"); } catch { return; }
+    if (!id) return;
+    if (favorites.includes(id)) {
+      sessionStorage.removeItem("quanta-pending-heart");
+      return;
+    }
+    syncing.current = true;
+    setFavorite(id, true).then(ok => {
+      if (ok) sessionStorage.removeItem("quanta-pending-heart");
+      if (!ok) sessionStorage.removeItem("quanta-pending-heart");
+      setSyncFailed(!ok);
+    }).catch(() => setSyncFailed(true)).finally(() => { syncing.current = false; });
   }, [favorites, path]);
   const close = () => modal.current?.close();
   return <>
     <div className="customer-links">
       <Link href={favorites ? "/account/profile" : "/login"}><UserRound size={17}/>{favorites ? "My Profile" : "Sign in"}</Link>
-      <Link href="/account/wishlist"><Heart size={17}/>Wishlist{favorites?.length ? <b>{favorites.length}</b> : null}</Link>
+      <Link href={favorites ? "/account/wishlist" : "/login?next=wishlist"}><Heart size={17}/>Wishlist{favorites?.length ? <b>{favorites.length}</b> : null}</Link>
       <Link href="/cart"><ShoppingBag size={17}/>Cart{ready && count > 0 && <b>{count}</b>}</Link>
     </div>
+    {syncFailed && <span role="alert">Could not save that item. Try again from the shop.</span>}
     {!favorites && <dialog ref={modal} aria-labelledby="welcome-title" className="welcome-dialog">
       <button aria-label="Close" onClick={close}><X size={18}/></button>
       <div className="eyebrow">QUANTA COMPUTURES</div>
@@ -59,7 +79,11 @@ export function FavoriteButton({ id, label = false }: { id: string; label?: bool
       aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}
       className={label ? "btn secondary" : "iconbtn"}
       onClick={() => {
-        if (!favorites) return router.push("/login");
+        if (!favorites) {
+          try { sessionStorage.setItem("quanta-pending-heart", id); }
+          catch { setError(true); return; }
+          return router.push("/login?next=wishlist&save=1");
+        }
         start(async () => {
           try { setError(!await setFavorite(id, !saved)); }
           catch { setError(true); }

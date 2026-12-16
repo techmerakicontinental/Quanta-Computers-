@@ -16,7 +16,7 @@ declare global {
   }
 }
 
-export function CheckoutForm() {
+export function CheckoutForm({defaults}: {defaults: Record<string,string | null>}) {
   const router = useRouter();
   const items = useCart((s) => s.items);
   const clear = useCart((s) => s.clear);
@@ -70,15 +70,15 @@ export function CheckoutForm() {
       <div className="partlist">
         <section className="filters">
           <h2>Shipping details</h2>
-          <label>Recipient name<input className="search" name="name" autoComplete="name" minLength={2} maxLength={120} required /></label>
-          <label>Mobile number<input className="search" name="phone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" autoComplete="tel" required /></label>
-          <label>Address line 1<input className="search" name="line1" autoComplete="address-line1" minLength={5} maxLength={180} required /></label>
-          <label>Address line 2 (optional)<input className="search" name="line2" autoComplete="address-line2" maxLength={180} /></label>
+          <label>Recipient name<input className="search" name="name" defaultValue={defaults.name ?? ""} autoComplete="name" minLength={2} maxLength={120} required /></label>
+          <label>Mobile number<input className="search" name="phone" defaultValue={defaults.phone ?? ""} type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" autoComplete="tel" required /></label>
+          <label>Address line 1<input className="search" name="line1" defaultValue={defaults.line1 ?? ""} autoComplete="address-line1" minLength={5} maxLength={180} required /></label>
+          <label>Address line 2 (optional)<input className="search" name="line2" defaultValue={defaults.line2 ?? ""} autoComplete="address-line2" maxLength={180} /></label>
           <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
-            <label>City<input className="search" name="city" autoComplete="address-level2" required /></label>
-            <label>State<input className="search" name="state" autoComplete="address-level1" required /></label>
+            <label>City<input className="search" name="city" defaultValue={defaults.city ?? ""} autoComplete="address-level2" required /></label>
+            <label>State<input className="search" name="state" defaultValue={defaults.state ?? ""} autoComplete="address-level1" required /></label>
           </div>
-          <label>PIN code<input className="search" name="postalCode" inputMode="numeric" pattern="[0-9]{6}" autoComplete="postal-code" required /></label>
+          <label>PIN code<input className="search" name="postalCode" defaultValue={defaults.postalCode ?? ""} inputMode="numeric" pattern="[0-9]{6}" autoComplete="postal-code" required /></label>
         </section>
         <section className="filters">
           <h2>Payment method</h2>

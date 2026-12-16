@@ -1,1 +1,22 @@
-import type{Metadata}from'next';import Link from'next/link';import{CheckoutForm}from'@/components/checkout-form';export const metadata:Metadata={title:'Checkout'};export default function Checkout(){return <div className="shell"><div className="shophead"><div className="eyebrow">CHECKOUT</div><h1>Delivery & payment</h1><p className="sub">Sign in before checkout. Product prices and inventory are rechecked on the server. COD and Razorpay require configured database and account credentials.</p><Link href="/login" className="textblue">Sign in to your account</Link></div><CheckoutForm/></div>}
+import { customer } from "@/lib/customer";
+import { prisma } from "@/lib/db";
+import { CheckoutForm } from "@/components/checkout-form";
+import { redirect } from "next/navigation";
+
+export const metadata = { title: "Checkout" };
+export default async function Checkout() {
+  const user = await customer();
+  if (!user) redirect("/login?next=checkout");
+  const address = await prisma.address.findFirst({
+    where: { userId: user.id, isDefault: true },
+    select: { line1: true, line2: true, city: true, state: true, postalCode: true },
+  });
+  return <div className="shell">
+    <div className="shophead">
+      <div className="eyebrow">CHECKOUT</div>
+      <h1>Delivery & payment</h1>
+      <p className="sub">Check your delivery details before placing your order.</p>
+    </div>
+    <CheckoutForm defaults={{...address, name: user.name, phone: user.profile?.phone ?? null}}/>
+  </div>;
+}
