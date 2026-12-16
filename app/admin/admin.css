@@ -617,3 +617,47 @@ body:has(.product-dialog[open]) { overflow:hidden; }
   .product-dialog .admin-form { padding:12px; }
   .product-dialog fieldset,.product-dialog input,.product-dialog textarea { min-width:0; max-width:100%; }
 }
+.directory {container-type:inline-size}
+.directory-bar,.directory-actions,.directory-name,.directory button,.directory-row a,.directory label.directory-active {
+  display:flex;align-items:center;gap:8px;
+}
+.directory-bar {flex-wrap:wrap;gap:12px;color:#49657c}
+.directory-bar > button {margin-left:auto}
+.directory label.directory-search {position:relative;flex:0 1 350px}
+.directory-search svg {position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+.directory-search input {width:100%;padding-left:38px;min-width:0}
+.directory-list {background:white;border:1px solid #cedfeb;border-radius:14px;overflow:hidden;margin-top:18px;box-shadow:var(--lift)}
+.directory-list p {padding:30px;text-align:center}
+.directory-row {display:grid;grid-template-columns:1.3fr 1fr 90px 80px 155px;gap:16px;align-items:center;padding:13px 20px;border-bottom:1px solid #e7eff6}
+.directory-row:not(:has(> :nth-child(5))) {grid-template-columns:1.3fr 1fr 80px 155px}
+.directory-row:last-child {border:none}
+.directory-row:hover {background:#f6fbff}
+.directory-row > * {min-width:0}
+.directory-head,.directory-head:hover {background:#edf6fc;color:#49657c;text-transform:uppercase;font-size:10px;font-weight:600;letter-spacing:.08em}
+.directory-icon {flex:none;width:38px;height:38px;border-radius:10px;background:#e7f5ff;color:#036998;font-weight:650;display:grid;place-items:center;overflow:hidden}
+.directory-icon img {object-fit:contain;background:white}
+.directory-name {gap:12px;overflow-wrap:anywhere}
+.directory-name small {display:block;margin-top:4px;color:#526c80}
+.directory-sub {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:#49657c}
+.directory .admin-badge {justify-self:start}
+.directory a {color:#00679d}
+.directory-actions button {background:white;color:#14537c;padding:7px 9px;gap:5px}
+.directory-actions button:hover {background:#e7f5ff}
+.directory-delete button {background:#fff0f1;color:#a32945;border-color:#fecdd3;margin-top:18px}
+.directory-delete button:hover {background:#fee2e2}
+.directory .product-dialog {width:min(640px,94vw)}
+@container (max-width:780px) {
+ .directory-row,.directory-row:not(:has(> :nth-child(5))) {grid-template-columns:1fr auto;gap:10px;padding:15px}
+ .directory-head,.directory-sub {display:none}
+ .directory-row a {grid-column:1}
+ .directory-row a:before {content:"Products"}
+ .directory-actions {grid-column:2}
+ .directory .admin-badge {justify-self:end}
+ .directory label.directory-search {flex-basis:100%}
+}
+@container (max-width:420px) {
+ .directory-name {grid-column:1/-1}
+ .directory-row a {grid-row:2}
+ .directory-actions {grid-column:1/-1}
+ .directory-bar > span {display:none}
+}

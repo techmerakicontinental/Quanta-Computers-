@@ -7,11 +7,12 @@ export type ActionResult = {
   redirect?: string;
 };
 export function ActionForm({
-  action, returnTo,
+  action, returnTo, onSuccess,
   children,
   confirm,
   className,
 }: {
+  onSuccess?: () => void;
   returnTo?: string;
   action: (form: FormData) => Promise<ActionResult>;
   children: React.ReactNode;
@@ -33,7 +34,7 @@ export function ActionForm({
           setMessage(r.error ?? r.success ?? "Saved");
           if (r.redirect && returnTo) router.replace(returnTo, { scroll: false });
           else if (r.redirect) router.push(r.redirect);
-          if (!r.error) router.refresh();
+          if (!r.error) { router.refresh(); onSuccess?.(); }
         } catch {
           setMessage("Unable to save. Check your session and try again.");
         } finally {
@@ -68,16 +69,16 @@ export function ImageUploader({
   return (
     <div>
       <label>
-        Image URLs (one per line, first image is primary)
+        {multiple ? "Image URLs (one per line, first image is primary)" : "Image URL (optional)"}
         <textarea
           name={name}
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="https://example.com/product-front.webp" rows={3}
+          placeholder="https://example.com/image.webp" rows={multiple ? 3 : 1}
         />
       </label>
       <label>
-        Upload images
+        {multiple ? "Upload images" : "Upload image"}
         <input
           type="file"
           accept="image/jpeg,image/png,image/webp"

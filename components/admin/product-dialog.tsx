@@ -3,9 +3,10 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
 
-export function ProductDialog({ title, back, children }: {
+export function ProductDialog({ title, back, children, onDismiss }: {
   title: string;
-  back: string;
+  back?: string;
+  onDismiss?: () => void;
   children: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -16,7 +17,8 @@ export function ProductDialog({ title, back, children }: {
     return () => el.close();
   }, []);
   function close() {
-    router.replace(back, { scroll: false });
+    if (onDismiss) onDismiss();
+    else if (back) router.replace(back, { scroll: false });
   }
   return (
     <dialog ref={dialog} className="product-dialog" aria-label={title}

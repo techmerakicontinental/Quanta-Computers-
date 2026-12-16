@@ -8,7 +8,9 @@ export function productSlug(name: string) {
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 120).replace(/^-|-$/g, "");
 }
 
-export function ProductName({ initialName = "", initialSlug }: {
+export function ProductName({ initialName = "", initialSlug, label = "Product name", example = "AMD Ryzen 7 7800X3D" }: {
+  label?: string;
+  example?: string;
   initialName?: string;
   initialSlug?: string;
 }) {
@@ -16,8 +18,8 @@ export function ProductName({ initialName = "", initialSlug }: {
   const [slug, setSlug] = useState(initialSlug ?? "");
   const [manual, setManual] = useState(Boolean(initialSlug));
   return <>
-    <label>Product name
-      <input name="name" required placeholder="AMD Ryzen 7 7800X3D" value={name}
+    <label>{label}
+      <input name="name" required placeholder={example} value={name}
         onChange={e => {
           setName(e.target.value);
           if (!manual) setSlug(productSlug(e.target.value));
@@ -26,7 +28,7 @@ export function ProductName({ initialName = "", initialSlug }: {
     <label>Slug
       <input name="slug" required maxLength={120} pattern="[a-z0-9]+(-[a-z0-9]+)*"
         title="Use lowercase letters, numbers and single hyphens"
-        placeholder="amd-ryzen-7-7800x3d" value={slug}
+        placeholder={productSlug(example)} value={slug}
         onChange={e => {
           setSlug(e.target.value);
           setManual(Boolean(e.target.value));

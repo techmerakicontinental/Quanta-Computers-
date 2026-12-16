@@ -1,10 +1,9 @@
+import { CatalogDirectory } from "./catalog-directory";
 import {requireAdmin} from "@/lib/admin/auth";
 import {RoleForm} from "./role-form";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import {
-  saveTaxonomy,
-  deleteTaxonomy,
   saveCoupon,
   deleteMarketing,
   saveBanner,
@@ -32,104 +31,9 @@ export async function Taxonomies({ kind }: { kind: "categories" | "brands" }) {
           include: { _count: { select: { products: true } } },
           orderBy: { name: "asc" },
         });
-  return (
-    <>
-      <p>
-        Existing products must be reassigned before a category or brand can be
-        deleted.
-      </p>
-      <div className="admin-grid">
-        {[null, ...rows].map((r) => (
-          <div key={r?.id ?? "new"}>
-            <ActionForm action={saveTaxonomy}>
-              <h2>{r?.name ?? "Add " + kind.slice(0, -1)}</h2>
-              <input type="hidden" name="kind" value={kind} />
-              <input type="hidden" name="id" value={r?.id ?? ""} />
-              <Field name="name" value={r?.name} required />
-              <Field name="slug" value={r?.slug} required />
-              <label>
-                Description
-                <textarea
-                  name="description"
-                  defaultValue={r?.description ?? ""}
-                />
-              </label>
-              <ImageUploader
-                name="imageUrl"
-                initial={r?.imageUrl ?? ""}
-                multiple={false}
-              />
-              {kind === "categories" && (
-                <>
-                  <Toggle
-                    name="active"
-                    label="Active"
-                    checked={r && "active" in r ? Boolean(r.active) : true}
-                  />
-                  <label>
-                    PC builder component type
-                    <select
-                      name="componentKey"
-                      defaultValue={
-                        r && "componentKey" in r
-                          ? String(r.componentKey ?? "")
-                          : ""
-                      }
-                    >
-                      <option value="">Not a builder component</option>
-                      {[
-                        "CPU",
-                        "Motherboard",
-                        "GPU",
-                        "RAM",
-                        "Storage",
-                        "PSU",
-                        "Case",
-                        "Cooler",
-                        "Fans",
-                        "OS",
-                        "Monitor",
-                        "Keyboard",
-                        "Mouse",
-                        "Headset",
-                        "Prebuilt",
-                      ].map((c) => (
-                        <option key={c}>{c}</option>
-                      ))}
-                    </select>
-                  </label>
-                </>
-              )}
-              <button>Save</button>
-              {r && (
-                <Link
-                  href={
-                    "/admin/products?" +
-                    (kind === "categories" ? "category" : "brand") +
-                    "=" +
-                    r.id
-                  }
-                >
-                  {r._count.products} products →
-                </Link>
-              )}
-            </ActionForm>
-            {r && (
-              <ActionForm
-                action={deleteTaxonomy}
-                confirm="Delete this record? This cannot be undone."
-              >
-                <input name="kind" type="hidden" value={kind} />
-                <input name="id" type="hidden" value={r.id} />
-                <button>Delete {kind.slice(0, -1)}</button>
-              </ActionForm>
-            )}
-          </div>
-        ))}
-      </div>
-    </>
-  );
+  return <CatalogDirectory key={kind} kind={kind} rows={rows} />;
 }
+
 export async function Coupons() {
   const rows = await prisma.coupon.findMany({
     include: { orders: { select: { id: true, orderNumber: true } } },
