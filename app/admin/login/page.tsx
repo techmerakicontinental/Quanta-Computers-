@@ -24,7 +24,7 @@ export default async function AdminLogin({
     redirect("/admin");
   const { error } = await searchParams;
   return (
-    <section
+    <section className="admin-login"
       style={{
         background: "var(--ice)",
         color: "#18384d",
