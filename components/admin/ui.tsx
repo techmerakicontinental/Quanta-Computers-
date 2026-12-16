@@ -126,13 +126,13 @@ export function AnalyticsChart({
   );
 }
 export function Field({
-  name,
+  name, placeholder,
   label,
   value,
   type = "text",
   required = false,
 }: {
-  name: string;
+  name: string; placeholder?: string;
   label?: string;
   value?: string | number;
   type?: string;
@@ -144,7 +144,7 @@ export function Field({
       <input
         name={name}
         type={type}
-        defaultValue={value}
+        placeholder={placeholder} defaultValue={value}
         required={required}
         step={type === "number" ? "0.01" : undefined}
       />

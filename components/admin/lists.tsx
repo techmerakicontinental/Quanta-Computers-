@@ -1,3 +1,5 @@
+import { ProductEditor } from "./product-editor";
+import { ProductDialog } from "./product-dialog";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { paging, orderWhere, type Query } from "@/lib/admin/data";
@@ -11,6 +13,18 @@ import {
   moderateReview,
 } from "@/lib/admin/actions";
 export async function Products({ q }: { q: Query }) {
+  const params = new URLSearchParams();
+  for (const key of ["q","category","brand","stock","sort","page"]) {
+    const value = q[key];
+    if (typeof value === "string") params.set(key, value);
+  }
+  const back = "/admin/products" + (params.size ? "?" + params : "");
+  function popup(id: string, mode = "edit") {
+    const query = new URLSearchParams(params);
+    query.set("product", id);
+    query.set("mode", mode);
+    return "/admin/products?" + query;
+  }
   const { page, skip, take } = paging(q);
   const where = {
     ...(q.q
@@ -52,9 +66,14 @@ export async function Products({ q }: { q: Query }) {
   ]);
   return (
     <>
+      {typeof q.product === "string" && q.product && (
+        <ProductDialog back={back} title={q.product === "new" ? "Add product" : q.mode === "view" ? "View product" : "Edit product"}>
+          <ProductEditor key={q.product} id={q.product} view={q.mode === "view"} returnTo={back} />
+        </ProductDialog>
+      )}
       <div className="admin-page-heading">
         <p>{total} products in your catalog</p>
-        <Link className="admin-link-button" href="/admin/products/new">
+        <Link className="admin-link-button" scroll={false} href={popup("new")}>
           + Add product
         </Link>
       </div>
@@ -139,8 +158,8 @@ export async function Products({ q }: { q: Query }) {
                 </td>
                 <td>{p.createdAt.toLocaleDateString("en-IN")}</td>
                 <td>
-                  <Link href={"/admin/products/" + p.id}>Edit</Link> ·{" "}
-                  <Link href={"/product/" + p.slug}>View</Link>
+                  <Link scroll={false} href={popup(p.id)}>Edit</Link> ·{" "}
+                  <Link scroll={false} href={popup(p.id,"view")}>View</Link>
                 </td>
               </tr>
             ))}

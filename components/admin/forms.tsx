@@ -7,11 +7,12 @@ export type ActionResult = {
   redirect?: string;
 };
 export function ActionForm({
-  action,
+  action, returnTo,
   children,
   confirm,
   className,
 }: {
+  returnTo?: string;
   action: (form: FormData) => Promise<ActionResult>;
   children: React.ReactNode;
   confirm?: string;
@@ -30,7 +31,8 @@ export function ActionForm({
         try {
           const r = await action(data);
           setMessage(r.error ?? r.success ?? "Saved");
-          if (r.redirect) router.push(r.redirect);
+          if (r.redirect && returnTo) router.replace(returnTo, { scroll: false });
+          else if (r.redirect) router.push(r.redirect);
           if (!r.error) router.refresh();
         } catch {
           setMessage("Unable to save. Check your session and try again.");
@@ -71,7 +73,7 @@ export function ImageUploader({
           name={name}
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          rows={3}
+          placeholder="https://example.com/product-front.webp" rows={3}
         />
       </label>
       <label>
