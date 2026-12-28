@@ -1,14 +1,14 @@
 "use client";
 import { useState, useRef } from "react";
 import { Gamepad2, PenTool, Code2, BarChart3, Cpu, Server, X } from "lucide-react";
-import { budgets, purposes, timings } from "@/lib/inquiry";
+import { inquiryEmail, budgets, purposes, timings } from "@/lib/inquiry";
 import { mobile } from "@/lib/registration";
 import { sendInquiry } from "@/app/inquiry";
 import "./inquiry.css";
 
 const icons = [Gamepad2, PenTool, Code2, BarChart3, Cpu, Server];
 
-export function InquiryFlow({name="",phone=""}:{name?:string;phone?:string}) {
+export function InquiryFlow({name="",phone="",email=""}:{email?:string;name?:string;phone?:string}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [purpose,setPurpose] = useState("");
   const [step,setStep] = useState(1);
@@ -16,6 +16,7 @@ export function InquiryFlow({name="",phone=""}:{name?:string;phone?:string}) {
   const [amount,setAmount] = useState("");
   const [timing,setTiming] = useState("");
   const [contact,setContact] = useState(name);
+  const [address,setAddress] = useState(email);
   const [number,setNumber] = useState(phone);
   const [error,setError] = useState("");
   const [busy,setBusy] = useState(false);
@@ -32,10 +33,11 @@ export function InquiryFlow({name="",phone=""}:{name?:string;phone?:string}) {
     if (step===1) return move(2);
     if (!timing) return setError("Choose when you plan to buy.");
     if (!/\p{L}/u.test(contact)) return setError("Enter your name.");
+    if (!inquiryEmail.safeParse(address).success) return setError("Enter a valid email address.");
     if (!mobile.safeParse(number).success) return setError("Enter a valid 10-digit Indian mobile number.");
     setBusy(true);
     try {
-      const message=await sendInquiry({purpose,budget,amount,timing,name:contact,phone:number});
+      const message=await sendInquiry({purpose,budget,amount,timing,name:contact,email:address,phone:number});
       if (message) setError(message);
       else move(3);
     } catch {setError("Connection interrupted. Please check your connection.");}
@@ -56,7 +58,7 @@ export function InquiryFlow({name="",phone=""}:{name?:string;phone?:string}) {
       <button type="button" className="quote-close" aria-label="Close inquiry" disabled={busy} onClick={()=>dialog.current?.close()}><X size={20}/></button>
       {step===3 ? <div role="status"><h2 id="quote-title">Inquiry received</h2><p>We saved your request for {purpose}. Our team can now contact you about your build.</p>
         <button className="btn" onClick={()=>dialog.current?.close()}>Done</button></div> :
-      <form onSubmit={e=>{e.preventDefault();void submit()}} onChange={()=>setError("")}>
+      <form noValidate onSubmit={e=>{e.preventDefault();void submit()}} onChange={()=>setError("")}>
         <b>STEP {step} OF 2 · {purpose}</b>
         <progress value={step} max={2} aria-label="Inquiry progress"/>
         <h2 id="quote-title">{step===1?"What’s your budget?":"When do you plan to buy?"}</h2>
@@ -70,6 +72,7 @@ export function InquiryFlow({name="",phone=""}:{name?:string;phone?:string}) {
           {step===2 && <>
             <p>Budget · {budget===budgets[4]?"₹"+Number(amount).toLocaleString("en-IN"):budget}</p>
             <label>Your name<input autoComplete="name" maxLength={100} placeholder="Full name" value={contact} onChange={e=>setContact(e.target.value)}/></label>
+            <label>Email address<input type="email" required autoComplete="email" placeholder="you@example.com" value={address} maxLength={254} onChange={e=>setAddress(e.target.value)}/></label>
             <label>Mobile number<input type="tel" autoComplete="tel" placeholder="98765 43210" value={number} maxLength={20} onChange={e=>setNumber(e.target.value)}/></label>
             <small>We’ll use these details to contact you about this inquiry.</small>
           </>}

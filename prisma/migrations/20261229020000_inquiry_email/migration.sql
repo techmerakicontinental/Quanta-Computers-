@@ -1,0 +1,1 @@
+ALTER TABLE "PcInquiry" ADD COLUMN "email" TEXT;

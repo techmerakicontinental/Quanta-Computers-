@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 
 export async function sendInquiry(input: unknown) {
   const parsed = inquiry.safeParse(input);
-  if (!parsed.success) return "Check your name, mobile number and selections.";
+  if (!parsed.success) return "Check your name, email, mobile number and selections.";
   const data = parsed.data;
   try {
     const saved = await prisma.$transaction(async tx => {

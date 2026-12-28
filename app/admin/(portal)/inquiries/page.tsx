@@ -27,12 +27,12 @@ export default async function Inquiries({searchParams}:{searchParams:Promise<{pa
     <nav>{["All",...statuses].map(s=><Link key={s} href={"/admin/inquiries?status="+s} aria-current={(status??"All")===s?"page":undefined}>{s}</Link>)}</nav>
     {!rows.length && <p>No PC inquiries in this view.</p>}
     {rows.slice(0,20).map(r=><article key={r.id}>
-      <div><strong>{r.name}</strong><br/><a href={"tel:+91"+r.phone}>+91 {r.phone}</a></div>
+      <div><strong>{r.name}</strong><br/><a href={"tel:+91"+r.phone}>+91 {r.phone}</a><br/>{r.email ? <a href={"mailto:"+r.email}>{r.email}</a> : <small>Email not provided</small>}</div>
       <div><strong>{r.purpose}</strong><br/>{r.budget} · {r.timing}<br/>
       <small>{r.createdAt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})} IST</small></div>
       <form action={updateStatus}>
         <input type="hidden" name="id" value={r.id}/>
-        <select name="status" defaultValue={r.status} aria-label={"Status for "+r.name}>{statuses.map(s=><option key={s}>{s}</option>)}</select>
+        <select key={r.status} name="status" defaultValue={r.status} aria-label={"Status for "+r.name}>{statuses.map(s=><option key={s}>{s}</option>)}</select>
         <button>Save</button>
       </form>
     </article>)}

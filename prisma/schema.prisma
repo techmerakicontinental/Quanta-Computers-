@@ -428,6 +428,7 @@ model StoreSettings {
 }
 
 model PcInquiry {
+  email String?
   id String @id @default(cuid())
   name String
   phone String
