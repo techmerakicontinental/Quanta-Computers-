@@ -8,33 +8,70 @@ function Rotor(){
     <i key={i} style={{transform:"rotate("+i*40+"deg)"}}/>)}</div></div>;
 }
 
-function Chassis(){
-  return <div className="qc-rotor" aria-hidden="true">
+import type { Category, Product } from "@/lib/catalog";
+
+type Build = Partial<Record<Category,Product>>;
+type PreviewProps = {parts:Build; active:Category};
+
+function Chassis({parts,active}:PreviewProps){
+  const {CPU, GPU, RAM, Motherboard, Storage, Cooler, PSU, OS, Case:cabinet, Fans}=parts;
+  const label=(p:Product)=>p.name.toLowerCase().includes(p.brand.toLowerCase())?p.name:p.brand+" "+p.name;
+  const liquid=Cooler && /liquid|aio|water/i.test(Cooler.name);
+  const fanCount=Number(Fans?.name.match(/([1-3])\s*(?:pack|x|fans)/i)?.[1]??1);
+  const length=GPU?.compatibility?.gpuLengthMm;
+  const selected=(slot:Category)=>slot===active&&parts[slot]?"qc-lit":"";
+  return <div className="qc-rotor" aria-hidden="true" data-case={cabinet?.id} data-light={/white|snow/i.test(cabinet?.name??"")}>
     <div className="qc-panel qc-window">
-      <div className="qc-mainboard"><Rotor/><b>Q</b><span/><span/></div>
-      <div className="qc-tubes"/>
-      <div className="qc-graphics">QUANTA <small>GRAPHICS</small></div>
-      <div className="qc-shroud">QUANTA</div>
+      <div className="qc-tray"/>
+      {Motherboard&&<div className={"qc-mainboard "+selected("Motherboard")} data-part={Motherboard.id}>
+        <small>{label(Motherboard)}</small>
+      </div>}
+      {Fans&&<div className={"qc-exhaust "+selected("Fans")} data-part={Fans.id}><Rotor/></div>}
+      {CPU&&<div className={"qc-chip "+selected("CPU")} data-part={CPU.id}>
+        <strong>{CPU.brand}</strong><small>{CPU.name.replace(CPU.brand,"")}</small>
+      </div>}
+      {Cooler&&<div className={"qc-cooling "+selected("Cooler")} key={Cooler.id} data-part={Cooler.id}>
+        {liquid?<><div className="qc-tubes"/><b>{Cooler.brand}</b></>:<Rotor/>}
+      </div>}
+      {RAM&&<div className={"qc-memory "+selected("RAM")} data-part={RAM.id}>
+        <i/><i/><small>{RAM.name.match(/\d+\s*GB/i)?.[0]||RAM.brand}</small>
+      </div>}
+      {Storage&&<div className={"qc-drive "+selected("Storage")} data-part={Storage.id}>{label(Storage)}</div>}
+      {GPU&&<div className={"qc-graphics "+selected("GPU")} data-part={GPU.id}
+        style={{width:length?Math.min(240,Math.max(152,length*.72)):230}}>{label(GPU)}</div>}
+      {PSU&&<div className={"qc-shroud "+selected("PSU")} data-part={PSU.id}>{PSU.brand} {PSU.compatibility?.wattage?PSU.compatibility.wattage+" W":PSU.name}</div>}
+      {OS&&<div className={"qc-license "+selected("OS")} data-part={OS.id}>{OS.name}</div>}
       <div className="qc-glass"/>
     </div>
-    <div className="qc-panel qc-front"><Rotor/><Rotor/><Rotor/></div>
-    <div className="qc-panel qc-rear">
-      <div className="qc-ports"/><Rotor/>
-      <div className="qc-slots"/><div className="qc-supply"/>
+    <div className="qc-panel qc-front">
+      {cabinet&&<strong data-part={cabinet.id}>{cabinet.brand}</strong>}
+      {Array.from({length:3},(_,i)=>Fans&&i<fanCount-1?<Rotor key={i}/>:<div className="qc-grille" key={i}/>)}
     </div>
-    <div className="qc-panel qc-back"><b>Q</b></div>
+    <div className="qc-panel qc-rear">
+      {Motherboard&&<div className="qc-ports"/>}
+      {Fans?<Rotor/>:<div className="qc-grille"/>}
+      <div className="qc-slots"/>{PSU&&<div className="qc-supply"/>}
+    </div>
+    <div className="qc-panel qc-back"><b>{cabinet?.brand||"Q"}</b></div>
     <div className="qc-panel qc-top"><i/></div>
     <div className="qc-panel qc-base"/>
     {[0,180].map(angle=><div key={angle} className="qc-feet" style={{transform:"rotateY("+angle+"deg) translateZ(54px)"}}/>)}
   </div>;
 }
-
-export function CaseViewer(){
+export function CaseViewer({parts,active}:PreviewProps){
   const scene=useRef<HTMLDivElement>(null);
   const drag=useRef<number|null>(null);
+  const previous=useRef(parts);
   const angle=useRef(32);
   const [play,setPlay]=useState(false);
   const [visible,setVisible]=useState(false);
+
+  useEffect(()=>{
+    if(previous.current===parts)return;
+    previous.current=parts;
+    setPlay(false);
+    if(play && Math.cos(angle.current*Math.PI/180)<0.4)rotate(32-angle.current);
+  },[parts,play]);
 
   function rotate(degrees:number){
     angle.current=(angle.current+degrees)%360;
@@ -90,7 +127,7 @@ export function CaseViewer(){
       }}
       onLostPointerCapture={()=>{drag.current=null}}>
       <div className="qc-platform"/>
-      <div className="qc-tilt"><Chassis/></div>
+      <div className="qc-tilt"><Chassis parts={parts} active={active}/></div>
     </div>
     <div className="qc-controls">
       <p>360° view · Drag or swipe to rotate</p>
@@ -100,7 +137,7 @@ export function CaseViewer(){
         <button onClick={()=>manual(32-angle.current)}><RotateCcw/>Reset</button>
         <button aria-label="Rotate right" onClick={()=>manual(-30)}><ChevronRight/></button>
       </div>
-      <small>Illustrative case · Selected parts may look different</small>
+      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>Illustrative preview · Models may vary</small>
     </div>
   </section>;
 }

@@ -62,3 +62,55 @@ body .configurator .active .rig-nav-icon {border-color:#ed5926;color:#cf4313}
   .qc-viewer {position:relative;top:auto;height:clamp(405px,60svh,540px)}
   .qc-controls {padding-bottom:12px}
 }
+
+/* Chassis mounting points and installed components */
+.qc-tray {position:absolute;inset:18px;background:radial-gradient(#48484b 1px,transparent 2px) 0 0/24px 24px;border:1px solid #353538}
+.qc-tray:after {content:"Q";position:absolute;inset:30% 0;font:bold 90px Arial;color:#242426}
+.qc-grille {width:92px;aspect-ratio:1;border-radius:50%;border:3px solid #474244;background:radial-gradient(#090909 1px,#28282b 2px) 0 0/5px 5px;box-shadow:0 0 6px #ff722444}
+.qc-rear .qc-grille {width:68px;margin:20px 0 0 45px}
+.qc-rotor[data-case] .qc-panel {border-color:#ff8740}
+.qc-rotor[data-light=true] .qc-panel {border-color:#eee;box-shadow:inset 0 0 0 8px #ddd}
+.qc-front strong {position:absolute;bottom:0;font:bold 9px Arial;background:#101010;color:white;padding:2px 8px}
+.qc-back b {font-size:25px;overflow-wrap:anywhere}
+.qc-window [data-part] {position:absolute;color:white;font:700 9px/1.25 Arial;overflow-wrap:anywhere}
+.qc-mainboard small {position:absolute;left:73px;right:18px;top:10px;background:#111;padding:5px}
+.qc-exhaust {top:29px;left:22px;width:62px}
+.qc-exhaust .qc-fan {width:62px}
+.qc-chip {top:79px;left:90px;width:61px;height:59px;display:grid;align-content:center;background:linear-gradient(145deg,#ececec,#777);border:4px solid #535861;outline:2px solid #db8c3b;border-radius:5px}
+.qc-chip strong,.qc-chip small {color:#141414}
+.qc-chip small {font-size:7px}
+.qc-cooling {top:72px;left:85px;width:72px;height:72px}
+.qc-cooling .qc-fan {width:72px}
+.qc-cooling b {position:absolute;inset:4px;background:#171717;border:2px solid orange;display:grid;place-items:center;border-radius:14px}
+.qc-cooling .qc-tubes {left:-26px;top:-54px;height:103px;transform:rotate(-30deg)}
+.qc-window:has(.qc-cooling) .qc-chip {left:21px;top:108px;height:36px}
+.qc-memory {left:166px;top:60px;height:84px;display:flex;gap:6px}
+.qc-memory i {width:8px;background:linear-gradient(#ff6323,#fff9b0,#ff6323);box-shadow:0 0 9px #ff7433}
+.qc-memory small {writing-mode:vertical-rl;align-self:center}
+.qc-drive {top:151px;left:53px;width:139px;height:24px;overflow:hidden;background:#151519;border:2px solid #656570;border-left:6px solid #c49b5a;padding:2px}
+.qc-window .qc-graphics {font-size:11px;height:46px;padding:10px;overflow:hidden}
+.qc-window .qc-shroud {width:149px;overflow:hidden;padding:16px 8px;background:repeating-linear-gradient(0deg,#181818 0 3px,#333 4px);border:1px solid #444;font-size:11px}
+.qc-license {bottom:25px;right:17px;width:77px;padding:5px;background:#174978;border:1px solid #87c6ff;border-radius:3px}
+.qc-lit {outline:2px solid #ff9e52;box-shadow:0 0 12px #ff772a}
+.qc-controls small {display:block;overflow-wrap:anywhere;padding-inline:18px}
+@media(prefers-reduced-motion:no-preference){
+  .qc-window [data-part] {animation:install-part .38s ease-out}
+  @keyframes install-part {from{opacity:0;transform:translateY(-9px)}}
+}
+@media(max-width:950px) {
+  body .configurator .qc-viewer {position:sticky;top:0;z-index:3;height:300px}
+  .qc-viewer .qc-title {display:none}
+  .qc-viewer {grid-template-rows:minmax(0,1fr) auto}
+  .qc-viewer .qc-controls p {display:none}
+  .qc-viewer .qc-controls>div {margin:4px 0}
+}
+@media(max-width:950px){
+  body:has(.qc-viewer) > header.nav {position:relative;top:auto}
+  body:has(.qc-viewer) {scroll-padding-top:305px}
+  body .configurator .qc-viewer {height:clamp(220px,37svh,300px)}
+  .configurator :is(.rig-option,.rig-navigation button,.rig-inspector button) {scroll-margin-top:305px}
+}
+@media(max-height:530px) and (max-width:950px){
+  body .configurator .qc-viewer {position:relative}
+}
+.qc-window .qc-drive {font-size:8px;line-height:1.05}
