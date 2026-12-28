@@ -25,11 +25,11 @@ export function CustomerProvider({value, children}:{value:string[] | null; child
         if (event.target === event.currentTarget) setIntro(false);
       }}>
       <div className="loading-wave" aria-hidden="true">
-        {Array.from("LOADING", (letter, index) => (
-          <span key={letter} style={{animationDelay: (index * 120 - 1980) + "ms"}}>{letter}</span>
+        {Array.from("QUANTA COMPUTUERS", (letter, index) => (
+          <span key={index} style={{animationDelay: (index * 52 - 1980) + "ms"}}>{letter}</span>
         ))}
       </div>
-      <span className="sr-only">Loading</span>
+      <span className="sr-only">Loading Quanta Computuers</span>
     </div>}
     <Favorites.Provider value={value}>{children}</Favorites.Provider>
   </IntroActive.Provider>;

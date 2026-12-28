@@ -64,8 +64,9 @@ body:not(:has(.admin-app,.admin-login)){
 }
 .loading-wave {
   display:flex;
-  gap:.48em;
-  font:300 clamp(22px,3vw,58px)/1.2 "Segoe UI Light","Helvetica Neue",Arial,sans-serif;
+  gap:.28em;
+  white-space:pre;
+  font:300 clamp(12px,5vw,32px)/1.2 "Segoe UI Light","Helvetica Neue",Arial,sans-serif;
 }
 .loading-wave span {
   animation:quanta-wave 1.5s ease-in-out infinite;
