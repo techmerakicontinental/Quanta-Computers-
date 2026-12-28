@@ -43,8 +43,7 @@ export function CustomerLinks() {
     }
     syncing.current = true;
     setFavorite(id, true).then(ok => {
-      if (ok) sessionStorage.removeItem("quanta-pending-heart");
-      if (!ok) sessionStorage.removeItem("quanta-pending-heart");
+      sessionStorage.removeItem("quanta-pending-heart");
       setSyncFailed(!ok);
     }).catch(() => setSyncFailed(true)).finally(() => { syncing.current = false; });
   }, [favorites, path]);

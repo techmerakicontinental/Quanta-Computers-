@@ -31,7 +31,7 @@ export async function setFavorite(productId: string, add: boolean) {
 
 const profile = z.object({
   name: z.string().trim().min(1).max(100),
-  phone: z.string().trim().regex(/^(?:\+91[ -]?)?[6-9]\d{9}$/).transform(v => v.slice(-10)),
+  phone: z.string().trim().transform(v => v.replace(/[ ()-]/g, "")).pipe(z.string().regex(/^(?:\+91)?[6-9]\d{9}$/)).transform(v => v.slice(-10)),
   line1: z.string().trim().max(200),
   city: z.string().trim().max(100),
   state: z.string().trim().max(100),
