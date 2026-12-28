@@ -31,9 +31,15 @@ export function CustomerProvider({value, children}:{value:string[] | null; child
           <circle className="intro-ring" cx="50" cy="50" r="40" strokeDasharray="2 6"/>
           <path strokeWidth="9" d="M66 66a23 23 0 1 1 .2-.2M54 54l22 22"/>
         </svg>
-        QUANTA <span>COMPUTUERS</span>
+        <div className="intro-name" aria-hidden="true">
+          {Array.from("QUANTA COMPUTUERS", (letter, index) => (
+            <span key={index} style={{animationDelay: (240 + index * 52) + "ms, " + (1600 + index * 36) + "ms"}}>
+              {letter}
+            </span>
+          ))}
+        </div>
       </div>
-      <span className="sr-only">Loading</span>
+      <span className="sr-only">Loading Quanta Computuers</span>
     </div>}
     <Favorites.Provider value={value}>{children}</Favorites.Provider>
   </IntroActive.Provider>;

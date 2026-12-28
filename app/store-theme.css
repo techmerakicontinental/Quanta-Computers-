@@ -74,7 +74,7 @@ body:not(:has(.admin-app,.admin-login)){
 .quanta-intro > div {
   position:relative;
   text-align:center;
-  font:900 clamp(15px,4.4vw,46px)/1.1 Arial,sans-serif;
+  font:900 clamp(13px,3.7vw,28px)/1.1 Arial,sans-serif;
   letter-spacing:.055em;
   animation:quanta-reveal .72s ease-out both;
 }
@@ -86,7 +86,19 @@ body:not(:has(.admin-app,.admin-login)){
 }
 .intro-ring {transform-origin:center;animation:quanta-spin 2.4s linear infinite}
 .intro-ring + .intro-ring {animation-direction:reverse;animation-duration:6s}
-.quanta-intro > div span {color:#ff662c}
+.intro-name {white-space:pre;perspective:480px}
+.intro-name span {
+  display:inline-block;
+  animation:letter-rise .56s cubic-bezier(.2,.75,.25,1) both, letter-glint .42s ease-in-out;
+}
+.intro-name span:nth-child(n+8) {color:#ff662c}
+@keyframes letter-rise {
+  from {opacity:0;transform:translateY(.65em) rotateX(-65deg);filter:blur(4px)}
+  to {opacity:1;transform:none;filter:none}
+}
+@keyframes letter-glint {
+  50% {color:#fff5dc;text-shadow:0 0 12px #ff9a57}
+}
 .quanta-intro > div::before,.quanta-intro > div::after {
   content:"";
   position:absolute;
@@ -115,5 +127,5 @@ body:not(:has(.admin-app,.admin-login)){
   100% {opacity:0;visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){
-  .quanta-intro::before,.quanta-intro > div,.quanta-intro > div::after,.quanta-intro .intro-ring {animation:none}
+  .quanta-intro::before,.quanta-intro > div,.quanta-intro > div::after,.quanta-intro .intro-ring,.intro-name span {animation:none}
 }
