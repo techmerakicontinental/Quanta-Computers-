@@ -15,7 +15,7 @@ export function CustomerProvider({value, children}:{value:string[] | null; child
   const [intro, setIntro] = useState(() => !path.startsWith("/admin"));
   useEffect(() => {
     if (!intro) return;
-    const timer = window.setTimeout(() => setIntro(false), 1800);
+    const timer = window.setTimeout(() => setIntro(false), 3100);
     return () => window.clearTimeout(timer);
   }, [intro]);
 
@@ -24,7 +24,15 @@ export function CustomerProvider({value, children}:{value:string[] | null; child
       onAnimationEnd={event => {
         if (event.target === event.currentTarget) setIntro(false);
       }}>
-      <div>QUANTA <span>COMPUTUERS</span></div>
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+          <circle cx="50" cy="50" r="47" strokeOpacity=".2"/>
+          <circle className="intro-ring" cx="50" cy="50" r="47" strokeWidth="2" strokeDasharray="68 80"/>
+          <circle className="intro-ring" cx="50" cy="50" r="40" strokeDasharray="2 6"/>
+          <path strokeWidth="9" d="M66 66a23 23 0 1 1 .2-.2M54 54l22 22"/>
+        </svg>
+        QUANTA <span>COMPUTUERS</span>
+      </div>
       <span className="sr-only">Loading</span>
     </div>}
     <Favorites.Provider value={value}>{children}</Favorites.Provider>
