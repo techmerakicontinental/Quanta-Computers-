@@ -1,6 +1,7 @@
 export const sections = [
   "dashboard",
   "orders",
+  "inquiries",
   "products",
   "categories",
   "brands",

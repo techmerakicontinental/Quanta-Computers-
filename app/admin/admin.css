@@ -661,3 +661,9 @@ body:has(.product-dialog[open]) { overflow:hidden; }
  .directory-actions {grid-column:1/-1}
  .directory-bar > span {display:none}
 }
+
+.inquiry-list :is(nav,article,form) {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inquiry-list article {background:white;color:#152238;border:1px solid #ddd;border-radius:14px;padding:20px;justify-content:space-between;margin:14px 0;overflow-wrap:anywhere}
+.inquiry-list article a {color:#075a99}
+.inquiry-list :is(select,button,nav a) {padding:10px 14px;border-radius:8px;border:1px solid #cbd5e1}
+.inquiry-list :is(button,nav a[aria-current]) {background:#173859;color:white}

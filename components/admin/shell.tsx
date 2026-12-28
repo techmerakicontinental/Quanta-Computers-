@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
-  Package,
+  Package, Inbox,
   ShoppingCart,
   Tags,
   Boxes,
@@ -29,6 +29,7 @@ import {
 } from "@/lib/admin/permissions";
 const links: [Section, string, typeof Package][] = [
   ["dashboard", "Dashboard", LayoutDashboard],
+  ["inquiries", "PC inquiries", Inbox],
   ["orders", "Orders", ShoppingCart],
   ["products", "Products", Package],
   ["categories", "Categories", Tags],

@@ -426,3 +426,17 @@ model StoreSettings {
   emailNotifications    Boolean  @default(false)
   updatedAt             DateTime @updatedAt
 }
+
+model PcInquiry {
+  id String @id @default(cuid())
+  name String
+  phone String
+  purpose String
+  budget String
+  timing String
+  status String @default("New")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([phone,createdAt])
+}
