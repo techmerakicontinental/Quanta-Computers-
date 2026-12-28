@@ -39,3 +39,13 @@ Use /admin/login with Supabase Auth. Assign roles only in trusted app_metadata.r
 Run npm ci, npm run db:generate, npm run db:deploy and npm run build with database environment variables loaded. For local tests use node --env-file=.env.local --import tsx --test lib/tests/admin.test.ts. Database fixtures roll back.
 
 Set SUPABASE_SERVICE_ROLE_KEY on the server and create a public product-images bucket with server-only writes for uploads and team management. HTTPS image URLs work independently. Set RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET and RAZORPAY_WEBHOOK_SECRET server-side. Subscribe /api/payments/webhook to payment.captured and refund.processed. Verify in test mode before accepting payments. Use Payments to reconcile pending refunds before retrying. Cancellations restore unshipped stock once. Inspect returned goods before manual restocking. Review abandoned pending payments before cancellation. Backorders are disabled. Email notification settings store preferences only. Invoices use browser print to PDF. Reports use India dates and CSV downloads are limited to 10,000 records.
+
+
+### Customer confirmation emails
+
+Set Supabase Authentication → URL Configuration → Site URL to
+`https://quanta-computures.vercel.app` and add
+`https://quanta-computures.vercel.app/login` to Redirect URLs.
+Set NEXT_PUBLIC_SITE_URL to the production origin in Vercel. Keep localhost
+only in local development and in the additional development redirect list.
+After confirming, sign in with the registered email and password.
