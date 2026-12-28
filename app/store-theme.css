@@ -138,3 +138,17 @@ body:not(:has(.admin-app)){
 @media(prefers-reduced-motion:reduce){
   .pc-track,.pc-controls button[aria-pressed]::before {transition:none}
 }
+
+body > footer.footer {
+  background:#000;
+  border-color:#000;
+  color:#d4d4d4;
+  --line:#333;
+  --brand-dark:#fff;
+  --brand-teal:#ff773e;
+  --muted:#bbb;
+}
+body > footer.footer :is(h4,.logo,.logo b) {color:white}
+body > footer.footer :is(p,a:not(.logo)) {color:#d4d4d4}
+body > footer.footer .notice {color:#bbb;border-color:#333}
+body > footer.footer a:is(:hover,:focus-visible) {color:#ff773e}
