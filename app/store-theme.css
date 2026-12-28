@@ -152,3 +152,22 @@ body > footer.footer :is(h4,.logo,.logo b) {color:white}
 body > footer.footer :is(p,a:not(.logo)) {color:#d4d4d4}
 body > footer.footer .notice {color:#bbb;border-color:#333}
 body > footer.footer a:is(:hover,:focus-visible) {color:#ff773e}
+
+body main .categories > a.cat {
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:12px;
+  min-height:104px;
+  background:#000;
+  border:1px solid #222;
+  color:white;
+  font-size:14px;
+  box-shadow:0 5px 14px #0001;
+  transition:background-color .2s,border-color .2s;
+}
+.categories > .cat svg {color:#ff773e}
+body main .categories > a.cat:is(:hover,:focus-visible) {
+  background:#171717;
+  border-color:#ff773e;
+}
