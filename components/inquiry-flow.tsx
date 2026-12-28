@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef } from "react";
-import { Gamepad2, PenTool, Code2, BarChart3, Cpu, Server, X } from "lucide-react";
+import { Gamepad2, PenTool, Code2, BarChart3, Cpu, Server, ArrowRight, X } from "lucide-react";
 import { inquiryEmail, budgets, purposes, timings } from "@/lib/inquiry";
 import { mobile } from "@/lib/registration";
 import { sendInquiry } from "@/app/inquiry";
@@ -44,14 +44,17 @@ export function InquiryFlow({name="",phone="",email=""}:{email?:string;name?:str
     finally {setBusy(false);}
   }
 
-  return <section className="use-cases" id="pc-inquiry">
-    <h2>What will you use your PC for?</h2>
-    <p>Choose your main use to request a custom PC recommendation.</p>
+  return <section className="shell section use-cases" id="pc-inquiry">
+    <div className="sectionhead"><div>
+      <div className="eyebrow">Custom PC recommendations</div>
+      <h2>What will you use your PC for?</h2>
+      <p>Choose a use, then tell us your budget and when you plan to buy.</p>
+    </div></div>
     <div className="use-grid">{purposes.map((label,i)=>{
       const Icon=icons[i];
-      return <button type="button" key={label} style={{backgroundImage:"linear-gradient(transparent 20%,#000e 94%),url(/use-"+i+".webp)"}}
+      return <button type="button" key={label} style={{backgroundImage:"url(/use-"+i+".webp)"}}
         onClick={()=>{setPurpose(label);setBudget("");setAmount("");setTiming("");move(1);dialog.current?.showModal()}}>
-        <Icon/><strong>{label}</strong><span>Get a recommendation →</span>
+        <Icon size={24} aria-hidden="true"/><strong>{label}</strong><ArrowRight size={18} aria-hidden="true"/>
       </button>
     })}</div>
     <dialog className="quote" ref={dialog} aria-labelledby="quote-title" onCancel={e=>{if(busy)e.preventDefault()}}>
