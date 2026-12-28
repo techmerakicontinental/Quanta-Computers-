@@ -7,29 +7,48 @@ import { Heart, ShoppingBag, UserRound, X } from "lucide-react";
 import { useCart } from "@/store/cart";
 import { setFavorite } from "@/app/account/actions";
 
+const IntroActive = createContext(false);
 const Favorites = createContext<string[] | null>(null);
 
 export function CustomerProvider({value, children}:{value:string[] | null; children:React.ReactNode}) {
-  return <Favorites.Provider value={value}>{children}</Favorites.Provider>;
+  const path = usePathname();
+  const [intro, setIntro] = useState(() => !path.startsWith("/admin"));
+  useEffect(() => {
+    if (!intro) return;
+    const timer = window.setTimeout(() => setIntro(false), 1800);
+    return () => window.clearTimeout(timer);
+  }, [intro]);
+
+  return <IntroActive.Provider value={intro}>
+    {intro && <div className="quanta-intro" role="status"
+      onAnimationEnd={event => {
+        if (event.target === event.currentTarget) setIntro(false);
+      }}>
+      <div>QUANTA <span>COMPUTUERS</span></div>
+      <span className="sr-only">Loading</span>
+    </div>}
+    <Favorites.Provider value={value}>{children}</Favorites.Provider>
+  </IntroActive.Provider>;
 }
 
 export function CustomerLinks() {
   const favorites = useContext(Favorites);
   const path = usePathname();
+  const intro = useContext(IntroActive);
   const modal = useRef<HTMLDialogElement>(null);
   const [ready, setReady] = useState(false);
   const count = useCart(s => s.items.reduce((n, item) => n + item.quantity, 0));
   useEffect(() => {
     setReady(true);
     const dialog = modal.current;
-    if (favorites || !dialog || /^\/(admin|login|register|auth|account|checkout|cart)(\/|$)/.test(path)) return;
+    if (intro || favorites || !dialog || /^\/(admin|login|register|auth|account|checkout|cart)(\/|$)/.test(path)) return;
     try {
       if (sessionStorage.getItem("quanta-welcome")) return;
       dialog.showModal();
       sessionStorage.setItem("quanta-welcome", "seen");
     } catch { /* Browsing still works when storage is disabled. */ }
 
-  }, [favorites, path]);
+  }, [favorites, path, intro]);
   const syncing = useRef(false);
   const [syncFailed, setSyncFailed] = useState(false);
   useEffect(() => {

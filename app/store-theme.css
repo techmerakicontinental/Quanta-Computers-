@@ -49,3 +49,52 @@ body:not(:has(.admin-app,.admin-login)){
   & .rig-navigation button{flex:0 0 80px}
  }
 }
+
+/* One entrance per document, with a CSS fallback if hydration is delayed. */
+.quanta-intro {
+  position:fixed;
+  inset:0;
+  z-index:2147483647;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#050505;
+  color:white;
+  animation:quanta-exit 1.65s both;
+}
+.quanta-intro::before {
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background:radial-gradient(ellipse 30% 23% at center,#f44e142f,transparent),
+    repeating-linear-gradient(125deg,transparent 0 78px,#ff672810 79px,transparent 81px);
+  animation:quanta-drift 1.8s ease-out both;
+}
+.quanta-intro > div {
+  position:relative;
+  font:900 clamp(18px,5.8vw,92px)/1.1 Arial,sans-serif;
+  letter-spacing:.035em;
+  animation:quanta-reveal .7s ease-out both;
+}
+.quanta-intro > div span {color:#ff662c}
+.quanta-intro > div::after {
+  content:"";
+  display:block;
+  height:3px;
+  margin:20px auto 0;
+  width:48%;
+  background:#ff6026;
+  box-shadow:0 0 16px #ff5416;
+  animation:quanta-line 1.3s ease-in-out both;
+}
+@keyframes quanta-line {from{transform:scaleX(0)}}
+@keyframes quanta-drift {from{transform:translateX(-18%) scale(1.3)}}
+@keyframes quanta-reveal {from{opacity:0;transform:translateY(12px)}}
+@keyframes quanta-exit {
+  0%,80% {opacity:1}
+  100% {opacity:0;visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+  .quanta-intro {animation-duration:.35s}
+  .quanta-intro::before,.quanta-intro > div,.quanta-intro > div::after {animation:none}
+}
