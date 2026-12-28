@@ -184,3 +184,53 @@ body main .categories > a.cat:is(:hover,:focus-visible) {
 .registration [role=alert] {color:#ae240b;font-size:13px}
 .registration input[aria-invalid=true] {border-color:#ae240b}
 @media(max-width:600px){.registration{grid-template-columns:minmax(0,1fr);padding:16px}}
+
+body main article.card.shop-product {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+  background:#0c0c0c;
+  color:white;
+  border:1px solid #222;
+  border-radius:15px;
+  box-shadow:0 5px 14px #0001;
+}
+body main article.shop-product:is(:hover,:focus-within) {border-color:#ff773e}
+.shop-product > a {display:flex;flex-direction:column;flex:1}
+body main .shop-product .productvisual {
+  overflow:hidden;
+  background:radial-gradient(ellipse at center,#352216,#080808 75%);
+  color:#ff773e;
+  border-bottom:1px solid #333;
+}
+.shop-product .productvisual img {object-fit:cover}
+body main .shop-product .productvisual.uploaded {background:white}
+.shop-product .productvisual.uploaded img {object-fit:contain;padding:10px}
+body main .shop-product .tag {
+  background:#121212ed;
+  color:#ff995c;
+  border-color:#ffffff30;
+  text-transform:uppercase;
+}
+.shop-product a .productbody {display:flex;flex:1;flex-direction:column;overflow-wrap:anywhere}
+body main .shop-product .brand {color:#ff884f;font-size:11px}
+body main .shop-product h3 {color:white;font-size:17px;line-height:1.3;min-height:0;font-weight:600}
+body main .shop-product .spec {color:#ccc;line-height:1.5;font-size:13px;margin-bottom:8px}
+.shop-product .spec:empty {display:none}
+body main .shop-product .price {margin:auto 0 0;padding-top:10px;color:white;font-size:20px}
+body main .shop-product .price small {color:#bbb;font-size:13px}
+body main .shop-product .iconbtn {
+  display:grid;place-items:center;color:white;background:#202020;border-color:#454545;
+  border-radius:7px;min-width:38px;
+}
+body main .shop-product .iconbtn:is(:hover,[aria-pressed=true]) {color:#ff773e;border-color:#ff773e}
+body main .shop-product .addrow .btn {font-size:13px;min-height:40px;border-radius:7px}
+body main .shop-product .addrow .btn:hover {background:#af370c}
+.sectionhead a.textblue {display:inline-flex;align-items:center;white-space:nowrap;gap:6px}
+@media(max-width:600px){
+  .section:has(.shop-product){padding-inline:16px}
+  body main .grid:has(.shop-product){grid-template-columns:minmax(0,1fr);gap:18px}
+  body main .shop-product .productvisual {height:200px}
+  body main .shop-product .productbody {padding:16px}
+}
