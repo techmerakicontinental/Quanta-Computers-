@@ -8,3 +8,4 @@ lian-li-28968.glb https://lian-li.com/product/o11-dynamic-evo/
 lian-li-28961.glb https://lian-li.com/product/vector-v100/
 lian-li-28830.glb https://lian-li.com/product/o11-dynamic-mini-v2/
 lian-li-28688.glb https://lian-li.com/product/lancool-217/
+lian-li-29691.glb https://lian-li.com/product/a3-matx/ (base chassis only; recreated glass and walnut slats per https://lian-li.com/product/a3-3wd/)

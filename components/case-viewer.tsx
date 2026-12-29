@@ -143,7 +143,7 @@ export function CaseViewer({parts,active,onPick}:PreviewProps & {onPick:(key:str
         <button onClick={()=>manual(32-angle.current)}><RotateCcw/>Reset</button>
         <button aria-label="Rotate right" onClick={()=>manual(-30)}><ChevronRight/></button>
       </div>
-      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>{ready&&cad?"Lian Li CAD · Illustrative finish and component positions":ready?"Illustrative 3D preview":"Illustrative preview"}{active==="CPU"&&parts.CPU&&parts.Cooler?" · Cooler hidden to show CPU":""}</small>
+      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>{ready&&cad?(parts.Case?.id==="tpcb-cab-29691"?"Lian Li A3 CAD · Recreated wood and glass panels · Illustrative part positions":"Lian Li CAD · Illustrative finish and component positions"):ready?"Illustrative 3D preview":"Illustrative preview"}{active==="CPU"&&parts.CPU&&parts.Cooler?" · Cooler hidden to show CPU":""}</small>
     </div>
   </section>;
 }

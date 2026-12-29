@@ -41,7 +41,7 @@ export function CabinetPicker({items,selected,onSelect}:{items:Product[],selecte
  <p>{filtered.length} cabinets · Reference prices are estimates. 3D shapes and finishes are approximate.</p>
  <div className="cab-grid">{filtered.slice(page*8,page*8+8).map(p=><button key={p.id} disabled={!p.reference&&!p.stock} aria-pressed={selected?.id===p.id} onClick={()=>onSelect(p)}>
  {p.image.startsWith('/')||p.image.startsWith('https://')?<Image unoptimized width={160} height={128} src={p.image} alt=""/>:<span>Sample chassis</span>}
- <strong>{p.name}</strong>{hasCAD(p)&&<small>LIAN LI CAD</small>}<small>{p.reference?'REFERENCE':p.sample?'SAMPLE':'STORE'} · {money(p.price)}</small></button>)}</div>
+ <strong>{p.name}</strong>{hasCAD(p)&&<small>{p.id==="tpcb-cab-29691"?"LIAN LI CAD · RECREATED TRIM":"LIAN LI CAD"}</small>}<small>{p.reference?'REFERENCE':p.sample?'SAMPLE':'STORE'} · {money(p.price)}</small></button>)}</div>
  {pages>1&&<div className="cab-pages"><button disabled={!page} onClick={()=>setPage(page-1)}>← Previous</button>{page+1} / {pages}<button disabled={page+1>=pages} onClick={()=>setPage(page+1)}>Next →</button></div>}
  </div>
 }
