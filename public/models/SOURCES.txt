@@ -1,0 +1,10 @@
+LIAN LI desktop chassis. Converted from manufacturer STEP downloads for Quanta. Simplified meshes, display materials and cutaway panels. No other product revisions implied.
+lian-li-31008.glb https://lian-li.com/product/lancool-217-inf/
+lian-li-31005.glb https://lian-li.com/product/lancool-207/
+lian-li-29758.glb https://lian-li.com/product/a3-matx/
+lian-li-29399.glb https://lian-li.com/product/o11-dynamic-evo-xl/
+lian-li-28974.glb https://lian-li.com/product/o11-vision-compact/
+lian-li-28968.glb https://lian-li.com/product/o11-dynamic-evo/
+lian-li-28961.glb https://lian-li.com/product/vector-v100/
+lian-li-28830.glb https://lian-li.com/product/o11-dynamic-mini-v2/
+lian-li-28688.glb https://lian-li.com/product/lancool-217/

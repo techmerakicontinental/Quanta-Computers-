@@ -25,8 +25,10 @@ export function CabinetPhotos({item,onRotate}:{item:Product,onRotate:()=>void}){
 }
 export function CabinetPicker({items,selected,onSelect}:{items:Product[],selected?:Product,onSelect:(item:Product)=>void}){
  const [query,search]=useState(''),[brand,setBrand]=useState(''),[color,setColor]=useState(''),[page,setPage]=useState(0);
+ const [cadOnly,setCadOnly]=useState(false);
+ const hasCAD=(p:Product)=>/^lian-li-[0-9]+\.glb$/.test(spec(p,'model3d'));
  const colors=(p:Product)=>spec(p,'color').split(' / ').filter(Boolean);
- const filtered=items.filter(p=>(!brand||brand===p.brand)&&(!color||colors(p).includes(color))&&p.name.toLowerCase().includes(query.trim().toLowerCase()));
+ const filtered=items.filter(p=>(!cadOnly||hasCAD(p))&&(!brand||brand===p.brand)&&(!color||colors(p).includes(color))&&p.name.toLowerCase().includes(query.trim().toLowerCase()));
  const pages=Math.ceil(filtered.length/8);
  return <div className="cab-list">
  {selected&&<div className="cab-gallery"><div><strong>{selected.name}</strong>{selected.reference&&<p>Preview only · Save your build or choose an in-stock cabinet to order.</p>}<details key={selected.id}><summary>Specifications</summary><p>{selected.description}</p></details></div></div>}
@@ -35,10 +37,11 @@ export function CabinetPicker({items,selected,onSelect}:{items:Product[],selecte
  <select aria-label="Cabinet brand" value={brand} onChange={e=>{setBrand(e.target.value);setPage(0)}}><option value="">All brands</option>{Array.from(new Set(items.map(p=>p.brand))).sort().map(b=><option key={b}>{b}</option>)}</select>
  <select aria-label="Cabinet color" value={color} onChange={e=>{setColor(e.target.value);setPage(0)}}><option value="">All colors</option>{Array.from(new Set(items.flatMap(colors))).sort().map(c=><option key={c}>{c}</option>)}</select>
  </div>
+ <button className="cad-filter" aria-pressed={cadOnly} onClick={()=>{setCadOnly(!cadOnly);setPage(0)}}>Manufacturer CAD only ({items.filter(hasCAD).length})</button>
  <p>{filtered.length} cabinets · Reference prices are estimates. 3D shapes and finishes are approximate.</p>
  <div className="cab-grid">{filtered.slice(page*8,page*8+8).map(p=><button key={p.id} disabled={!p.reference&&!p.stock} aria-pressed={selected?.id===p.id} onClick={()=>onSelect(p)}>
  {p.image.startsWith('/')||p.image.startsWith('https://')?<Image unoptimized width={160} height={128} src={p.image} alt=""/>:<span>Sample chassis</span>}
- <strong>{p.name}</strong><small>{p.reference?'REFERENCE':p.sample?'SAMPLE':'STORE'} · {money(p.price)}</small></button>)}</div>
+ <strong>{p.name}</strong>{hasCAD(p)&&<small>LIAN LI CAD</small>}<small>{p.reference?'REFERENCE':p.sample?'SAMPLE':'STORE'} · {money(p.price)}</small></button>)}</div>
  {pages>1&&<div className="cab-pages"><button disabled={!page} onClick={()=>setPage(page-1)}>← Previous</button>{page+1} / {pages}<button disabled={page+1>=pages} onClick={()=>setPage(page+1)}>Next →</button></div>}
  </div>
 }

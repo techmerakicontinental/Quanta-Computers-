@@ -25,3 +25,5 @@
 .return-photo{margin-bottom:12px}
 .cab-grid button{scroll-margin-top:310px}
 @media(max-width:600px){.cab-caption{font-size:12px;padding:8px;gap:7px}.cab-caption button{padding:9px}.cab-caption strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+
+.cab-list .cad-filter{margin-top:12px;padding:8px 12px}.cab-list .cad-filter[aria-pressed=true]{background:#b53c09;color:white}

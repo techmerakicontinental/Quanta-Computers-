@@ -3,7 +3,7 @@ import * as T from "three";
 import {useEffect,useRef,useState,type RefObject} from "react";
 import {assemble,disposeObject,spec,type Assembly} from "./pc-mesh";
 
-function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
+function setup(canvas:HTMLCanvasElement,angle:RefObject<number>,onCad:(value:boolean)=>void){
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   const camera=new T.PerspectiveCamera(32,1,1,6000);
@@ -15,6 +15,20 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
   }
   let build:ReturnType<typeof assemble>|undefined;
   let generation=0;
+  let fitted:{file:string;model:T.Group;scale:T.Vector3}|undefined;
+  function alignTray(file:string){
+    if(!build)return;
+    const dual=/28974|29399|28968|28830/.test(file);
+    const shift=dual?102:file.includes("28688")?45:0;
+    for(const [key,node] of build.mount){
+      if(["Motherboard","CPU","RAM","Cooler"].includes(key)||(key==="Storage"&&node.position.z<0)){
+        node.position.z+=shift;
+        if(dual&&key==="Cooler")node.scale.z=.84;
+      }
+      if(dual&&key==="GPU")node.position.z+=40;
+      if(dual&&key==="PSU"){node.position.z=-91;node.scale.z=.56}
+    }
+  }
   function draw(){
     if(!build)return;
     build.root.rotation.y=-angle.current*Math.PI/180;
@@ -32,6 +46,9 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
   resize.observe(canvas);
   function update(parts:Assembly,inspectCPU:boolean){
     const version=++generation;
+    if(fitted?.file===spec(parts.Case,"model3d"))fitted.model.removeFromParent();
+    else fitted=undefined;
+    onCad(!!fitted);
     if(build){scene.remove(build.root);disposeObject(build.root)}
     build=assemble(parts);
     const slots=new Map(Array.from(build.mount,([key,node])=>[key,new T.Box3().setFromObject(node)]));
@@ -39,12 +56,21 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
       const cooler=build.mount.get("Cooler");
       if(cooler)cooler.visible=false;
     }
+    if(fitted){
+      const shell=build.mount.get("Case")!;
+      shell.children.forEach(c=>c.visible=false);
+      shell.add(fitted.model);
+      build.root.scale.copy(fitted.scale);
+      alignTray(fitted.file);
+    }
     scene.add(build.root);
     canvas.dataset.slots=Array.from(build.mount.keys()).join(",");
-    canvas.dataset.models="";
+    canvas.dataset.models=fitted?" Case":"";
     draw();
     for(const [key,mount] of build.mount){
+      if(key==="Case"&&fitted)continue;
       const file=spec(parts[key],"model3d");
+      const official=key==="Case" && /^lian-li-[0-9]+\.glb$/.test(file);
       if(!/^[a-z0-9_-]+\.glb$/i.test(file))continue;
       void import("three/examples/jsm/loaders/GLTFLoader.js").then(async ({GLTFLoader})=>{
         if(version!==generation)return;
@@ -62,8 +88,21 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
         const size=target.getSize(new T.Vector3());
         const scale=Math.min(size.x/dimensions.x,size.y/dimensions.y,size.z/dimensions.z);
         if(bounds.isEmpty()||!Number.isFinite(scale)||scale<=0){disposeObject(model);return}
-        model.scale.multiplyScalar(scale);
-        model.position.sub(bounds.getCenter(new T.Vector3()).multiplyScalar(scale));
+        if(official){
+          // Map the assembly to the preview frame and correct the parent scale
+          // so manufacturer proportions remain intact.
+          const parent=mount.parent!;
+          const fit=Math.min(480/dimensions.x,470/dimensions.y,305/dimensions.z);
+          parent.scale.copy(dimensions).multiplyScalar(fit).divide(size);
+          model.scale.copy(size).divide(dimensions);
+          model.traverse(node=>{
+            if(node instanceof T.Mesh && node.material.transparent)node.material.depthWrite=false;
+          });
+          fitted={file,model,scale:parent.scale.clone()};
+          alignTray(file);
+          onCad(true);
+        }else model.scale.multiplyScalar(scale);
+        model.position.sub(bounds.getCenter(new T.Vector3()).multiply(model.scale));
         model.position.add(target.getCenter(new T.Vector3()).sub(mount.position));
         mount.children.forEach(child=>child.visible=false);mount.add(model);
         canvas.dataset.models+=" "+key;
@@ -106,14 +145,14 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
   }};
 }
 
-export default function MeshViewer({parts,inspectCPU,angle,playing,onReady,onPick}:{inspectCPU:boolean;onPick:(key:string)=>void;parts:Assembly;angle:RefObject<number>;playing:boolean;onReady:(ready:boolean)=>void}){
+export default function MeshViewer({parts,onCad,inspectCPU,angle,playing,onReady,onPick}:{onCad:(value:boolean)=>void;inspectCPU:boolean;onPick:(key:string)=>void;parts:Assembly;angle:RefObject<number>;playing:boolean;onReady:(ready:boolean)=>void}){
   const canvas=useRef<HTMLCanvasElement>(null);
   const viewer=useRef<ReturnType<typeof setup>|null>(null);
   const [failed,setFailed]=useState(false);
   useEffect(()=>{
     const el=canvas.current!;
     function fallback(){setFailed(true);onReady(false)}
-    try{viewer.current=setup(el,angle)}catch{fallback();return}
+    try{viewer.current=setup(el,angle,onCad)}catch{fallback();return}
     el.addEventListener("webglcontextlost",fallback);
     onReady(true);
     const redraw=()=>viewer.current?.draw();
@@ -124,7 +163,7 @@ export default function MeshViewer({parts,inspectCPU,angle,playing,onReady,onPic
       el.removeEventListener("webglcontextlost",fallback);
       viewer.current?.dispose();viewer.current=null;
     };
-  },[angle,onReady]);
+  },[angle,onReady,onCad]);
   useEffect(()=>{
     const el=canvas.current?.parentElement;
     if(!el||failed)return;
