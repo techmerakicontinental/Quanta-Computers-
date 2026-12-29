@@ -55,7 +55,7 @@ export function CheckoutForm({defaults}: {defaults: Record<string,string | null>
         },
         modal: { ondismiss: () => setBusy(false) },
         prefill: { name: String(form.get('name') ?? ''), contact: String(form.get('phone') ?? '') },
-        theme: { color: '#59a8ff' },
+        theme: { color: '#284cde' },
       });
       checkout.open();
     } catch {
@@ -66,7 +66,7 @@ export function CheckoutForm({defaults}: {defaults: Record<string,string | null>
 
   return <>
     <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
-    <form action={submit} className="builder">
+    <form className="builder customer-checkout" onSubmit={event=>{event.preventDefault();if(!busy)void submit(new FormData(event.currentTarget))}}>
       <div className="partlist">
         <section className="filters">
           <h2>Shipping details</h2>
@@ -78,7 +78,7 @@ export function CheckoutForm({defaults}: {defaults: Record<string,string | null>
             <label>City<input className="search" name="city" defaultValue={defaults.city ?? ""} autoComplete="address-level2" required /></label>
             <label>State<input className="search" name="state" defaultValue={defaults.state ?? ""} autoComplete="address-level1" required /></label>
           </div>
-          <label>PIN code<input className="search" name="postalCode" defaultValue={defaults.postalCode ?? ""} inputMode="numeric" pattern="[0-9]{6}" autoComplete="postal-code" required /></label>
+          <label>PIN code<input className="search" name="postalCode" defaultValue={defaults.postalCode ?? ""} inputMode="numeric" pattern="[1-9][0-9]{5}" maxLength={6} autoComplete="postal-code" required /></label>
         </section>
         <section className="filters">
           <h2>Payment method</h2>

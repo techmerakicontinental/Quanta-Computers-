@@ -24,7 +24,7 @@ const inputSchema = z.object({
   line2: z.string().trim().max(180).optional(),
   city: z.string().trim().min(2).max(100),
   state: z.string().trim().min(2).max(100),
-  postalCode: z.string().regex(/^\d{6}$/),
+  postalCode: z.string().regex(/^[1-9]\d{5}$/),
   method: z.enum(["COD", "RAZORPAY"]),
   coupon: z.string().trim().max(40).optional(),
 });

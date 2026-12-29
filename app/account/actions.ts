@@ -30,7 +30,7 @@ export async function setFavorite(productId: string, add: boolean) {
 }
 
 const profile = z.object({
-  name: z.string().trim().min(1).max(100),
+  name: z.string().trim().min(2).max(100),
   phone: z.string().trim().transform(v => v.replace(/[ ()-]/g, "")).pipe(z.string().regex(/^(?:\+91)?[6-9]\d{9}$/)).transform(v => v.slice(-10)),
   line1: z.string().trim().max(200),
   city: z.string().trim().max(100),
@@ -44,8 +44,8 @@ export async function saveProfile(_: string, form: FormData) {
   if (!parsed.success) return "Enter your full name and a valid Indian mobile number.";
   const { name, phone, ...address } = parsed.data;
   const shipping = Object.values(address).some(Boolean);
-  if (shipping && (!address.line1 || !address.city || !address.state || !/^[1-9]\d{5}$/.test(address.postalCode)))
-    return "Complete the address, city, state and six-digit PIN, or leave all address fields blank.";
+  if (shipping && (address.line1.length < 5 || address.line1.length > 180 || address.city.length < 2 || address.state.length < 2 || !/^[1-9]\d{5}$/.test(address.postalCode)))
+    return "Enter a street address (5–180 characters), city and state (at least 2 characters each) and a six-digit PIN, or leave all address fields blank.";
   try {
     await prisma.$transaction(async tx => {
       await tx.user.update({
