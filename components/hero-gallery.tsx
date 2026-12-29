@@ -39,7 +39,7 @@ export function HeroGallery({builds}:{builds:ReturnType<typeof starters>}){
     <div className="shell qinner">
       <div className="qcopy">
         <small>Custom PC studio</small>
-        <h1>Your PC.<br/><span>Your rules.</span></h1>
+        <h1>Your PC. <br/><span>Your rules.</span></h1>
         <p>Pick your parts, check compatibility and preview your custom PC in 3D.</p>
         {build&&<div className="qsummary" aria-live="polite" key={key}>
           <strong>₹{build.total.toLocaleString('en-IN')}</strong> · {build.parts.length} parts {build.parts.some(p=>p.sample)&&'· Sample build'}<br/>{build.parts[0].name.replace(' Processor','')} + {build.parts[2].name}
@@ -50,7 +50,7 @@ export function HeroGallery({builds}:{builds:ReturnType<typeof starters>}){
         </div>
       </div>
       {!build&&<div className="qpoints">
-          {['Cooler','GPU','Fans'].map((part,i)=><Link key={part} href={'/shop?category='+part} aria-label={'Shop '+part} className={'pin pin'+i}><span>+</span><b>{['CPU cooling','Graphics cards','Case fans'][i]}</b></Link>)}
+          {['Cooler','GPU','Fans'].map((part,i)=><Link key={part} href={'/shop?category='+part} aria-label={"Shop "+["CPU coolers","graphics cards","case fans"][i]} className={'pin pin'+i}><span>+</span><b>{['CPU cooling','Graphics cards','Case fans'][i]}</b></Link>)}
         </div>}
       <div className="qmodel" ref={stage}
         onPointerDown={e=>{if(!ready)return;e.currentTarget.setPointerCapture(e.pointerId);drag.current=e.clientX;play(false)}}
