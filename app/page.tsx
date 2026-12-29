@@ -17,14 +17,14 @@ export default async function Home(){const account=await customer().catch(()=>nu
   return <div className="qhome">
     <HeroGallery builds={starters(products)}/>
     <section className="shell qblock">
-      <div className="qhead"><h2>Shop by category</h2><Link href="/shop">All categories <ArrowRight size={16}/></Link></div>
-      <div className="qparts">{categories.map(([key,title,slug])=>
-        <Link key={key} href={"/shop?category="+key}><img src={"/parts/"+slug+".webp"} alt=""/><span>{title}<ArrowUpRight size={15}/></span></Link>
+      <div className="qhead"><h2>Components</h2><Link href="/shop">Browse all <ArrowRight size={16}/></Link></div>
+      <div className="qparts">{categories.map(([key,title,slug],i)=>
+        <Link key={key} href={"/shop?category="+key}><small>0{i+1}</small><img src={"/parts/"+slug+".webp"} alt=""/><span>{title}<ArrowUpRight size={15}/></span></Link>
       )}</div>
     </section>
 {banners.map(b=><section className="shell section" key={b.id}><div className="banner"><div><h2>{b.title}</h2><p>{b.subtitle}</p>{b.href&&<Link className="btn" href={b.href}>{b.buttonText||"Explore"}</Link>}</div>{b.imageUrl&&<picture>{b.mobileImageUrl&&<source media="(max-width:600px)" srcSet={b.mobileImageUrl}/>}<img src={b.imageUrl} alt={b.title} style={{maxWidth:"45%",maxHeight:200,objectFit:"contain"}}/></picture>}</div></section>)}
     <section className="shell qblock">
-      <div className="qhead"><h2>Explore the store</h2><Link href="/shop">Shop all <ArrowRight size={16}/></Link></div>
+      <div className="qhead"><h2>Featured hardware</h2><Link href="/shop">Shop all <ArrowRight size={16}/></Link></div>
       <div className="grid">{products.slice(0,4).map(p=><ProductCard key={p.id} product={p}/>)}</div>
       {!products.length&&<p>New hardware is coming soon.</p>}
     </section>
