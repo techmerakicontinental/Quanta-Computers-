@@ -5,11 +5,12 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {ArrowRight,Box,ChevronRight,Rotate3D,Pause,Play,RotateCcw} from 'lucide-react';
 import {useState,useEffect,useRef,useMemo} from 'react';
+import type {Product} from "@/lib/catalog";
 import type {starters} from '@/lib/starters';
 
 const Viewer=dynamic(()=>import('./mesh-viewer'),{ssr:false});
 const noop=()=>{};
-export function HeroGallery({builds}:{builds:ReturnType<typeof starters>}){
+export function HeroGallery({builds,systems=[]}:{systems?:Product[];builds:ReturnType<typeof starters>}){
   const [key,select]=useState('');
   const build=builds.find(b=>b.key===key);
   const parts=useMemo(()=>Object.fromEntries(build?.parts.map(p=>[p.category,p])??[]),[build]);
@@ -34,23 +35,28 @@ export function HeroGallery({builds}:{builds:ReturnType<typeof starters>}){
   function rotate(n:number){
     play(false);angle.current=n;stage.current?.dispatchEvent(new Event('quanta-rotate'));
   }
+  const system=systems.find(p=>p.id===key)??systems[0];
+  const selected=system??build;
+  const number=system?systems.indexOf(system)+1:build?builds.indexOf(build)+2:1;
   return <section className="qstage" data-preview={!!build&&ready}>
-    <img className="current" src="/quanta-hero-0.webp" alt="Custom PC with amber cooling fans"/>
+    <nav className="substudio"><strong>Quanta / {system?'Prebuilt':'Custom'} PCs</strong><a href="#studio-specs">{system?'All systems':'Compare builds'}</a><Link href={system?'/pc-builder':'/custom-pcs'}>{system?'Build your PC':'Prebuilt PCs'}</Link></nav>
     <div className="shell qinner">
-      <div className="qcopy">
-        <small>Custom PC studio</small>
-        <h1>Your PC. <br/><span>Your rules.</span></h1>
-        <p>Pick your parts, check compatibility and preview your custom PC in 3D.</p>
+      <div className="orbit" aria-hidden="true"><i>Q</i><i key={number}>{number}</i></div>
+      <div className="qcopy" key={number}>
+        <small>QUANTA &nbsp; / &nbsp; 0{number}</small>
+        <h1>{system?system.name.replace(/^Quanta /i,''):build?build.key==='amd'?'AMD':'Intel':'Custom PC'}</h1>
+        {system?<p>{system.sample?'Sample system · ':''}₹{system.price.toLocaleString('en-IN')}</p>:!build&&<p>Choose your hardware and explore your build in 3D.</p>}
         {build&&<div className="qsummary" aria-live="polite" key={key}>
           <strong>₹{build.total.toLocaleString('en-IN')}</strong> · {build.parts.length} parts {build.parts.some(p=>p.sample)&&'· Sample build'}<br/>{build.parts[0].name.replace(' Processor','')} + {build.parts[2].name}
         </div>}
         <div className="qlinks">
-          <Link href={build?'/pc-builder?starter='+build.key:'/pc-builder'}>{build?'Customize build':'Build your PC'}<ArrowRight size={17}/></Link>
-          <Link href="/custom-pcs">Prebuilt PCs</Link>
+          <Link href={system?'/product/'+system.slug:build?'/pc-builder?starter='+build.key:'/pc-builder'}>{system?'View system':build?'Customize build':'Build your PC'}<ArrowRight size={17}/></Link>
+
         </div>
       </div>
-      {!build&&<div className="qpoints">
-          {['Cooler','GPU','Fans'].map((part,i)=><Link key={part} href={'/shop?category='+part} aria-label={"Shop "+["CPU coolers","graphics cards","case fans"][i]} className={'pin pin'+i}><span>+</span><b>{['CPU cooling','Graphics cards','Case fans'][i]}</b></Link>)}
+      {!build&&<div className="qpoints"><img className="tower" style={{filter:"hue-rotate("+(218+(number-1)*36)+"deg) brightness(1.28) saturate(.84)"}} key={number} src="/quanta-hero-0.webp" alt="Illustrative custom gaming tower"/>
+          {!system&&<>
+          {['Cooler','GPU','Fans'].map((part,i)=><Link key={part} href={'/shop?category='+part} aria-label={"Shop "+["CPU coolers","graphics cards","case fans"][i]} className={'pin pin'+i}><span>+</span><b>{['CPU cooling','Graphics cards','Case fans'][i]}</b></Link>)}</>}
         </div>}
       <div className="qmodel" ref={stage}
         onPointerDown={e=>{if(!ready)return;e.currentTarget.setPointerCapture(e.pointerId);drag.current=e.clientX;play(false)}}
@@ -65,13 +71,14 @@ export function HeroGallery({builds}:{builds:ReturnType<typeof starters>}){
       </div>}
     </div>
     <div className="shell dock">
+       {system?<div className="qtabs preselect">{systems.map(p=><button key={p.id} aria-pressed={p===selected} onClick={()=>select(p.id)}>{p.name.replace(/^Quanta /i,"")}</button>)}</div>:<>
        <div className="docklabel"><Box size={25}/><div>Choose a starting point<small>Interactive 3D builder</small></div></div>
        {builds.length>0&&<div className="qtabs" role="group" aria-label="Choose a starting build">
           <button aria-pressed={!build} onClick={()=>{select('');setReady(false)}}><Box size={22}/><span>From scratch<em>Choose every part</em></span><ChevronRight size={17}/></button>
           {builds.map(b=><button key={b.key} aria-pressed={b===build} onClick={()=>{select(b.key);angle.current=31;stage.current?.dispatchEvent(new Event('quanta-rotate'))}}><img alt="" src={"/parts/"+b.parts[0].slug+".webp"}/><span>{b.key==='amd'?'AMD':'Intel'}<em>{b.parts[0].name.replace(' Processor','')}</em></span><Rotate3D size={19}/></button>)}
         </div>}
-        
-       <a href="#pc-inquiry">Help me choose <ArrowRight size={16}/></a>
+
+       <a href="#pc-inquiry">Help me choose <ArrowRight size={16}/></a></> }
       </div>
   </section>
 }

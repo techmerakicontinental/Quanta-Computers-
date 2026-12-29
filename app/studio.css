@@ -1,0 +1,57 @@
+body:has(.qhome){--orange:#74aaff}
+body:has(.qhome) header.nav .logo span{color:white!important}
+.qhome .qstage,.qhome .qstage[data-preview=true]{background:radial-gradient(ellipse 30% 9% at 55% 73%,#9163fa88,transparent),radial-gradient(ellipse at 56% 42%,#3535c1,#151670 53%,#080b32);isolation:isolate}
+.qhome .qstage:before{background:linear-gradient(115deg,#02052788,transparent 38%,#3534b12e)}
+.substudio{background:#030409;display:flex;align-items:center;gap:30px;padding:12px var(--gutter);font-size:13px;color:#ddd}
+.substudio strong{margin-right:auto;font-size:15px}
+.substudio a:last-child{background:#126cfa;color:white;padding:7px 20px;border-radius:30px}
+.qhome .qinner{height:clamp(490px,40vw,740px);min-height:0}
+.qhome .qcopy{width:29%;position:relative;z-index:2}
+.qhome .qcopy small{font-size:12px;letter-spacing:.28em}
+.qhome .qcopy small:before{display:none}
+.qhome .qstage h1{font:600 clamp(34px,3.9vw,76px)/1 var(--studio);text-transform:none;letter-spacing:-.055em;margin:14px 0}
+.qhome .qcopy p,.qhome .qsummary{color:#d0d6ff;max-width:295px;font-size:16px}
+.qhome .qlinks a:first-child{flex:none;background:linear-gradient(110deg,#627eff33,#ee95ff30);border:1px solid #b4beff;color:white;border-radius:3px;height:46px;font-size:14px}
+.qhome .qlinks a:hover{background:#2549b9}
+.orbit{position:absolute;inset:0 18% 0 31%;pointer-events:none}
+.orbit i{position:absolute;font:500 min(15vw,265px)/1 var(--studio);color:#fff;letter-spacing:-.1em}
+.orbit i:first-child{top:4%;left:5%}
+.orbit i:last-child{bottom:6%;right:7%}
+.qhome .qpoints{position:absolute;left:55%;top:50%;width:auto;height:77%;aspect-ratio:440/290;transform:translate(-50%,-50%);filter:drop-shadow(0 25px 22px #05052b99);pointer-events:none}
+.qpoints .tower{width:100%;height:100%;clip-path:polygon(22.3% 22%,62% 1%,79% 10%,79.5% 92%,71% 97%,22% 90%);filter:hue-rotate(218deg) brightness(1.28) saturate(.84)}
+.qpoints .pin{pointer-events:auto}
+.qhome .qmodel{left:32%;right:22%;bottom:8%}
+.qhome .qspin{left:55%}
+.qhome .dock{background:#06092880;border-color:#b4c5ff33}
+.qhome .qtabs button{background:#ffffff08;border:1px solid #ffffff30;border-radius:5px}
+.qhome .qtabs button:is(:hover,[aria-pressed=true]){background:#7079ff40;border-color:#a7baff}
+.qhome .preselect button{justify-content:center}
+.compareStudio{background:radial-gradient(ellipse at 75% 110%,#262277,transparent 70%),#080b30;color:white;text-align:center;padding-block:65px}
+.compareStudio h2{font:600 clamp(27px,3vw,52px) var(--studio);margin:0;letter-spacing:-.045em}
+.compareStudio p{color:#bcc4ed;font-size:14px}
+.compareStudio>div{display:flex;gap:24px;max-width:1050px;margin:32px auto 0}
+.compareStudio a{flex:1;min-width:0;padding:28px;text-align:left;background:#ffffff06;border:1px solid #8c92fe4a;border-radius:16px;color:white;transition:.3s}
+.compareStudio a:hover{background:#ffffff10;transform:translateY(-4px)}
+.compareStudio strong,.compareStudio span{display:flex;align-items:center;justify-content:space-between}
+.compareStudio strong{font-size:25px;margin-bottom:13px}
+.compareStudio span{font-size:14px;border-bottom:1px solid #ccd4ff25;gap:9px;padding:11px 0;text-align:right}
+.compareStudio small{color:#a4bbff}
+.compareStudio b{display:block;margin-top:18px;font-size:22px}
+.qhome #studio-specs.qblock{padding-bottom:60px}
+@media(prefers-reduced-motion:no-preference){.tower,.orbit i:last-child{animation:studioEnter .65s ease-out}}
+@media(max-width:1050px){.qhome .qpoints{height:64%;left:59%}.qhome .qcopy{width:34%}.orbit{right:10%}.qhome .qmodel{left:36%;right:16%}}
+@media(max-width:800px){
+.substudio{gap:12px;font-size:11px}.substudio strong{font-size:12px}.substudio a:last-child{padding:6px 10px;white-space:nowrap}
+.qhome .qstage .qinner{height:auto;padding-block:clamp(265px,71vw,390px) 27px;text-align:center}
+.qhome .qpoints,.qhome .qmodel{top:12px;left:50%;transform:translateX(-50%);height:clamp(206px,58vw,330px)}
+.qhome .qmodel{width:100%;right:auto}
+.orbit{inset:0 5% auto;height:clamp(240px,68vw,375px)}.orbit i{font-size:clamp(80px,25vw,130px)}
+.qhome .qspin{top:clamp(222px,60vw,340px);left:50%}
+.qhome .qcopy{width:100%}.qhome .qcopy small,.qhome .qlinks{justify-content:center}
+.qhome .qcopy p,.qhome .qsummary{margin:auto;font-size:14px}
+.qhome .qlinks{margin-top:15px}
+.compareStudio>div{flex-direction:column;gap:14px}.compareStudio{padding-block:35px}.compareStudio a{padding:19px}
+}
+
+.qhome .preselect button{min-width:0;overflow-wrap:anywhere}.qhome .qstage .preselect{max-width:100%}
+@media(max-width:800px){.qhome .qstage .qinner{padding-top:clamp(275px,73vw,397px)}.qhome .qstage .preselect button{font-size:clamp(11px,3vw,14px)}}
