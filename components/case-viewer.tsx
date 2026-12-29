@@ -60,12 +60,12 @@ function Chassis({parts,active}:PreviewProps){
     {[0,180].map(angle=><div key={angle} className="qc-feet" style={{transform:"rotateY("+angle+"deg) translateZ(54px)"}}/>)}
   </div>;
 }
-export function CaseViewer({parts,active}:PreviewProps){
+export function CaseViewer({parts,active,onPick}:PreviewProps & {onPick:(key:string)=>void}){
   const [ready,setReady]=useState(false);
   const scene=useRef<HTMLDivElement>(null);
   const drag=useRef<number|null>(null);
   const previous=useRef(parts);
-  const angle=useRef(32);
+  const angle=useRef(26);
   const [play,setPlay]=useState(false);
   const [visible,setVisible]=useState(false);
 
@@ -73,7 +73,7 @@ export function CaseViewer({parts,active}:PreviewProps){
     if(previous.current===parts)return;
     previous.current=parts;
     setPlay(false);
-    if(play && Math.cos(angle.current*Math.PI/180)<0.4)rotate(32-angle.current);
+    if(Math.cos(angle.current*Math.PI/180)<0.65)rotate(26-angle.current);
   },[parts,play]);
 
   function rotate(degrees:number){
@@ -94,7 +94,7 @@ export function CaseViewer({parts,active}:PreviewProps){
     const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
     observer.observe(el);
     const motion=matchMedia("(prefers-reduced-motion: reduce)");
-    setPlay(!motion.matches);
+    setPlay(false);
     const stop=()=>setPlay(false);
     motion.addEventListener("change",stop);
     return ()=>{resize.disconnect();observer.disconnect();motion.removeEventListener("change",stop)};
@@ -112,7 +112,7 @@ export function CaseViewer({parts,active}:PreviewProps){
   },[play,visible]);
 
   return <section className="qc-viewer" aria-label="Interactive PC preview" data-running={play&&visible}>
-    <div className="qc-title"><small>QUANTA CUSTOM SERIES</small><h2>Build your <em>dream PC.</em></h2></div>
+    <div className="qc-title"><small>QUANTA CUSTOM SERIES</small>{parts.Case?<h2 className="qc-model">{parts.Case.name}</h2>:<h2>Build your <em>dream PC.</em></h2>}</div>
     <div ref={scene} className="qc-scene" tabIndex={0} role="group"
       aria-label="3D tower. Drag horizontally or press left and right arrows to rotate."
       onKeyDown={e=>{
@@ -131,18 +131,18 @@ export function CaseViewer({parts,active}:PreviewProps){
       }}
       onLostPointerCapture={()=>{drag.current=null}}>
       <div className="qc-platform"/>
-      <MeshViewer parts={parts} angle={angle} playing={play&&visible} onReady={setReady}/>
+      <MeshViewer inspectCPU={active==="CPU"} onPick={onPick} parts={parts} angle={angle} playing={play&&visible} onReady={setReady}/>
       {!ready&&<div className="qc-tilt"><Chassis parts={parts} active={active}/></div>}
     </div>
     <div className="qc-controls">
-      <p>360° view · Drag or swipe to rotate</p>
+      <p>Drag to rotate · Tap a fitted part to change it</p>
       <div>
         <button aria-label="Rotate left" onClick={()=>manual(30)}><ChevronLeft/></button>
         <button onClick={()=>setPlay(!play)}>{play?<Pause/>:<Play/>}{play?"Pause":"Auto rotate"}</button>
         <button onClick={()=>manual(32-angle.current)}><RotateCcw/>Reset</button>
         <button aria-label="Rotate right" onClick={()=>manual(-30)}><ChevronRight/></button>
       </div>
-      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>{ready?"3D preview · Approximate unless a model is supplied":"Illustrative preview"}{parts.OS?" · "+parts.OS.name:""}</small>
+      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>{ready?"3D preview · Approximate unless a model is supplied":"Illustrative preview"}{active==="CPU"&&parts.CPU&&parts.Cooler?" · Cooler hidden to show CPU":""}</small>
     </div>
   </section>;
 }

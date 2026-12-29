@@ -9,7 +9,7 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
   const camera=new T.PerspectiveCamera(32,1,1,6000);
   const scene=new T.Scene();
   scene.add(new T.HemisphereLight(0xffffff,0xbba195,1.65));
-  for(const [x,y,z,color,power] of [[400,380,600,0xffe4c9,2],[-350,480,220,0xe1ecff,2.6],[450,100,-250,0xff7225,4]]){
+  for(const [x,y,z,color,power] of [[400,380,600,0xfff8f3,1.85],[-350,480,220,0xe1ecff,2.6],[450,100,-250,0xffdec0,1.5]]){
     const light=new T.DirectionalLight(color,power);
     light.position.set(x,y,z);scene.add(light);
   }
@@ -30,11 +30,15 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
     draw();
   });
   resize.observe(canvas);
-  function update(parts:Assembly){
+  function update(parts:Assembly,inspectCPU:boolean){
     const version=++generation;
     if(build){scene.remove(build.root);disposeObject(build.root)}
     build=assemble(parts);
     const slots=new Map(Array.from(build.mount,([key,node])=>[key,new T.Box3().setFromObject(node)]));
+    if(inspectCPU&&parts.CPU){
+      const cooler=build.mount.get("Cooler");
+      if(cooler)cooler.visible=false;
+    }
     scene.add(build.root);
     canvas.dataset.slots=Array.from(build.mount.keys()).join(",");
     canvas.dataset.models="";
@@ -67,6 +71,21 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
       }).catch(()=>{if(version===generation)console.warn("Using generated geometry for",key)});
     }
   }
+  function pick(x:number,y:number){
+    if(!build)return;
+    const bounds=canvas.getBoundingClientRect();
+    const ray=new T.Raycaster();
+    ray.setFromCamera(new T.Vector2(2*(x-bounds.left)/bounds.width-1,1-2*(y-bounds.top)/bounds.height),camera);
+    const hits=ray.intersectObjects([...build.mount.values()],true);
+    for(const hit of hits){
+      if(hit.object instanceof T.Mesh && hit.object.material.transparent)continue;
+      let node:T.Object3D|null=hit.object;
+      while(node&&node.visible){
+        if(node.parent===build.root)return node.name;
+        node=node.parent;
+      }
+    }
+  }
   let frame=0;
   function run(enabled:boolean){
     cancelAnimationFrame(frame);
@@ -80,14 +99,14 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
     }
     if(enabled)frame=requestAnimationFrame(tick);
   }
-  return {update,run,draw,dispose(){
+  return {pick,update,run,draw,dispose(){
     generation++;cancelAnimationFrame(frame);resize.disconnect();
     if(build)disposeObject(build.root);
     renderer.dispose();
   }};
 }
 
-export default function MeshViewer({parts,angle,playing,onReady}:{parts:Assembly;angle:RefObject<number>;playing:boolean;onReady:(ready:boolean)=>void}){
+export default function MeshViewer({parts,inspectCPU,angle,playing,onReady,onPick}:{inspectCPU:boolean;onPick:(key:string)=>void;parts:Assembly;angle:RefObject<number>;playing:boolean;onReady:(ready:boolean)=>void}){
   const canvas=useRef<HTMLCanvasElement>(null);
   const viewer=useRef<ReturnType<typeof setup>|null>(null);
   const [failed,setFailed]=useState(false);
@@ -106,7 +125,24 @@ export default function MeshViewer({parts,angle,playing,onReady}:{parts:Assembly
       viewer.current?.dispose();viewer.current=null;
     };
   },[angle,onReady]);
-  useEffect(()=>{viewer.current?.update(parts)},[parts]);
+  useEffect(()=>{
+    const el=canvas.current?.parentElement;
+    if(!el||failed)return;
+    let start:PointerEvent|undefined;
+    function down(e:PointerEvent){if(e.isPrimary&&e.button===0)start=e}
+    function up(e:PointerEvent){
+      if(start?.pointerId!==e.pointerId)return;
+      if(Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)<5){
+        const hit=viewer.current?.pick(e.clientX,e.clientY);
+        if(hit)onPick(hit);
+      }
+      start=undefined;
+    }
+    el.addEventListener("pointerdown",down);
+    el.addEventListener("pointerup",up);
+    return ()=>{el.removeEventListener("pointerdown",down);el.removeEventListener("pointerup",up)};
+  },[onPick,failed]);
+  useEffect(()=>{viewer.current?.update(parts,inspectCPU)},[parts,inspectCPU]);
   useEffect(()=>{viewer.current?.run(playing&&!failed)},[playing,failed]);
   return <canvas hidden={failed} className="qc-webgl" ref={canvas} aria-hidden="true"/>;
 }
