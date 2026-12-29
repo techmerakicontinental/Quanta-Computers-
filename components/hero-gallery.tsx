@@ -1,6 +1,6 @@
 "use client";
-import "@fontsource/barlow-condensed/latin-800-italic.css";
-import "@fontsource-variable/space-grotesk";
+
+
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {ArrowRight,Box,ChevronRight,Rotate3D,Pause,Play,RotateCcw} from 'lucide-react';

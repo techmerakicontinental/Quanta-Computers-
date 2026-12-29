@@ -1,0 +1,99 @@
+body:not(:has(.admin-app,.admin-login)){
+ --brand-teal:#264ccd;--accent:#284cde;--brand-dark:#0d163c;--line:#d8e0f7;--muted:#526187;--glass:#fff;--ice:linear-gradient(115deg,#fff,#e9edff);--font-quanta:var(--studio);
+ --cobalt:radial-gradient(ellipse at 57% 40%,#4143d9,#141567 55%,#080b30);
+ background:#f2f5ff;color:#101733;font-family:var(--studio);
+ & main{min-height:65vh}
+ & :is(h1,h2,h3,h4,input,button,select,textarea){font-family:var(--studio)}
+ & .nav .customer-links a:hover,& .nav .logo span{color:#9cbaff!important}
+ & .nav .customer-links b{font-size:11px}
+ & .quanta-intro{background:var(--cobalt)}
+ & .footer.footer{background:#040518;--brand-teal:#98adff;border-color:#28295d}
+ & .footer.footer .logo span,& .footer.footer a:hover{color:#93b4ff!important}
+ & main :is(.eyebrow,.textblue,.brand,.price,.rig-option b,.rig-checkout strong,.rig-cart-link){color:#2548c7}
+ & :is(.btn:not(.secondary),.shop-product .addrow .btn,.platforms button,.rig-checkout button,.rig-inspector>button){background:linear-gradient(115deg,#204bcc,#5940d6);color:white;border-radius:8px;border-color:transparent}
+ & :is(.btn:not(.secondary),.shop-product .addrow .btn,.platforms button):hover{background:#1739ae;color:white}
+ & :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #749cff;outline-offset:3px}
+ & input[type=radio],& input[type=checkbox]{accent-color:#4359ed}
+ & main .shell:not(.qinner,.dock) :is(.card,.filters,.banner,.detailvisual,.rig-option){border-color:#dbe1f6}
+ & .shophead:has(h1) h1,& .detail h1{font-weight:650;letter-spacing:-.05em;line-height:1.08}
+ & .hardwareHero{background:linear-gradient(90deg,#050930 5%,#151569e6 52%,#3937ff35),url(/quanta-hero-1.webp) right center / cover;margin:28px 0;padding:clamp(24px,5vw,80px);border-radius:19px}
+ & main .hardwareHero :is(h1,.eyebrow,.sub){color:#fff;max-width:620px}
+ & main .hardwareHero .eyebrow{color:#b6cdff}
+ & .detailvisual{padding:0;overflow:hidden;background:var(--cobalt)}
+ & .detailvisual .productvisual{width:100%;height:100%;min-height:310px;background:transparent;color:#adcaff;position:relative}
+ & .detailvisual img{object-fit:cover}
+ & .detailvisual .uploaded{background:white}
+ & .detailvisual .uploaded img{object-fit:contain}
+ & main .shop-product.card{background:#0b1036;border:1px solid #323b77;box-shadow:0 12px 28px #01032d18}
+ & main .shop-product .productvisual:not(.uploaded){background:var(--cobalt);color:#b9ccff}
+ & main .shop-product :is(.tag,.brand){color:#a8caff}
+ & main .shop-product .price{color:white}
+ & main .shop-product .iconbtn{background:#1b2152;border-color:#414982}
+ & main .shop-product .iconbtn:is(:hover,[aria-pressed=true]){color:#89b5ff;border-color:#89b5ff}
+ & .configurator .qc-viewer{background:var(--cobalt)}
+ & .qc-viewer :is(.qc-title em,.qc-title small,.qc-controls svg){color:#adcaff}
+ & .qc-viewer :is(.qc-controls button,.qc-inspect){background:#101448;border-color:#8188f6}
+ & .qc-viewer .qc-platform{background:#7f71ff38;border-color:#aaa5ff;box-shadow:0 0 45px #786beb,inset 0 0 23px #977afbaa}
+ & .configurator :is(.rig-navigation button.active,.rig-option.selected,.rig-option:hover){background:#e9edff;color:#182eb6;box-shadow:inset 0 0 0 1px #4055ed}
+ & .platforms button[aria-pressed=true]{background:#080b30}
+ & .configurator :is(.rig-power,.rig-navigation,.rig-inspector){background:#f1f4ff}
+ & .qhome{background:#080b30;color:white}
+ & .qhome :is(.qhead h2,.qhead a,.use-cases h2,.buildGuide h2,.storyGrid h3){color:white}
+ & .qhome .qparts a{background:linear-gradient(145deg,#30398b,#101442);border-color:#414a8c;color:white}
+ & .qhome :is(.qparts small,.notice,.use-cases .sectionhead p,.use-cases .eyebrow){color:#b6c7ff}
+ & .qhome .qblock{padding-block:44px}
+ & .qhome .banner{background:linear-gradient(110deg,#1c2865,#3434a2);border:1px solid #4656ad;color:white}
+ & .qhome .banner :is(h2,p){color:white}
+ & .qhome .use-grid button{filter:hue-rotate(218deg);color:#ffa36e}
+ & .qhome #reviews{margin:0;background:#0e1240;color:white}
+ & #reviews .sectionhead h2{color:white}
+ & #reviews :is(.review-empty,.review-rail article){color:#151947;background:#f4f7ff}
+ & .buildStories,& .buildGuide{padding-block:58px}
+ & .storyGrid,& .buildGuide{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+ & .storyGrid a{min-height:365px;padding:clamp(22px,3vw,50px);border:1px solid #44498e;border-radius:16px;color:white;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(90deg,#060a30fa,#171a62a8),url(/quanta-hero-2.webp) center/cover}
+ & .storyGrid a+a{background-image:linear-gradient(90deg,#060a30fa,#171a6277),url(/quanta-hero-1.webp)}
+ & :is(.storyGrid,.buildGuide) small{color:#aacaff;font-weight:600;letter-spacing:.18em}
+ & :is(.storyGrid h3,.buildGuide h2){font:600 clamp(26px,2.6vw,44px)/1.08 var(--studio);letter-spacing:-.045em;margin:22px 0 12px;max-width:420px}
+ & :is(.storyGrid,.buildGuide) p{line-height:1.6;max-width:430px;color:#e1e7ff;margin:0 0 24px}
+ & .storyGrid span{margin-top:auto;display:flex;gap:12px;align-items:center;font-weight:700}
+ & .buildGuide{background:linear-gradient(120deg,#242895,#10144c)}
+ & .buildGuide details{border-bottom:1px solid #ffffff42}
+ & .buildGuide summary{display:flex;justify-content:space-between;cursor:pointer;padding:20px 0;font-weight:600}
+ & .buildGuide summary:after{content:"+"}
+ & .buildGuide details[open] summary:after{content:"−"}
+ @media(max-width:760px){& .storyGrid,& .buildGuide{grid-template-columns:1fr}& .qhome :is(.buildStories,.buildGuide,.qblock){padding-block:28px}}
+ @media(prefers-reduced-motion:no-preference){
+  & main :is(.detail,.shophead,.qc-title,.shop-product,.rig-picker,.buildGuide details[open] p){animation:studioEnter .45s ease-out}
+  & :is(.storyGrid a,.shop-product,.btn,.qparts a){transition:transform .28s,box-shadow .28s}
+  & :is(.storyGrid a,.shop-product,.qparts a):hover{transform:translateY(-4px);box-shadow:0 12px 36px #3249c63b}
+  @supports(animation-timeline:view()){
+   & .qhome :is(.qblock,.buildGuide,.storyGrid,.use-grid,.compareStudio){animation:studioEnter linear both;animation-timeline:view();animation-range:entry 0% entry 24%}
+  }
+ }
+}
+
+body:not(:has(.admin-app,.admin-login)){
+ & main> .shell:has(>.shophead>h1):not(:has(.hardwareHero)){padding-block:36px}
+ & main> .shell>.shophead:has(>h1):not(.hardwareHero){
+  background:linear-gradient(100deg,#070b38 12%,#191974ed 52%,#2728a459),url(/quanta-hero-1.webp) right center/cover;
+  color:white;padding:clamp(24px,4vw,62px);border-radius:20px;margin:0 0 30px;
+ }
+ & main .shophead:has(>h1):not(.hardwareHero)>:is(h1,.spec,.eyebrow,.sub,.spec a){color:white}
+ & main .shophead:has(>h1)>form{color:#101635;background:#fff;margin-top:20px}
+ & main .shophead:has(>h1)>form label{color:#101635}
+ & .qhome :is(#studio-specs,#pc-inquiry){scroll-margin-top:155px}
+ & .nav .navlinks a:hover,&:has(.configurator) .navlinks a[href="/pc-builder"]{color:#adcaff}
+ & .qhome .use-grid button{color:#ffc28d}
+ & .shop-product .productvisual img[src*="quanta-hero"],& .detailvisual img[src*="quanta-hero"]{filter:hue-rotate(218deg)}
+ & .qhome .banner{border-color:#4656ad!important}
+ & .qhome .qparts a:hover{border-color:#adcaff}
+ & .qhome .quote label:has(input:checked){background:#eceeff;border-color:#4055ed}
+ & .qhome .quote input{accent-color:#4055ed}
+ & main .shophead>p.spec a.textblue{color:#c4ddff!important;text-decoration:underline}
+ & .qhome .quote b{color:#2342b4}
+ & .qhome .quote progress{accent-color:#4055ed}
+ & .qhome .quote{color:#101635}
+ & .qhome .quote h2{color:#101635}
+ & .qhome .use-cases dialog h2{color:#101635}
+ & .qhome .use-cases dialog .eyebrow{color:#284cde}
+}

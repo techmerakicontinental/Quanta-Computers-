@@ -1,16 +1,16 @@
-body:has(.qhome){--studio:"Space Grotesk Variable",Arial,sans-serif;--orange:#ff6225;--gutter:max(5vw,(100vw - 1440px)/2)}
-body:has(.qhome)>div.topline{display:none}
-body:has(.qhome)>header.nav{background:#0b0b0d;grid-template-columns:auto 1fr minmax(145px,16vw) auto;gap:2vw;padding:0 var(--gutter);height:78px;border-bottom:1px solid #ffffff1c}
-body:has(.qhome) header.nav .navlinks{grid-column:2;grid-row:1;background:none;box-shadow:none;color:#ddd;text-transform:none;font:600 14px var(--studio);gap:1.7vw;padding:0}
-body:has(.qhome) header.nav .navlinks a:is(:hover,[href="/"]){color:var(--orange)}
-body:has(.qhome) header.nav .logo{font:italic 800 26px "Barlow Condensed";letter-spacing:-.03em;display:flex;gap:0;align-items:center}
-body:has(.qhome) header.nav .logo b{font-weight:800;color:white!important}
-body:has(.qhome) header.nav .logo span{font-size:inherit!important;font-weight:800!important;margin-left:4px;color:var(--orange)!important}
-body:has(.qhome) header.nav .hardware-search{margin:0;grid-column:3;grid-row:1;width:100%;background:#1b1b1e;border:1px solid #36363a;border-radius:28px;overflow:hidden}
-body:has(.qhome) header.nav .hardware-search input{background:#1b1b1e;color:white;font:13px var(--studio);height:39px;border:0;padding:0 0 0 16px;min-width:0}
-body:has(.qhome) .hardware-search button{color:#eee;background:transparent}
-body:has(.qhome) header.nav .customer-links a{font-size:0;gap:0}
-body:has(.qhome) header.nav .customer-links svg{width:20px;height:20px}
+body:not(:has(.admin-app,.admin-login)){--studio:"Space Grotesk Variable",Arial,sans-serif;--orange:#74aaff;--gutter:max(5vw,(100vw - 1440px)/2)}
+body:not(:has(.admin-app,.admin-login))>div.topline{display:none}
+body:not(:has(.admin-app,.admin-login))>header.nav{background:#0b0b0d;grid-template-columns:auto 1fr minmax(145px,16vw) auto;gap:2vw;padding:0 var(--gutter);height:78px;border-bottom:1px solid #ffffff1c}
+body:not(:has(.admin-app,.admin-login)) header.nav .navlinks{grid-column:2;grid-row:1;background:none;box-shadow:none;color:#ddd;text-transform:none;font:600 14px var(--studio);gap:1.7vw;padding:0}
+body:not(:has(.admin-app,.admin-login)) header.nav .navlinks a:hover{color:var(--orange)}
+body:not(:has(.admin-app,.admin-login)) header.nav .logo{font:italic 800 26px "Barlow Condensed";letter-spacing:-.03em;display:flex;gap:0;align-items:center}
+body:not(:has(.admin-app,.admin-login)) header.nav .logo b{font-weight:800;color:white!important}
+body:not(:has(.admin-app,.admin-login)) header.nav .logo span{font-size:inherit!important;font-weight:800!important;margin-left:4px;color:var(--orange)!important}
+body:not(:has(.admin-app,.admin-login)) header.nav .hardware-search{margin:0;grid-column:3;grid-row:1;width:100%;background:#1b1b1e;border:1px solid #36363a;border-radius:28px;overflow:hidden}
+body:not(:has(.admin-app,.admin-login)) header.nav .hardware-search input{background:#1b1b1e;color:white;font:13px var(--studio);height:39px;border:0;padding:0 0 0 16px;min-width:0}
+body:not(:has(.admin-app,.admin-login)) .hardware-search button{color:#eee;background:transparent}
+body:not(:has(.admin-app,.admin-login)) header.nav .customer-links a{font-size:0;gap:0}
+body:not(:has(.admin-app,.admin-login)) header.nav .customer-links svg{width:20px;height:20px}
 .qhome{font-family:var(--studio);background:#f6f6f6;color:#131316}
 .qhome .shell{max-width:none;width:100%;margin:auto;padding-inline:var(--gutter)}
 .qstage{isolation:isolate;position:relative;overflow:hidden;background:#09090b;color:white}
@@ -79,16 +79,16 @@ body:has(.qhome) header.nav .customer-links svg{width:20px;height:20px}
 }
 @media(max-width:1150px){
 .docklabel,.qtabs svg:last-child{display:none}
-body:has(.qhome)>header.nav{grid-template-columns:auto 1fr auto;height:auto;gap:10px;padding-top:14px}
-body:has(.qhome) header.nav .navlinks{grid-row:2;grid-column:1/-1;gap:4vw;padding:10px 0 17px}
-body:has(.qhome) header.nav .hardware-search{grid-column:2;max-width:360px;justify-self:center}
+body:not(:has(.admin-app,.admin-login))>header.nav{grid-template-columns:auto 1fr auto;height:auto;gap:10px;padding-top:14px}
+body:not(:has(.admin-app,.admin-login)) header.nav .navlinks{grid-row:2;grid-column:1/-1;gap:4vw;padding:10px 0 17px}
+body:not(:has(.admin-app,.admin-login)) header.nav .hardware-search{grid-column:2;max-width:360px;justify-self:center}
 .qparts{grid-template-columns:repeat(3,1fr)}
 .qlinks a{font-size:13px;padding-inline:12px}
 }
 @media(max-width:800px){
-body:has(.qhome)>header.nav{grid-template-columns:1fr auto}
-body:has(.qhome) header.nav .hardware-search{grid-column:1/-1;grid-row:2;max-width:none}
-body:has(.qhome) header.nav .navlinks{grid-row:3;font-size:12px;justify-content:space-between;gap:5px;padding:3px 0 13px}
+body:not(:has(.admin-app,.admin-login))>header.nav{grid-template-columns:1fr auto}
+body:not(:has(.admin-app,.admin-login)) header.nav .hardware-search{grid-column:1/-1;grid-row:2;max-width:none}
+body:not(:has(.admin-app,.admin-login)) header.nav .navlinks{grid-row:3;font-size:12px;justify-content:space-between;gap:5px;padding:3px 0 13px}
 .qstage>img,.qpoints{left:0;width:100%;height:clamp(245px,65vw,350px)}
 .qstage>img{mask-image:linear-gradient(#000 68%,transparent)}
 .qinner{padding-block:clamp(233px,62vw,335px) 26px}
@@ -118,5 +118,5 @@ body:has(.qhome) header.nav .navlinks{grid-row:3;font-size:12px;justify-content:
 .pin2 b{position:absolute;right:100%}
 }
 
-body:has(.qhome) header.nav .hardware-search:focus-within{border-color:var(--orange)}
+body:not(:has(.admin-app,.admin-login)) header.nav .hardware-search:focus-within{border-color:var(--orange)}
 .pin{width:30px;white-space:nowrap}.pin span{flex:none}

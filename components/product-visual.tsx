@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import { useState } from "react";
 import { Cpu, CircuitBoard, Monitor, MemoryStick, HardDrive, Plug, PcCase, Fan, PanelsTopLeft, Keyboard, Mouse, Headphones, Package } from "lucide-react";
