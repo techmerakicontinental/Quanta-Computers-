@@ -9,8 +9,19 @@
 .cab-grid img{width:100%;height:128px}
 .cab-list small,.cab-gallery a{color:#b13a0c;margin-top:auto;font-weight:600}
 .cab-gallery{margin-bottom:18px;align-items:center;background:#fffaf7;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
-.cab-gallery>img{height:220px;background:white;border-radius:8px}
 .cab-gallery summary{cursor:pointer;margin:10px 0}
-.cab-angles,.cab-pages{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.cab-angles button{padding:3px}
+.cab-pages{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .cab-pages{justify-content:space-between}
+
+.qc-viewer.cabinet-photos{background:#fff;color:#222;border-right:1px solid #eee}
+.cabinet-photos .qc-title small{color:#ad390c}
+.cab-photo{position:relative;min-height:0;margin:10px 0}
+.cab-photo img{object-fit:contain;padding:0 50px}
+.cab-photo button{position:absolute;top:50%;transform:translateY(-50%);left:10px;border-radius:50%;width:38px;height:38px;background:#222;color:white;font-size:26px;line-height:1}
+.cab-photo button:last-child{left:auto;right:10px}
+.cab-caption{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#161616;color:white;font-size:14px}
+.cab-caption span,.cab-caption button{white-space:nowrap}
+.cab-caption button,.return-photo{border-radius:7px;background:#bc3c09;color:white;padding:10px 14px}
+.return-photo{margin-bottom:12px}
+.cab-grid button{scroll-margin-top:310px}
+@media(max-width:600px){.cab-caption{font-size:12px;padding:8px;gap:7px}.cab-caption button{padding:9px}.cab-caption strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
