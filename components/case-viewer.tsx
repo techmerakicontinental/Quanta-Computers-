@@ -1,4 +1,6 @@
 "use client";
+import dynamic from "next/dynamic";
+const MeshViewer=dynamic(()=>import("./mesh-viewer"),{ssr:false});
 import {useEffect,useRef,useState} from "react";
 import {ChevronLeft,ChevronRight,Pause,Play,RotateCcw} from "lucide-react";
 import "./case-viewer.css";
@@ -59,6 +61,7 @@ function Chassis({parts,active}:PreviewProps){
   </div>;
 }
 export function CaseViewer({parts,active}:PreviewProps){
+  const [ready,setReady]=useState(false);
   const scene=useRef<HTMLDivElement>(null);
   const drag=useRef<number|null>(null);
   const previous=useRef(parts);
@@ -76,6 +79,7 @@ export function CaseViewer({parts,active}:PreviewProps){
   function rotate(degrees:number){
     angle.current=(angle.current+degrees)%360;
     scene.current?.style.setProperty("--turn",angle.current+"deg");
+    scene.current?.dispatchEvent(new Event("quanta-rotate"));
   }
   function manual(delta:number){
     setPlay(false);
@@ -127,7 +131,8 @@ export function CaseViewer({parts,active}:PreviewProps){
       }}
       onLostPointerCapture={()=>{drag.current=null}}>
       <div className="qc-platform"/>
-      <div className="qc-tilt"><Chassis parts={parts} active={active}/></div>
+      <MeshViewer parts={parts} angle={angle} playing={play&&visible} onReady={setReady}/>
+      {!ready&&<div className="qc-tilt"><Chassis parts={parts} active={active}/></div>}
     </div>
     <div className="qc-controls">
       <p>360° view · Drag or swipe to rotate</p>
@@ -137,7 +142,7 @@ export function CaseViewer({parts,active}:PreviewProps){
         <button onClick={()=>manual(32-angle.current)}><RotateCcw/>Reset</button>
         <button aria-label="Rotate right" onClick={()=>manual(-30)}><ChevronRight/></button>
       </div>
-      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>Illustrative preview · Models may vary</small>
+      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>{ready?"3D preview · Approximate unless a model is supplied":"Illustrative preview"}{parts.OS?" · "+parts.OS.name:""}</small>
     </div>
   </section>;
 }

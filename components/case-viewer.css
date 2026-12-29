@@ -114,3 +114,5 @@ body .configurator .active .rig-nav-icon {border-color:#ed5926;color:#cf4313}
   body .configurator .qc-viewer {position:relative}
 }
 .qc-window .qc-drive {font-size:8px;line-height:1.05}
+
+.qc-webgl {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

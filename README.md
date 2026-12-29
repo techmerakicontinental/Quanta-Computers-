@@ -49,3 +49,22 @@ Set Supabase Authentication → URL Configuration → Site URL to
 Set NEXT_PUBLIC_SITE_URL to the production origin in Vercel. Keep localhost
 only in local development and in the additional development redirect list.
 After confirming, sign in with the registered email and password.
+## PC builder model assets
+
+Place licensed, self-contained, uncompressed GLB files in public/models and redeploy.
+Use the admin product specifications editor, one key=value per line:
+
+    model3d=example-case-white.glb
+    color=white
+    caseDesign=glass
+
+Use simple filenames (letters, numbers, hyphens or underscores). Give each finish its own
+GLB with baked materials. Use +Y up, front toward +X and window toward +Z, with
+parts oriented as installed. Avoid opaque window materials and use an empty chassis.
+The viewer centers and uniformly fits each asset to the corresponding component slot.
+It does not infer exact mounting points or check mechanical fit from geometry.
+
+Without a file, the generated chassis uses color (black, white, silver, grey, red,
+pink, blue, or a six-digit hex code) and caseDesign (mesh, solid, glass, compact).
+Unspecified finishes default to black unless the product name indicates a color.
+Unavailable models fall back to generated geometry. OS selections are text only.

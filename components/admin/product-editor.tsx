@@ -138,7 +138,7 @@ export async function ProductEditor({ id, view, returnTo }: {
           Compatibility keys: socket, memoryType, formFactor,
           supportedFormFactors (comma-separated), tdp, wattage, gpuLengthMm,
           maxGpuLengthMm, coolerSocket (comma-separated), storageInterfaces
-          (comma-separated), interface. Missing specifications remain unknown.
+          (comma-separated), interface. 3D preview keys: color=white (or #hex), caseDesign=mesh, glass, solid or compact, model3d=filename.glb (deployed in public/models).
         </p>
         <div className="admin-grid">
           <Toggle

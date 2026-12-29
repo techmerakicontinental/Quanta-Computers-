@@ -1,0 +1,112 @@
+"use client";
+import * as T from "three";
+import {useEffect,useRef,useState,type RefObject} from "react";
+import {assemble,disposeObject,spec,type Assembly} from "./pc-mesh";
+
+function setup(canvas:HTMLCanvasElement,angle:RefObject<number>){
+  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const camera=new T.PerspectiveCamera(32,1,1,6000);
+  const scene=new T.Scene();
+  scene.add(new T.HemisphereLight(0xffffff,0xbba195,1.65));
+  for(const [x,y,z,color,power] of [[400,380,600,0xffe4c9,2],[-350,480,220,0xe1ecff,2.6],[450,100,-250,0xff7225,4]]){
+    const light=new T.DirectionalLight(color,power);
+    light.position.set(x,y,z);scene.add(light);
+  }
+  let build:ReturnType<typeof assemble>|undefined;
+  let generation=0;
+  function draw(){
+    if(!build)return;
+    build.root.rotation.y=-angle.current*Math.PI/180;
+    renderer.render(scene,camera);
+  }
+  const resize=new ResizeObserver(()=>{
+    const {clientWidth:w,clientHeight:h}=canvas;
+    if(!w||!h)return;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    camera.position.set(0,220,1190).multiplyScalar(Math.max(1,.9/camera.aspect));
+    camera.lookAt(0,-6,0);camera.updateProjectionMatrix();
+    draw();
+  });
+  resize.observe(canvas);
+  function update(parts:Assembly){
+    const version=++generation;
+    if(build){scene.remove(build.root);disposeObject(build.root)}
+    build=assemble(parts);
+    const slots=new Map(Array.from(build.mount,([key,node])=>[key,new T.Box3().setFromObject(node)]));
+    scene.add(build.root);
+    canvas.dataset.slots=Array.from(build.mount.keys()).join(",");
+    canvas.dataset.models="";
+    draw();
+    for(const [key,mount] of build.mount){
+      const file=spec(parts[key],"model3d");
+      if(!/^[a-z0-9_-]+\.glb$/i.test(file))continue;
+      void import("three/examples/jsm/loaders/GLTFLoader.js").then(async ({GLTFLoader})=>{
+        if(version!==generation)return;
+        const manager=new T.LoadingManager();
+        const path="/models/"+file;
+        manager.setURLModifier(url=>{
+          if(url===path||url.startsWith("blob:")||url.startsWith("data:"))return url;
+          throw Error("Only self-contained GLBs are supported");
+        });
+        const model=(await new GLTFLoader(manager).loadAsync(path)).scene;
+        if(version!==generation){disposeObject(model);return}
+        const bounds=new T.Box3().setFromObject(model);
+        const dimensions=bounds.getSize(new T.Vector3());
+        const target=slots.get(key)!;
+        const size=target.getSize(new T.Vector3());
+        const scale=Math.min(size.x/dimensions.x,size.y/dimensions.y,size.z/dimensions.z);
+        if(bounds.isEmpty()||!Number.isFinite(scale)||scale<=0){disposeObject(model);return}
+        model.scale.multiplyScalar(scale);
+        model.position.sub(bounds.getCenter(new T.Vector3()).multiplyScalar(scale));
+        model.position.add(target.getCenter(new T.Vector3()).sub(mount.position));
+        mount.children.forEach(child=>child.visible=false);mount.add(model);
+        canvas.dataset.models+=" "+key;
+        draw();
+      }).catch(()=>{if(version===generation)console.warn("Using generated geometry for",key)});
+    }
+  }
+  let frame=0;
+  function run(enabled:boolean){
+    cancelAnimationFrame(frame);
+    let last=performance.now(),previous=NaN;
+    function tick(now:number){
+      if(now-last>=32 && build){
+        for(const rotor of build.rotors)rotor.rotation.z+=Math.min(now-last,80)*.002;
+        last=now;draw();previous=angle.current;
+      }else if(previous!==angle.current){draw();previous=angle.current}
+      frame=requestAnimationFrame(tick);
+    }
+    if(enabled)frame=requestAnimationFrame(tick);
+  }
+  return {update,run,draw,dispose(){
+    generation++;cancelAnimationFrame(frame);resize.disconnect();
+    if(build)disposeObject(build.root);
+    renderer.dispose();
+  }};
+}
+
+export default function MeshViewer({parts,angle,playing,onReady}:{parts:Assembly;angle:RefObject<number>;playing:boolean;onReady:(ready:boolean)=>void}){
+  const canvas=useRef<HTMLCanvasElement>(null);
+  const viewer=useRef<ReturnType<typeof setup>|null>(null);
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>{
+    const el=canvas.current!;
+    function fallback(){setFailed(true);onReady(false)}
+    try{viewer.current=setup(el,angle)}catch{fallback();return}
+    el.addEventListener("webglcontextlost",fallback);
+    onReady(true);
+    const redraw=()=>viewer.current?.draw();
+    const parent=el.parentElement!;
+    parent.addEventListener("quanta-rotate",redraw);
+    return ()=>{
+      parent.removeEventListener("quanta-rotate",redraw);
+      el.removeEventListener("webglcontextlost",fallback);
+      viewer.current?.dispose();viewer.current=null;
+    };
+  },[angle,onReady]);
+  useEffect(()=>{viewer.current?.update(parts)},[parts]);
+  useEffect(()=>{viewer.current?.run(playing&&!failed)},[playing,failed]);
+  return <canvas hidden={failed} className="qc-webgl" ref={canvas} aria-hidden="true"/>;
+}
