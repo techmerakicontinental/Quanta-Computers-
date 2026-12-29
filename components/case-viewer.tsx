@@ -5,6 +5,20 @@ import {useEffect,useRef,useState} from "react";
 import {ChevronLeft,ChevronRight,Pause,Play,RotateCcw} from "lucide-react";
 import "./case-viewer.css";
 
+const references:Record<string,string>={
+  "ryzen-7-7800x3d": "Ryzen 7 7800X3D",
+  "core-i7-14700k": "Core i7-14700K",
+  "geforce-rtx-4070-super": "RTX 4070 SUPER Founders Edition",
+  "radeon-rx-7800-xt": "RX 7800 XT reference card",
+  "b650-wifi-motherboard": "B650 Gaming Plus WiFi",
+  "z790-wifi-motherboard": "Prime Z790-P WiFi",
+  "32gb-ddr5-6000": "Vengeance CMK32GX5M2B6000C36",
+  "1tb-nvme-ssd": "980 PRO 1TB",
+  "2tb-sata-hard-drive": "BarraCuda ST2000DM008",
+  "850w-gold-psu": "MWE Gold 850 V2",
+  "dual-tower-air-cooler": "AK620",
+  "120mm-pwm-case-fan": "P12 PWM"
+};
 function Rotor(){
   return <div className="qc-fan"><div>{Array.from({length:9},(_,i)=>
     <i key={i} style={{transform:"rotate("+i*40+"deg)"}}/>)}</div></div>;
@@ -63,6 +77,7 @@ function Chassis({parts,active}:PreviewProps){
 export function CaseViewer({parts,active,onPick}:PreviewProps & {onPick:(key:string)=>void}){
   const [detail,setDetail]=useState<Category>();
   const canInspect=parts[active]&&active!=="Case"&&active!=="OS";
+  const reference=parts[active]?.sample&&references[parts[active].slug];
   const focus=canInspect&&detail===active?active:undefined;
   const [cad,setCad]=useState(false);
   const [ready,setReady]=useState(false);
@@ -148,7 +163,7 @@ export function CaseViewer({parts,active,onPick}:PreviewProps & {onPick:(key:str
         <button onClick={()=>manual(32-angle.current)}><RotateCcw/>Reset</button>
         <button aria-label="Rotate right" onClick={()=>manual(-30)}><ChevronRight/></button>
       </div>
-      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>{focus?"Brand-inspired preview · Finish may vary":ready&&cad?(parts.Case?.id==="tpcb-cab-29691"?"Lian Li A3 CAD · Recreated wood and glass panels · Illustrative part positions":"Lian Li CAD · Illustrative finish and component positions"):ready?(parts.Case?"Photo-based 3D approximation · Check cabinet photos for exact details":"Illustrative 3D preview"):"Illustrative preview"}{active==="CPU"&&parts.CPU&&parts.Cooler?" · Cooler hidden to show CPU":""}</small>
+      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>{focus?(reference?"Reconstruction based on "+reference+" · Finish may vary":"Illustrative component · Finish may vary"):ready&&cad?(parts.Case?.id==="tpcb-cab-29691"?"Lian Li A3 CAD · Recreated wood and glass panels · Illustrative part positions":"Lian Li CAD · Illustrative finish and component positions"):ready?(parts.Case?"Photo-based 3D approximation · Check cabinet photos for exact details":"Illustrative 3D preview"):"Illustrative preview"}{active==="CPU"&&parts.CPU&&parts.Cooler?" · Cooler hidden to show CPU":""}</small>
     </div>
   </section>;
 }

@@ -56,16 +56,30 @@ export function installHardware(parts:Assembly,slot:Mount,rotors:T.Group[],w:num
    if(face==='right')housing.rotation.y=Math.PI/2;
    if(face==='bottom')housing.rotation.x=Math.PI/2;
    if(face==='top')housing.rotation.x=-Math.PI/2;
-   plate(housing,0,0,0,r,3,ink);
+   if(count!==5)plate(housing,0,0,0,r,3,ink);
    mesh(housing,new T.TorusGeometry(r-1,1.6,6,56),0,0,2,frame);
    const blades=new T.Group();rotors.push(blades);housing.add(blades);
    const shape=new T.Shape();shape.moveTo(-.1*r,.18*r);
    shape.quadraticCurveTo(.04*r,.55*r,-.32*r,.78*r);
    shape.quadraticCurveTo(-.12*r,.92*r,.15*r,.91*r);
    shape.quadraticCurveTo(.4*r,.52*r,.1*r,.18*r);
+   if(count===5){
+     shape.curves.length=0;shape.moveTo(-.13*r,.19*r);
+     shape.bezierCurveTo(.04*r,.42*r,-.38*r,.8*r,-.65*r,.71*r);
+     shape.quadraticCurveTo(-.4*r,1.06*r,.19*r,.94*r);
+     shape.quadraticCurveTo(.53*r,.5*r,.13*r,.19*r);
+     shape.closePath();
+   }
    const fan=new T.InstancedMesh(new T.ExtrudeGeometry(shape,{depth:1,bevelEnabled:false,curveSegments:6}),material(carbon),count);
    for(let i=0;i<count;i++)fan.setMatrixAt(i,new T.Matrix4().makeRotationZ(i*Math.PI*2/count).setPosition(0,0,2));
    blades.add(fan);plate(housing,0,0,4,r*.26,5,graphite);label(housing,brand,0,0,6.7,r*.43,r*.12);
+ }
+
+ // Repeated details share geometry and material, including on the reverse side.
+ function grid(g:T.Group,nx:number,ny:number,x:number,y:number,z:number,dx:number,dy:number,a:number,b:number,col:string){
+   const contacts=new T.InstancedMesh(cube,material(col),nx*ny);
+   for(let i=0;i<nx*ny;i++)contacts.setMatrixAt(i,new T.Matrix4().makeScale(a,b,.25).setPosition(x+i%nx*dx,y+Math.floor(i/nx)*dy,z));
+   g.add(contacts);
  }
  const board=parts.Motherboard;
  if(board){
@@ -82,7 +96,25 @@ export function installHardware(parts:Assembly,slot:Mount,rotors:T.Group[],w:num
    box(g,-10,133,14,134,24,20,armor,2);
    bank(g,16,-72,134,25,8,0,0,2,21,2,graphite);
    for(let i=0;i<6;i++)box(g,-98,24+i*7,33,39,2,2,asus?ivory:nickel).rotation.z=-.39;
-   label(g,board.brand,-98,92,33,35,12,asus?ink:ivory);
+
+   const mark=label(g,asus?'PRIME':'MSI',-98,88,33,49,14,asus?ink:ivory);
+   if(mark)mark.rotation.z=asus?Math.PI/2:.65;
+   for(const side of [-1,1]){
+     bank(g,20,-105,-36,side*2.1,11,0,0,.5,88,.25,'#454746');
+     grid(g,4,22,57,-12,side*2.2,11,5,2,1.5,nickel);
+   }
+   bank(g,7,-105,-111,7,0,7,0,7,5,8,gold);
+   grid(g,2,12,108,77,14.2,5,-5,3,3,graphite);
+   for(let j=0;j<8;j++)plate(g,-54,14+j*11,9,4,12,nickel);
+   for(let j=0;j<4;j++){
+     box(g,-119,105-j*25,12,9,21,18,nickel);
+     box(g,-124,105-j*25,12,2,14,9,j===1?'#246c98':ink);
+   }
+   box(g,-11,-27,10,101,19,10,armor,2);
+   for(let i=0;i<4;i++)box(g,8+7*i,-27,15.4,2,19,1,ink).rotation.z=-.56;
+   label(g,asus?'PRIME':'LIGHTNING GEN 4',-32,-27,16,49,6,asus?ink:ivory);
+   bank(g,4,83,-111,8,9,0,0,7,16,9,ink);
+   label(g,asus?'Z790-P WIFI':'B650 GAMING PLUS WIFI',-35,-110,4,96,7);
    box(g,-13,42,7,60,62,9,nickel,2);box(g,-13,42,12,46,50,2,ink);
    for(let i=0;i<4;i++){
      box(g,60+i*11,42,8,7,137,10,i%2?carbon:ink);
@@ -93,22 +125,29 @@ export function installHardware(parts:Assembly,slot:Mount,rotors:T.Group[],w:num
      box(g,-43,-53-i*38,8,143,10,11,i?ink:nickel);
      box(g,-43,-53-i*38,14,134,3,1,ink);
    }
-   box(g,76,-57,11,65,46,13,armor,3);
-   label(g,board.name.split(' ')[0],76,-57,18,48,13,asus?ink:ivory);
+   box(g,76,-70,11,55,76,13,armor,3);
+   for(let i=0;i<5;i++)box(g,76,-79+i*4,18,59,1.6,1,asus?ink:nickel).rotation.z=asus?-.55:.55;
+   label(g,board.name.split(' ')[0],76,-47,18,42,10,asus?ink:ivory);
    bank(g,6,17,-75,5,0,-6,0,7,4,6,'#55585d');
    plate(g,-83,-73,7,12,5,nickel);
    bank(g,19,-107,150-boardH+8,5,5,0,0,2,4,5,gold);
  }
  if(parts.CPU){
    const p=parts.CPU,g=slot('CPU',-81,87,-depth+35),intel=/intel/i.test(p.brand)||/LGA/.test(p.compatibility?.socket||'');
-   box(g,0,0,0,48,intel?55:48,3,'#175440',1);
-   box(g,0,0,3,40,intel?48:40,4,'#d1d2ce',2);
+   box(g,0,0,0,intel?37.5:40,intel?45:40,3,'#175440',1);
+   box(g,0,0,3,intel?32:38,38,4,'#d1d2ce',2);
+   grid(g,38,intel?44:38,-16.65,intel?-19.35:-16.65,-1.6,.9,.9,.67,.67,gold);
+   box(g,0,0,-1.9,14,16,.4,ink);
+   grid(g,5,9,-5,-6,-2.2,2.5,1.5,1.5,.8,nickel);
+   box(g,-16,-17,1.6,2,2,.3,gold).rotation.z=.785;
+   grid(g,8,6,8,-14,5.12,.52,.52,.37,.37,graphite);
+   label(g,intel?'LGA1700':'SOCKET AM5',-4,-12,5.3,15,2.4,carbon);
    if(!intel)for(const x of [-1,1])for(const y of [-1,1]){
-     box(g,x*20,y*11,4,6,6,3,'#164734');
-     box(g,x*11,y*20,4,6,6,3,'#164734');
+     box(g,x*17,y*10,3,5,6,4.4,'#164734');
+     box(g,x*10,y*17,3,6,5,4.4,'#164734');
    }
-   label(g,intel?'INTEL CORE':'AMD RYZEN',0,4,5.3,32,7,graphite);
-   label(g,p.name.replace(/processor/i,'').trim().split(' ').pop()||'',0,-5,5.3,26,5,carbon);
+   label(g,intel?'INTEL CORE':'AMD RYZEN',0,4,5.3,26,5,graphite);
+   label(g,p.name.replace(/processor/i,'').trim().split(' ').pop()||'',0,-4,5.3,21,4,carbon);
  }
  if(parts.RAM){
    const p=parts.RAM,g=slot('RAM',14,87,-depth+49),paint=finish(p,graphite);
@@ -118,7 +157,13 @@ export function installHardware(parts:Assembly,slot:Mount,rotors:T.Group[],w:num
      box(g,x,0,0,8,133,36,paint,1.6);
      box(g,x,0,18,7,126,3,rgb?'!#87e2ff':carbon);
      for(const sign of [-1,1])for(let i=0;i<6;i++)box(g,x+4,sign*(32+5*i),0,1,2,26,carbon).rotation.x=.5*sign;
-     label(g,p.brand,x+4.5,0,0,27,7,ivory,'right');
+     bank(g,150,x,-63,-20,0,.85,0,3.1,.52,5,gold);
+     box(g,x,-4,-20,3.4,2,6,ink);
+     for(const side of [-1,1]){
+       box(g,x+side*4.5,0,5,1,55,15,carbon,0.45);
+       const badge=label(g,p.sample&&p.slug==='32gb-ddr5-6000'?'VENGEANCE':p.brand,x+side*5.2,0,5,45,6,ivory,'right');
+       if(badge){badge.rotation.order='YXZ';badge.rotation.y*=side;badge.rotation.z=Math.PI/2}
+     }
      const badge=label(g,p.brand,x,0,20,46,6);if(badge)badge.rotation.z=Math.PI/2;
    }
  }
@@ -126,28 +171,41 @@ export function installHardware(parts:Assembly,slot:Mount,rotors:T.Group[],w:num
    const p=parts.Storage,m2=/NVMe|M\.2/i.test(p.name+p.compatibility?.interface);
    const g=slot('Storage',m2?-79:101,m2?17:-166,m2?-depth+35:28);
    if(m2){
-     box(g,0,0,0,82,22,2,ink);
-     box(g,-39,0,1,6,19,1,gold);
+     box(g,0,0,0,80,22,2,ink);
+     bank(g,30,38,-9.5,1,0,.65,0,4,.42,.3,gold);
+     box(g,38,-6,1.2,4,2,.4,ink);
      box(g,0,0,2,68,19,2,graphite);
-     label(g,p.brand,-12,3,3.2,37,7);
-     label(g,'NVMe SSD',-12,-5,3.2,33,5,'#ed6242');
-     bank(g,8,11,0,3.2,2.5,0,0,1,14,.2,ivory);
-     plate(g,38,0,2,2,2,nickel);
+     plate(g,-38,0,2,2,2,nickel);
+     if(p.sample&&p.slug==='1tb-nvme-ssd'){
+       label(g,'V-NAND SSD',-23,6,3.2,17,3);
+       label(g,'980',-27,1,3.2,10,5);
+       label(g,'PRO',-16,1,3.2,11,5,'#ff3345');
+       label(g,'PCIe 4.0 NVMe M.2',-21,-4,3.2,22,3);
+       label(g,'1TB',-3,-6,3.2,8,4);
+       label(g,p.brand,25,6,3.2,16,3);
+       grid(g,5,5,-33,-7,3.2,.5,.5,.3,.3,ivory);
+     }else label(g,p.brand,0,0,3.2,40,8);
    }else{
-     box(g,0,0,0,135,93,24,ink,4);
-     box(g,0,0,13,133,91,3,nickel,4);
-     plate(g,-12,0,15,41,2,carbon);
-     box(g,0,0,17,107,74,1,ivory);
-     box(g,0,26,18,107,20,1,'#559e39');
-     label(g,p.brand,0,26,19,80,14);
-     label(g,p.name.split(' ')[0],-26,2,19,39,16,ink);
-     bank(g,25,-40,-20,19,3.2,0,0,1.4,14,1,ink);
-     for(const x of [-61,61])for(const y of [-39,39])plate(g,x,y,16,3,2,carbon);
+     box(g,0,0,0,147,101.6,17,ink,4);
+     box(g,0,0,9,145,100,3,nickel,4);
+     plate(g,-12,0,11,41,2,carbon);
+     box(g,0,0,13,107,74,1,ivory);
+     box(g,0,26,14,107,20,1,'#559e39');
+     label(g,p.brand,0,26,15,80,14);
+     label(g,p.name.split(' ')[0],-26,2,15,39,12,ink);
+     bank(g,25,-40,-20,15,3.2,0,0,1.4,14,1,ink);
+     for(const x of [-61,61])for(const y of [-39,39])plate(g,x,y,12,3,2,carbon);
+     label(g,p.sample&&p.slug==='2tb-sata-hard-drive'?'BarraCuda':'SATA',18,3,14,44,9,ink);
+     box(g,-15,0,-9,102,88,2,'#165443',2);
+     plate(g,25,0,-10,19,4,nickel);
+     bank(g,2,-37,-18,-11,0,36,0,23,17,2,ink);
+     bank(g,22,-71,-37,-5,0,2,0,5,1,1,gold);
    }
  }
  if(parts.GPU){
    const p=parts.GPU,length=p.compatibility?.gpuLengthMm||265;
-   const g=slot('GPU',-w+15+length/2,-53,0);
+   const fe=p.sample&&p.slug==='geforce-rtx-4070-super';
+   const g=new T.Group();slot('GPU',-w+15+length/2,-32,-depth+32+(fe?56:66.5)).add(g);
    const red=/Radeon/i.test(p.name)||p.brand==='AMD',paint=finish(p,red?'#303037':'#1c1e24');
    const half=length/2,rail=red?'#565862':'#454951';
    box(g,0,0,0,length,red?50:43,133,paint,6);
@@ -159,12 +217,23 @@ export function installHardware(parts:Assembly,slot:Mount,rotors:T.Group[],w:num
      box(g,sign*length*.29,0,69,length*.32,31,4,paint,2);
    }
    if(red){
-     box(g,0,21,69,length-9,2,2,'!#df2832');
+
+     for(const sign of [-1,1]){
+       box(g,sign*length*.237,26,0,length*.43,3,121,carbon,1);
+       for(const side of [-1,1])plate(g,sign*(half-14),side*16,70,2,2,nickel);
+       box(g,sign*(half-10),-26,0,10,3,101,rail,1);
+     }
+     bank(g,13,38,28,0,5,0,0,2,2,85,ink);
+     box(g,-52,28,0,53,4,53,ink,2);
+     for(const sign of [-1,1])box(g,-52,31,0,65,2,6,rail).rotation.y=.785*sign;
+     box(g,0,21,69,length-9,2,2,'#99212a');
      for(let i=0;i<3;i++)box(g,-half+32+i*8,0,72,4,24,2,'#c52833').rotation.z=-.32;
      label(g,'RADEON',length*.29,0,72,68,16);
      for(const sign of [-1,1])rotor(g,sign*length*.235,-26,0,Math.min(54,length*.21),'AMD',9,'bottom',carbon);
      label(g,p.name.match(/RX\s*\d+\s*XT/i)?.[0]||p.brand,0,26,0,90,16,ivory,'top');
    }else{
+     box(g,-length*.25,23,0,length*.44,4,110,'#292b2e',2);
+     bank(g,26,9,21,0,4,0,0,1.5,2,106,ink);
      label(g,/geforce/i.test(p.name)?'GeForce RTX':p.brand,-length*.28,0,72,80,15);
      for(const sign of [-1,1]){
        const span=Math.hypot(length-16,116);
@@ -177,7 +246,13 @@ export function installHardware(parts:Assembly,slot:Mount,rotors:T.Group[],w:num
      label(g,'GEFORCE RTX',length*.27,-27,0,83,15,ivory,'bottom');
      label(g,p.name.match(/RTX\s*\d+\s*(SUPER|Ti)?/i)?.[0]||p.brand,-length*.3,26,0,85,14,ivory,'top');
    }
+   if(fe){
+     g.scale.set(244/length,40/48,112/133);
+     g.position.x+=(244-length)/2;
+   }
+   bank(g,66,-half+29,0,-70,1.5,0,0,1,2,9,gold);
    box(g,0,9,69,28,12,8,ink);
+   if(red){box(g,27,9,69,25,12,8,ink);grid(g,4,2,19,6,73,5,5,3,3,nickel)}
    bank(g,6,-10,10,73,4,0,0,2,6,1,nickel);
  }
  if(parts.Cooler){
@@ -192,36 +267,44 @@ export function installHardware(parts:Assembly,slot:Mount,rotors:T.Group[],w:num
      }
    }else{
      box(g,0,0,-6,52,48,10,nickel);
-     for(const x of [-34,21]){
-       bank(g,28,x,0,20,0,0,3.6,44,112,1.3,nickel);
-       for(const y of [-36,-12,12,36]){
-         const bend=new T.CatmullRomCurve3([new T.Vector3(0,y/2,0),new T.Vector3(x,y,16),new T.Vector3(x,y,117)]);
+     for(const x of [-48,18]){
+       bank(g,46,x,0,30,0,0,2.42,40,127,1.1,nickel);
+       for(const y of [-48,-29,-10,10,29,48]){
+         const bend=new T.CatmullRomCurve3([new T.Vector3(0,y/2,0),new T.Vector3(x,y,16),new T.Vector3(x,y,143)]);
          mesh(g,new T.TubeGeometry(bend,10,3,8),0,0,0,nickel);
        }
-       box(g,x,0,122,47,114,6,paint,2);
-       for(let i=0;i<5;i++)bank(g,12,x-16+i*8,-45,125,0,8,0,6,6,1,carbon);
-       box(g,x,-46,126,29,7,2,'!#16bbae');
+       box(g,x,0,144,41,127,6,paint,2);
+       for(let i=0;i<5;i++)bank(g,12,x-16+i*8,-45,147,0,8,0,6,6,1,carbon);
+       box(g,x+10,-53,148,11,3,1,'!#16bbae');
+       box(g,x+6,-50,148,3,8,1,'!#16bbae');
      }
-     for(const x of [-6,54]){
-       box(g,x,0,68,10,117,116,paint,4);
-       rotor(g,x+6,0,68,55,p.brand,9,'right',graphite);
+     for(const x of [-15,51]){
+       box(g,x,0,84,25,120,120,paint,4);
+       rotor(g,x+13,0,84,56,p.brand,9,'right',graphite);
      }
-     label(g,p.brand,-34,40,126,39,8);
+
    }
  }
  if(parts.PSU){
    const p=parts.PSU,g=slot('PSU',-w+94,-h+55,0);
-   box(g,0,0,0,164,82,150,finish(p,ink),3);
+   box(g,0,0,0,160,86,150,finish(p,ink),3);
    box(g,0,0,75,148,56,2,graphite);
-   box(g,0,-25,77,148,3,1,gold);
+   bank(g,3,0,-24,77,0,-2,0,148,1,1,nickel);
+   label(g,p.sample&&p.slug==='850w-gold-psu'?'MWE GOLD V2':'',-20,-11,77,81,9,gold);
    label(g,p.brand,-26,4,77,84,13);
    const watts=p.compatibility?.wattage;
    label(g,watts?watts+'W':'PSU',43,3,77,48,20,gold);
-   if(/gold/i.test(p.name))label(g,'80 PLUS GOLD',0,-13,77,65,8,nickel);
+
    rotor(g,0,41,0,63,p.brand,9,'top',carbon);
    for(let i=1;i<7;i++)mesh(g,new T.TorusGeometry(i*10,1,5,44),0,49,0,graphite).rotation.x=-Math.PI/2;
    for(let i=0;i<3;i++)bank(g,4,83,-22+i*22,-49,0,0,32,5,16,23,carbon);
-   box(g,-83,0,0,4,36,60,graphite);
+   box(g,-81,0,36,4,36,60,graphite);
+   box(g,-84,0,24,4,25,30,ink);
+   box(g,-84,0,53,5,16,12,carbon);
+   for(let i=0;i<12;i++)bank(g,10,-80.2,-35+i*6,-67+i%2*3,0,0,7,1,4,5,carbon);
+   for(let i=0;i<3;i++)for(let j=0;j<4;j++)for(let k=0;k<2;k++)
+     bank(g,4,86,-25+i*22+k*6,-58+j*32,0,0,6,1,4,4,ink);
+   for(const sign of [-1,1])box(g,0,50,0,166,2,2,graphite).rotation.y=sign*.785;
  }
  if(parts.Fans){
    const p=parts.Fans,g=slot('Fans',-w+28,138,12);
@@ -230,7 +313,13 @@ export function installHardware(parts:Assembly,slot:Mount,rotors:T.Group[],w:num
      box(g,0,sign*56,0,20,8,120,color,2);
      box(g,0,0,sign*56,20,120,8,color,2);
    }
-   rotor(g,2,0,0,54,p.brand,/arctic/i.test(p.brand)?5:9,'right',color);
+   for(const y of [-52.5,52.5])for(const z of [-52.5,52.5]){
+     box(g,0,y,z,25,14,14,color,2);
+     plate(g,0,y,z,3,26,carbon).rotation.set(0,0,Math.PI/2);
+     box(g,-10,y/2,z/2,4,73,5,graphite).rotation.x=Math.sign(y*z)*.785;
+   }
+   mesh(g,new T.CylinderGeometry(56,56,23,56,1,true),0,0,0,color).rotation.z=Math.PI/2;
+   rotor(g,5,0,0,55,p.brand,/arctic/i.test(p.brand)?5:9,'right',color);
  }
 }
 
