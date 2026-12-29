@@ -1,3 +1,4 @@
+import "./home.css";
 import {StoreReviews} from "@/components/store-reviews";
 import {InquiryFlow} from "@/components/inquiry-flow";
 import {customer} from "@/lib/customer";
@@ -5,5 +6,31 @@ import {HeroGallery} from "@/components/hero-gallery";
 import { CatalogUnavailable } from "@/components/catalog-unavailable";
 import {prisma} from '@/lib/db';
 export const dynamic='force-dynamic';
-import Link from 'next/link';import {ArrowRight,ShieldCheck,Truck,Zap, Cpu, Monitor, CircuitBoard, MemoryStick, HardDrive, PcCase} from 'lucide-react';import {ProductCard} from '@/components/storefront';import{getProducts}from'@/lib/products';
-export default async function Home(){const account=await customer().catch(()=>null);const products=await getProducts().catch(()=>null);if(!products)return <CatalogUnavailable/>;const now=new Date();const banners=await prisma.banner.findMany({where:{active:true,AND:[{OR:[{startsAt:null},{startsAt:{lte:now}}]},{OR:[{endsAt:null},{endsAt:{gte:now}}]}]},orderBy:{position:"asc"}}).catch(()=>[]);return <>{banners.map(b=><section className="shell section" key={b.id}><div className="banner"><div><h2>{b.title}</h2><p>{b.subtitle}</p>{b.href&&<Link className="btn" href={b.href}>{b.buttonText||"Explore"}</Link>}</div>{b.imageUrl&&<picture>{b.mobileImageUrl&&<source media="(max-width:600px)" srcSet={b.mobileImageUrl}/>}<img src={b.imageUrl} alt={b.title} style={{maxWidth:"45%",maxHeight:200,objectFit:"contain"}}/></picture>}</div></section>)}<section className="shell hero"><div><div className="eyebrow">PRECISION BUILT · PERFORMANCE READY</div><h1>Build Your Dream PC.<br/><span>Experience More.</span></h1><p className="sub">Carefully chosen hardware, expert build guidance, and the freedom to create a setup that feels entirely yours.</p><div className="actions"><Link className="btn" href="/shop">Shop components <ArrowRight size={15}/></Link><Link className="btn secondary" href="/pc-builder"><Cpu size={15}/> Build your PC</Link></div><div className="trust"><div><strong>15+</strong>Hardware categories</div><div><strong>Build it</strong>Your way</div><div><strong>₹ INR</strong>India focused</div></div></div><HeroGallery/></section><InquiryFlow email={account?.email??""} name={account?.name??""} phone={account?.profile?.phone??""}/><section className="shell section"><div className="categories">{([[Cpu,"Processors"],[Monitor,"Graphics cards"],[CircuitBoard,"Motherboards"],[MemoryStick,"Memory"],[HardDrive,"Storage"],[PcCase,"Custom PCs"]] as const).map(([Icon,n])=><Link href={n==='Custom PCs'?'/custom-pcs':'/shop'} className="cat" key={n}><Icon size={26} strokeWidth={1.7} aria-hidden="true"/>{n}</Link>)}</div></section><section className="shell section"><div className="sectionhead"><div><div className="eyebrow">BUILT FOR YOUR NEXT LEVEL</div><h2>Popular right now</h2><p>Catalog listings shown for exploration. Sample entries are labeled.</p></div><Link className="textblue" href="/shop">Shop all <ArrowRight size={14}/></Link></div><div className="grid">{products.slice(0,4).map(p=><ProductCard key={p.id} product={p}/>)}</div></section><section className="shell section"><div className="banner"><div><h2>Your build. Your rules.</h2><p>Choose every component and see compatibility guidance as you go.</p></div><Link className="btn" href="/pc-builder">Open PC builder <ArrowRight size={15}/></Link></div></section><section className="shell section"><div className="sectionhead"><div><div className="eyebrow">THE QUANTA DIFFERENCE</div><h2>Confidence in every component</h2><p>Thoughtful tools for making a build that fits.</p></div></div><div className="grid">{([[ShieldCheck,'Compatibility guidance','Structured component checks surface mismatches and unknown specifications.'],[Truck,'India focused','INR pricing and local checkout foundations designed for Indian customers.'],[Zap,'Your build, your call','Compare parts, see your total, and shape your own configuration.'],[Cpu,'Hardware first','A catalog experience organized around components and the PCs they create.']] as const).map(([Icon,title,body])=><div className="card" style={{padding:20}} key={title}><Icon className="textblue"/><h3>{title}</h3><p className="spec">{body}</p></div>)}</div></section><div className="shell notice">Product data is illustrative unless populated and published by the store.</div><StoreReviews signedIn={!!account} products={account?products.map(({id,name})=>({id,name})):[]}/></>}
+import Link from 'next/link';import {ArrowRight,ArrowUpRight} from 'lucide-react';import {ProductCard} from '@/components/storefront';import{getProducts}from'@/lib/products';
+export default async function Home(){const account=await customer().catch(()=>null);const products=await getProducts().catch(()=>null);if(!products)return <CatalogUnavailable/>;const now=new Date();const banners=await prisma.banner.findMany({where:{active:true,AND:[{OR:[{startsAt:null},{startsAt:{lte:now}}]},{OR:[{endsAt:null},{endsAt:{gte:now}}]}]},orderBy:{position:"asc"}}).catch(()=>[]);
+  const categories=[
+    ['CPU','Processors','ryzen-7-7800x3d'],['GPU','Graphics cards','geforce-rtx-4070-super'],
+    ['Motherboard','Motherboards','z790-wifi-motherboard'],['Cooler','CPU coolers','dual-tower-air-cooler'],
+    ['Storage','Storage','1tb-nvme-ssd'],['PSU','Power supplies','850w-gold-psu']
+  ];
+  return <div className="qhome">
+    <HeroGallery/>
+    <section className="shell qblock">
+      <div className="qhead"><h2>Shop by category</h2><Link href="/shop">All categories <ArrowRight size={16}/></Link></div>
+      <div className="qparts">{categories.map(([key,title,slug])=>
+        <Link key={key} href={"/shop?category="+key}><img src={"/parts/"+slug+".webp"} alt=""/><span>{title}<ArrowUpRight size={15}/></span></Link>
+      )}</div>
+    </section>
+{banners.map(b=><section className="shell section" key={b.id}><div className="banner"><div><h2>{b.title}</h2><p>{b.subtitle}</p>{b.href&&<Link className="btn" href={b.href}>{b.buttonText||"Explore"}</Link>}</div>{b.imageUrl&&<picture>{b.mobileImageUrl&&<source media="(max-width:600px)" srcSet={b.mobileImageUrl}/>}<img src={b.imageUrl} alt={b.title} style={{maxWidth:"45%",maxHeight:200,objectFit:"contain"}}/></picture>}</div></section>)}
+    <section className="shell qblock">
+      <div className="qhead"><h2>Explore the store</h2><Link href="/shop">Shop all <ArrowRight size={16}/></Link></div>
+      <div className="grid">{products.slice(0,4).map(p=><ProductCard key={p.id} product={p}/>)}</div>
+      {!products.length&&<p>New hardware is coming soon.</p>}
+    </section>
+    <div className="shell qpaths">
+      <Link href="/pc-builder"><small>01 / CUSTOM PC</small><strong>Build in 3D</strong><span>Choose your parts <ArrowRight/></span></Link>
+      <Link href="/custom-pcs"><small>02 / PREBUILT PCs</small><strong>Start with a full setup</strong><span>Explore systems <ArrowRight/></span></Link>
+    </div>
+    <InquiryFlow email={account?.email??""} name={account?.name??""} phone={account?.profile?.phone??""}/>
+    <div className="shell notice">Sample listings and 3D illustrations are for reference. Actual finishes may vary.</div>
+    <StoreReviews signedIn={!!account} products={account?products.map(({id,name})=>({id,name})):[]}/></div>}
