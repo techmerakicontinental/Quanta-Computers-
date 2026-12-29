@@ -7,7 +7,12 @@
       312,
       190,
       352
-    ]
+    ],
+    "design": "plain",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "closed": true
   },
   "tpcb-cab-31176": {
     "front": "solid",
@@ -17,7 +22,11 @@
       312,
       190,
       352
-    ]
+    ],
+    "design": "plain",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-31173": {
     "front": "solid",
@@ -27,22 +36,57 @@
       275,
       180,
       352
-    ]
+    ],
+    "design": "slit",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "closed": true,
+    "unlit": true
   },
   "tpcb-cab-31170": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "air",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.84,
+      0.49
+    ]
   },
   "tpcb-cab-31157": {
     "front": "glass",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "dimensions": [
+      425,
+      285,
+      400
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-31131": {
     "front": "glass",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "frame",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "roof": 3,
+    "photoRatio": [
+      1.14,
+      0.7
+    ],
+    "outline": true
   },
   "tpcb-cab-31107": {
     "front": "glass",
@@ -52,22 +96,57 @@
       480,
       235,
       470
-    ]
+    ],
+    "design": "curve",
+    "rear": true,
+    "bottom": 2,
+    "led": "spectrum",
+    "dual": false,
+    "bend": 78
   },
   "tpcb-cab-31052": {
     "front": "glass",
     "fans": 2,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "dimensions": [
+      436,
+      210,
+      486
+    ]
   },
   "tpcb-cab-31029": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "dimensions": [
+      445,
+      285,
+      410
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-31026": {
     "front": "glass",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "dimensions": [
+      445,
+      285,
+      410
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-31008": {
     "front": "mesh",
@@ -82,27 +161,73 @@
   "tpcb-cab-30968": {
     "front": "mesh",
     "fans": 2,
-    "finish": "black"
+    "finish": "black",
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "violet",
+    "largeFan": true,
+    "photoRatio": [
+      1.02,
+      0.49
+    ]
   },
   "tpcb-cab-30965": {
     "front": "mesh",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "design": "facet",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "slash",
+    "photoRatio": [
+      0.89,
+      0.5
+    ]
   },
   "tpcb-cab-30962": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "facet",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "slash",
+    "photoRatio": [
+      0.89,
+      0.5
+    ]
   },
   "tpcb-cab-30837": {
     "front": "glass",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "green",
+    "dual": true,
+    "dimensions": [
+      426,
+      285,
+      398
+    ]
   },
   "tpcb-cab-30816": {
     "front": "glass",
     "fans": 2,
-    "finish": "white"
+    "finish": "white",
+    "dimensions": [
+      485,
+      241,
+      504
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-30811": {
     "front": "mesh",
@@ -112,17 +237,43 @@
       375,
       200,
       452
-    ]
+    ],
+    "design": "air",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-30807": {
     "front": "glass",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "design": "curve",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "bend": 55,
+    "photoRatio": [
+      1.13,
+      0.74
+    ]
   },
   "tpcb-cab-30804": {
     "front": "glass",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "curve",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "bend": 55,
+    "photoRatio": [
+      1.13,
+      0.74
+    ]
   },
   "tpcb-cab-30769": {
     "front": "glass",
@@ -132,7 +283,11 @@
       440,
       222,
       440
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-30762": {
     "front": "glass",
@@ -142,37 +297,83 @@
       440,
       222,
       440
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-30733": {
     "front": "mesh",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "dimensions": [
+      335,
+      216,
+      445
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-30721": {
     "front": "glass",
     "fans": 2,
-    "finish": "white"
+    "finish": "white",
+    "design": "pano",
+    "rear": true,
+    "bottom": 2,
+    "led": "rose",
+    "dual": false,
+    "dimensions": [
+      435,
+      230,
+      456
+    ]
   },
   "tpcb-cab-30560": {
     "front": "solid",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "slit",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "closed": true,
+    "photoRatio": [
+      0.78,
+      0.43
+    ]
   },
   "tpcb-cab-30508": {
     "front": "mesh",
-    "fans": 3,
+    "fans": 2,
     "finish": "black",
     "dimensions": [
       428,
       215,
       431
-    ]
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "display": true,
+    "largeFan": true
   },
   "tpcb-cab-30502": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.88,
+      0.49
+    ]
   },
   "tpcb-cab-30458": {
     "front": "glass",
@@ -182,82 +383,236 @@
       342,
       205,
       450
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 2,
+    "led": "spectrum",
+    "dual": false,
+    "roof": 2
   },
   "tpcb-cab-30417": {
     "front": "glass",
     "fans": 2,
-    "finish": "black"
+    "finish": "black",
+    "dimensions": [
+      420,
+      285,
+      368
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "gold",
+    "dual": true
   },
   "tpcb-cab-30343": {
     "front": "glass",
-    "fans": 0,
-    "finish": "black"
+    "fans": 3,
+    "finish": "black",
+    "dimensions": [
+      435,
+      285,
+      425
+    ],
+    "design": "frame",
+    "rear": false,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true
   },
   "tpcb-cab-30339": {
     "front": "glass",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "curve",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "roof": 3,
+    "photoRatio": [
+      1.16,
+      0.73
+    ],
+    "outline": true
   },
   "tpcb-cab-30336": {
     "front": "glass",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "roof": 3,
+    "photoRatio": [
+      1.09,
+      0.68
+    ]
   },
   "tpcb-cab-30277": {
     "front": "angled",
     "fans": 0,
-    "finish": "red"
+    "finish": "red",
+    "design": "touch",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "dimensions": [
+      470,
+      320,
+      470
+    ]
   },
   "tpcb-cab-30273": {
     "front": "angled",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "touch",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "dimensions": [
+      470,
+      320,
+      470
+    ]
   },
   "tpcb-cab-30268": {
     "front": "angled",
     "fans": 0,
-    "finish": "white"
+    "finish": "white",
+    "design": "touch",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "dimensions": [
+      470,
+      320,
+      470
+    ]
   },
   "tpcb-cab-30182": {
     "front": "mesh",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "air",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dimensions": [
+      550,
+      248,
+      600
+    ],
+    "unlit": true,
+    "largeFan": true,
+    "inset": true
   },
   "tpcb-cab-30119": {
     "front": "glass",
     "fans": 2,
-    "finish": "white"
+    "finish": "white",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "dimensions": [
+      460,
+      185,
+      370
+    ],
+    "strip": true
   },
   "tpcb-cab-30112": {
     "front": "glass",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "frame",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.95,
+      0.55
+    ]
   },
   "tpcb-cab-30106": {
     "front": "mesh",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "facet",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "closed": true,
+    "photoRatio": [
+      0.9,
+      0.44
+    ]
   },
   "tpcb-cab-30032": {
     "front": "mesh",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.96,
+      0.54
+    ]
   },
   "tpcb-cab-30028": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.96,
+      0.54
+    ]
   },
   "tpcb-cab-30025": {
     "front": "glass",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "design": "pano",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "photoRatio": [
+      1.08,
+      0.69
+    ]
   },
   "tpcb-cab-30022": {
     "front": "glass",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "photoRatio": [
+      1.08,
+      0.69
+    ]
   },
   "tpcb-cab-30018": {
     "front": "mesh",
@@ -267,12 +622,25 @@
       474,
       230,
       481
-    ]
+    ],
+    "design": "air",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "inset": true
   },
   "tpcb-cab-29984": {
     "front": "angled",
     "fans": 2,
-    "finish": "black"
+    "finish": "grey",
+    "design": "bevel",
+    "rear": true,
+    "bottom": 2,
+    "led": "spectrum",
+    "photoRatio": [
+      1.18,
+      0.76
+    ]
   },
   "tpcb-cab-29969": {
     "front": "glass",
@@ -282,27 +650,68 @@
       470,
       210,
       485
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-29962": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "edge",
+    "photoRatio": [
+      0.89,
+      0.47
+    ]
   },
   "tpcb-cab-29959": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "facet",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "edge",
+    "photoRatio": [
+      0.84,
+      0.48
+    ]
   },
   "tpcb-cab-29956": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "facet",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "edge",
+    "photoRatio": [
+      0.86,
+      0.46
+    ]
   },
   "tpcb-cab-29947": {
     "front": "glass",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "dimensions": [
+      469,
+      285,
+      400
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-29901": {
     "front": "glass",
@@ -312,12 +721,27 @@
       435,
       285,
       425
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "outline": true
   },
   "tpcb-cab-29823": {
     "front": "solid",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "slit",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.95,
+      0.44
+    ]
   },
   "tpcb-cab-29758": {
     "front": "mesh",
@@ -329,30 +753,60 @@
     "fans": 3,
     "finish": "white",
     "dimensions": [
-      501,
+      430,
       235,
-      430
-    ]
+      501
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-29717": {
     "front": "glass",
     "fans": 3,
     "finish": "black",
     "dimensions": [
-      501,
+      430,
       235,
-      430
-    ]
+      501
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-29713": {
     "front": "glass",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "design": "curve",
+    "rear": false,
+    "bottom": 0,
+    "led": "ice",
+    "dual": true,
+    "strip": true,
+    "bend": 55,
+    "photoRatio": [
+      1.09,
+      0.69
+    ]
   },
   "tpcb-cab-29709": {
     "front": "glass",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "curve",
+    "rear": false,
+    "bottom": 0,
+    "led": "gold",
+    "dual": true,
+    "strip": true,
+    "bend": 55,
+    "photoRatio": [
+      1.09,
+      0.69
+    ]
   },
   "tpcb-cab-29691": {
     "front": "wood",
@@ -362,17 +816,45 @@
   "tpcb-cab-29640": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "air",
+    "rear": false,
+    "bottom": 2,
+    "led": "ice",
+    "dual": false,
+    "photoRatio": [
+      1.05,
+      0.6
+    ]
   },
   "tpcb-cab-29608": {
     "front": "glass",
     "fans": 2,
-    "finish": "black"
+    "finish": "black",
+    "dimensions": [
+      434,
+      218,
+      414
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-29593": {
     "front": "glass",
     "fans": 2,
-    "finish": "white"
+    "finish": "white",
+    "design": "air",
+    "rear": false,
+    "bottom": 0,
+    "led": "rose",
+    "dimensions": [
+      375,
+      230,
+      390
+    ],
+    "largeFan": true
   },
   "tpcb-cab-29584": {
     "front": "mesh",
@@ -382,17 +864,39 @@
       350,
       212,
       336
-    ]
+    ],
+    "design": "slit",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-29581": {
     "front": "solid",
     "fans": 0,
-    "finish": "white"
+    "finish": "white",
+    "design": "slit",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "twoTone": true,
+    "dimensions": [
+      365,
+      190,
+      428
+    ]
   },
   "tpcb-cab-29578": {
     "front": "solid",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "lcd",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.93,
+      0.49
+    ]
   },
   "tpcb-cab-29575": {
     "front": "glass",
@@ -402,32 +906,86 @@
       425,
       275,
       354
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-29563": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "dimensions": [
+      425,
+      285,
+      400
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-29546": {
     "front": "glass",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "frame",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "roof": 3,
+    "photoRatio": [
+      1.08,
+      0.81
+    ]
   },
   "tpcb-cab-29529": {
     "front": "glass",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "design": "pano",
+    "rear": true,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "photoRatio": [
+      1.12,
+      0.72
+    ]
   },
   "tpcb-cab-29515": {
     "front": "mesh",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "dimensions": [
+      430,
+      225,
+      465
+    ],
+    "design": "air",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-29402": {
     "front": "glass",
-    "fans": 2,
-    "finish": "white"
+    "fans": 3,
+    "finish": "white",
+    "dimensions": [
+      415,
+      287,
+      435
+    ],
+    "design": "bevel",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-29399": {
     "front": "solid",
@@ -436,8 +994,18 @@
   },
   "tpcb-cab-29390": {
     "front": "glass",
-    "fans": 2,
-    "finish": "white"
+    "fans": 3,
+    "finish": "white",
+    "dimensions": [
+      481,
+      315,
+      506
+    ],
+    "design": "bevel",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-29380": {
     "front": "glass",
@@ -447,57 +1015,157 @@
       388,
       295,
       479.4
-    ]
+    ],
+    "design": "curve",
+    "rear": true,
+    "bottom": 0,
+    "led": "ice",
+    "dual": true,
+    "strip": true
   },
   "tpcb-cab-29317": {
     "front": "glass",
     "fans": 2,
-    "finish": "white"
+    "finish": "white",
+    "design": "pano",
+    "rear": true,
+    "bottom": 3,
+    "led": "ice",
+    "dual": true,
+    "strip": true,
+    "photoRatio": [
+      1.16,
+      0.77
+    ]
   },
   "tpcb-cab-29314": {
     "front": "glass",
     "fans": 2,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 3,
+    "led": "ice",
+    "dual": true,
+    "strip": true,
+    "photoRatio": [
+      1.16,
+      0.77
+    ]
   },
   "tpcb-cab-29308": {
     "front": "mesh",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.88,
+      0.5
+    ]
   },
   "tpcb-cab-29304": {
     "front": "glass",
-    "fans": 2,
-    "finish": "white"
+    "fans": 3,
+    "finish": "white",
+    "design": "pano",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.9,
+      0.52
+    ]
   },
   "tpcb-cab-29301": {
     "front": "glass",
-    "fans": 2,
-    "finish": "white"
+    "fans": 3,
+    "finish": "white",
+    "design": "pano",
+    "rear": true,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "photoRatio": [
+      1.06,
+      0.71
+    ]
   },
   "tpcb-cab-29298": {
     "front": "glass",
-    "fans": 2,
-    "finish": "black"
+    "fans": 3,
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "photoRatio": [
+      1.06,
+      0.71
+    ]
   },
   "tpcb-cab-29124": {
     "front": "glass",
     "fans": 0,
-    "finish": "white"
+    "finish": "white",
+    "design": "wing",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      1.17,
+      0.8
+    ]
   },
   "tpcb-cab-29027": {
     "front": "angled",
     "fans": 0,
-    "finish": "black"
+    "finish": "white",
+    "design": "touch",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "twoTone": true,
+    "dimensions": [
+      470,
+      320,
+      470
+    ]
   },
   "tpcb-cab-28998": {
     "front": "glass",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "dimensions": [
+      485,
+      241,
+      504
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-28995": {
     "front": "glass",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "dimensions": [
+      456,
+      278,
+      430
+    ],
+    "strip": true
   },
   "tpcb-cab-28974": {
     "front": "glass",
@@ -512,7 +1180,16 @@
   "tpcb-cab-28964": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "air",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.99,
+      0.49
+    ],
+    "inset": true
   },
   "tpcb-cab-28961": {
     "front": "glass",
@@ -527,32 +1204,90 @@
   "tpcb-cab-28804": {
     "front": "solid",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "slit",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.89,
+      0.44
+    ]
   },
   "tpcb-cab-28800": {
     "front": "glass",
     "fans": 2,
-    "finish": "black"
+    "finish": "black",
+    "design": "curve",
+    "rear": true,
+    "bottom": 2,
+    "led": "gold",
+    "dual": true,
+    "strip": true,
+    "dimensions": [
+      340,
+      270,
+      350
+    ],
+    "bend": 36,
+    "outline": true
   },
   "tpcb-cab-28770": {
     "front": "glass",
     "fans": 2,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "dimensions": [
+      460,
+      185,
+      370
+    ],
+    "strip": true
   },
   "tpcb-cab-28755": {
     "front": "glass",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.92,
+      0.51
+    ]
   },
   "tpcb-cab-28752": {
     "front": "glass",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true,
+    "strip": true,
+    "photoRatio": [
+      1.12,
+      0.72
+    ]
   },
   "tpcb-cab-28748": {
     "front": "glass",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "dimensions": [
+      450,
+      219,
+      456
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "violet"
   },
   "tpcb-cab-28744": {
     "front": "glass",
@@ -562,12 +1297,25 @@
       435,
       302,
       390
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "violet",
+    "dual": true
   },
   "tpcb-cab-28740": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "hex",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.81,
+      0.44
+    ]
   },
   "tpcb-cab-28688": {
     "front": "wood",
@@ -582,12 +1330,31 @@
   "tpcb-cab-28472": {
     "front": "glass",
     "fans": 2,
-    "finish": "black"
+    "finish": "black",
+    "design": "wood",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.95,
+      0.54
+    ],
+    "inset": true
   },
   "tpcb-cab-28347": {
     "front": "glass",
     "fans": 2,
-    "finish": "white"
+    "finish": "white",
+    "dimensions": [
+      440,
+      285,
+      399
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-28239": {
     "front": "glass",
@@ -597,42 +1364,108 @@
       436,
       210,
       486
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-28223": {
     "front": "mesh",
-    "fans": 3,
-    "finish": "black"
+    "fans": 2,
+    "finish": "black",
+    "dimensions": [
+      440,
+      285,
+      399
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-28040": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "facet",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.88,
+      0.5
+    ]
   },
   "tpcb-cab-27906": {
     "front": "mesh",
     "fans": 0,
-    "finish": "white"
+    "finish": "grey",
+    "design": "air",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dimensions": [
+      437,
+      245,
+      340
+    ]
   },
   "tpcb-cab-27863": {
     "front": "mesh",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "hex",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.79,
+      0.48
+    ]
   },
   "tpcb-cab-27606": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "slit",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.84,
+      0.45
+    ]
   },
   "tpcb-cab-27584": {
     "front": "glass",
     "fans": 0,
-    "finish": "white"
+    "finish": "white",
+    "design": "pano",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "photoRatio": [
+      0.91,
+      0.56
+    ]
   },
   "tpcb-cab-27575": {
     "front": "glass",
-    "fans": 3,
-    "finish": "white"
+    "fans": 0,
+    "finish": "white",
+    "dimensions": [
+      481,
+      315,
+      506
+    ],
+    "design": "bevel",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-27532": {
     "front": "mesh",
@@ -642,7 +1475,12 @@
       550,
       248,
       548
-    ]
+    ],
+    "design": "hex",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "inset": true
   },
   "tpcb-cab-27526": {
     "front": "mesh",
@@ -652,17 +1490,42 @@
       550,
       248,
       548
-    ]
+    ],
+    "design": "hex",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "inset": true
   },
   "tpcb-cab-27474": {
     "front": "solid",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "plain",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "closed": true,
+    "dimensions": [
+      368,
+      191,
+      432
+    ]
   },
   "tpcb-cab-27471": {
     "front": "solid",
     "fans": 0,
-    "finish": "white"
+    "finish": "white",
+    "design": "plain",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "closed": true,
+    "dimensions": [
+      368,
+      191,
+      432
+    ]
   },
   "tpcb-cab-27395": {
     "front": "mesh",
@@ -672,27 +1535,68 @@
       472.5,
       210,
       498
-    ]
+    ],
+    "design": "facet",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "slash"
   },
   "tpcb-cab-27389": {
     "front": "mesh",
-    "fans": 3,
-    "finish": "black"
+    "fans": 0,
+    "finish": "black",
+    "dimensions": [
+      464,
+      303,
+      476
+    ],
+    "design": "pano",
+    "rear": false,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-27301": {
     "front": "glass",
     "fans": 2,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.94,
+      0.54
+    ]
   },
   "tpcb-cab-27265": {
     "front": "glass",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "dimensions": [
+      450,
+      219,
+      456
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-27245": {
     "front": "solid",
     "fans": 0,
-    "finish": "black"
+    "finish": "black",
+    "design": "facet",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "closed": true,
+    "photoRatio": [
+      0.86,
+      0.49
+    ]
   },
   "tpcb-cab-27070": {
     "front": "mesh",
@@ -702,7 +1606,12 @@
       400,
       200,
       449
-    ]
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "edge"
   },
   "tpcb-cab-27066": {
     "front": "mesh",
@@ -712,127 +1621,286 @@
       405,
       200,
       449
-    ]
+    ],
+    "design": "facet",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "edge"
   },
   "tpcb-cab-26838": {
     "front": "glass",
-    "fans": 2,
-    "finish": "black"
+    "fans": 3,
+    "finish": "black",
+    "dimensions": [
+      375,
+      200,
+      452
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-26817": {
     "front": "glass",
-    "fans": 3,
-    "finish": "black"
+    "fans": 2,
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "ice",
+    "dimensions": [
+      434,
+      218,
+      454
+    ]
   },
   "tpcb-cab-26814": {
     "front": "glass",
-    "fans": 3,
-    "finish": "white"
+    "fans": 2,
+    "finish": "white",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "ice",
+    "dimensions": [
+      434,
+      218,
+      454
+    ]
   },
   "tpcb-cab-26803": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "dimensions": [
+      472.5,
+      210,
+      498
+    ],
+    "design": "facet",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "slash"
   },
   "tpcb-cab-26662": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "dual": true,
+    "dimensions": [
+      445,
+      285,
+      410
+    ],
+    "roof": 3,
+    "outline": true
   },
   "tpcb-cab-26658": {
     "front": "glass",
     "fans": 2,
-    "finish": "black"
+    "finish": "black",
+    "design": "pano",
+    "rear": true,
+    "bottom": 2,
+    "led": "rose",
+    "dual": false,
+    "dimensions": [
+      435,
+      230,
+      456
+    ]
   },
   "tpcb-cab-26505": {
     "front": "glass",
-    "fans": 2,
+    "fans": 3,
     "finish": "white",
     "dimensions": [
       346,
       212,
       487
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-26514": {
     "front": "glass",
-    "fans": 2,
+    "fans": 3,
     "finish": "black",
     "dimensions": [
       346,
       212,
       487
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-26293": {
     "front": "mesh",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "design": "air",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.9,
+      0.51
+    ]
   },
   "tpcb-cab-26292": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "design": "hex",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "edge",
+    "photoRatio": [
+      0.89,
+      0.54
+    ]
   },
   "tpcb-cab-26290": {
     "front": "mesh",
-    "fans": 3,
-    "finish": "black"
+    "fans": 2,
+    "finish": "black",
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.87,
+      0.49
+    ]
   },
   "tpcb-cab-26275": {
     "front": "mesh",
-    "fans": 3,
-    "finish": "black"
+    "fans": 2,
+    "finish": "black",
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.87,
+      0.49
+    ]
   },
   "tpcb-cab-26277": {
     "front": "mesh",
-    "fans": 3,
-    "finish": "white"
+    "fans": 0,
+    "finish": "white",
+    "dimensions": [
+      335,
+      216,
+      445
+    ],
+    "design": "slit",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-26268": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "dimensions": [
+      335,
+      216,
+      445
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-26266": {
     "front": "mesh",
     "fans": 3,
-    "finish": "white"
+    "finish": "white",
+    "dimensions": [
+      335,
+      216,
+      445
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-26251": {
     "front": "glass",
     "fans": 0,
     "finish": "black",
     "dimensions": [
-      437,
-      269,
-      401
-    ]
+      350,
+      210,
+      392
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 2,
+    "led": "spectrum",
+    "dual": false
   },
   "tpcb-cab-26252": {
     "front": "glass",
     "fans": 0,
     "finish": "white",
     "dimensions": [
-      441,
-      269,
-      404
-    ]
+      350,
+      210,
+      392
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 2,
+    "led": "spectrum",
+    "dual": false
   },
   "tpcb-cab-26249": {
     "front": "angled",
     "fans": 0,
-    "finish": "white"
+    "finish": "white",
+    "dimensions": [
+      342,
+      281,
+      551
+    ],
+    "design": "tower",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "roof": 2,
+    "unlit": true
   },
   "tpcb-cab-26243": {
     "front": "angled",
     "fans": 0,
     "finish": "black",
     "dimensions": [
-      292,
-      356,
-      572
-    ]
+      342,
+      281,
+      551
+    ],
+    "design": "tower",
+    "rear": false,
+    "bottom": 0,
+    "led": "spectrum",
+    "roof": 2,
+    "unlit": true
   },
   "tpcb-cab-26202": {
     "front": "mesh",
@@ -842,12 +1910,24 @@
       335,
       216,
       445
-    ]
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-26145": {
     "front": "mesh",
-    "fans": 3,
-    "finish": "black"
+    "fans": 2,
+    "finish": "black",
+    "design": "facet",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "photoRatio": [
+      0.82,
+      0.43
+    ]
   },
   "tpcb-cab-22532": {
     "front": "glass",
@@ -857,7 +1937,12 @@
       470,
       230,
       456
-    ]
+    ],
+    "design": "lcd",
+    "rear": false,
+    "bottom": 0,
+    "led": "ice",
+    "display": true
   },
   "tpcb-cab-21952": {
     "front": "mesh",
@@ -867,37 +1952,69 @@
       469,
       285,
       400
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-21930": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "dimensions": [
+      470,
+      210,
+      485
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-21929": {
     "front": "glass",
-    "fans": 3,
+    "fans": 0,
     "finish": "white",
     "dimensions": [
-      460,
-      300,
-      470
-    ]
+      464,
+      303,
+      476
+    ],
+    "design": "pano",
+    "rear": false,
+    "bottom": 3,
+    "led": "spectrum",
+    "dual": true
   },
   "tpcb-cab-21117": {
     "front": "mesh",
     "fans": 3,
-    "finish": "black"
+    "finish": "black",
+    "dimensions": [
+      405,
+      200,
+      449
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-21043": {
     "front": "solid",
-    "fans": 0,
+    "fans": 2,
     "finish": "black",
     "dimensions": [
       445,
       285,
       410
-    ]
+    ],
+    "design": "pano",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum"
   },
   "tpcb-cab-20897": {
     "front": "mesh",
@@ -907,7 +2024,12 @@
       406,
       206,
       450
-    ]
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "edge"
   },
   "tpcb-cab-20673": {
     "front": "mesh",
@@ -917,16 +2039,25 @@
       410,
       210,
       450
-    ]
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "violet"
   },
   "tpcb-cab-20404": {
     "front": "mesh",
     "fans": 2,
     "finish": "black",
     "dimensions": [
-      358,
-      207,
+      351,
+      206,
       451
-    ]
+    ],
+    "design": "air",
+    "rear": true,
+    "bottom": 0,
+    "led": "spectrum",
+    "stripe": "edge"
   }
 }

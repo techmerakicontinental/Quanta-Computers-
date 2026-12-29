@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import {useState} from 'react';
 import {money,type Product} from '@/lib/catalog';
+import profiles from "@/lib/cabinet-profiles.json";
 import {spec} from './pc-mesh';
 import './cabinet-picker.css';
 
@@ -27,7 +28,11 @@ export function CabinetPicker({items,selected,onSelect}:{items:Product[],selecte
  const [query,search]=useState(''),[brand,setBrand]=useState(''),[color,setColor]=useState(''),[page,setPage]=useState(0);
  const [cadOnly,setCadOnly]=useState(false);
  const hasCAD=(p:Product)=>/^lian-li-[0-9]+\.glb$/.test(spec(p,'model3d'));
- const colors=(p:Product)=>spec(p,'color').split(' / ').filter(Boolean);
+ const colors=(p:Product)=>{
+   const profile=profiles[p.id as keyof typeof profiles];
+   const declared=spec(p,"color").split(" / ").filter(Boolean);
+   return profile&&"design" in profile?[profile.finish]:declared;
+ };
  const filtered=items.filter(p=>(!cadOnly||hasCAD(p))&&(!brand||brand===p.brand)&&(!color||colors(p).includes(color))&&p.name.toLowerCase().includes(query.trim().toLowerCase()));
  const pages=Math.ceil(filtered.length/8);
  return <div className="cab-list">

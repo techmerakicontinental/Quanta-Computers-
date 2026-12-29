@@ -1,5 +1,5 @@
 import profiles from "@/lib/cabinet-profiles.json";
-type Profile={front:string;fans:number;finish:string;dimensions?:number[]};
+import {buildCabinet,type Profile} from "./cabinet-geometry";
 const cabinets:Record<string,Profile>=profiles;
 import * as T from "three";
 import type { Product, Category } from "@/lib/catalog";
@@ -63,16 +63,20 @@ export function assemble(parts:Assembly){
   }
   // X runs rear to front, Y is up, Z faces the glass. Units are millimetres.
   const tower=slot("Case");
-  const depth=style.glass?145:style.compact?99:112;
+  const depth=style.profile?.design?(style.profile.dual?145:112):style.glass?145:style.compact?99:112;
   const shape=style.profile;
   const count=shape?.fans??3;
   const w=style.compact?195:style.full?257:220, h=style.compact?211:style.full?270:240;
   // Scale the assembled preview together to preserve the mounting points.
-  if(shape?.dimensions){
-    const [length,width,height]=shape.dimensions;
+  if(shape?.dimensions||shape?.photoRatio){
+    // Photo ratios affect presentation only, never physical fit checks.
+    const [length,width,height]=shape.dimensions??[...shape.photoRatio!,1];
     const scale=Math.min(480/length,300/width,475/height);
     root.scale.set(length*scale/(2*w),height*scale/(2*h),width*scale/(2*depth));
   }
+  if(shape?.design){
+    buildCabinet(tower,shape,w,h,depth,rotors,!!parts.Fans,Object.keys(parts).some(key=>key!=="Case"&&key!=="OS"),parts.Case?.brand??"");
+  }else{
   box(tower,0,0,-depth,w*2,h*2,8,panel);
   box(tower,0,0,-depth+6,w*2-20,h*2-20,5,panel);
   for(const sign of [-1,1]){
@@ -116,6 +120,7 @@ export function assemble(parts:Assembly){
     }else box(tower,w+5,0,depth-20,3,h*1.85,4,"!"+amber);
   }
   for(let i=0;i<2;i++)box(tower,w-35,h+7,22*i,17,2,7,ink);
+  }
   if(parts.Motherboard){
     const g=slot("Motherboard",-68,45,-depth+18);
     box(g,0,0,0,244,305,5,"#21272b");
@@ -177,12 +182,19 @@ export function assemble(parts:Assembly){
     box(g,-101,0,0,14,46,75,ink);
   }
   if(parts.Fans)fan(slot("Fans"),-w+28,138,12,52,true);
+  if(shape?.dual){
+    for(const [key,node] of mount){
+      if(["CPU","Cooler","RAM","Motherboard"].includes(key)||(key==="Storage"&&node.position.z<0))node.position.z+=70;
+      if(key==="PSU"){node.position.z=-88;node.scale.z=.58;}
+    }
+  }
   return {root,rotors,mount};
 }
 
 export function disposeObject(root:T.Object3D){
   root.traverse(obj=>{
     if(obj instanceof T.Mesh){
+      if(obj instanceof T.InstancedMesh)obj.dispose();
       obj.geometry.dispose();
       for(const material of [obj.material].flat()){
         for(const value of Object.values(material))if(value instanceof T.Texture)value.dispose();
