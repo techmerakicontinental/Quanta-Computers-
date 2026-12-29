@@ -29,10 +29,36 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>,onCad:(value:boo
       if(dual&&key==="PSU"){node.position.z=-91;node.scale.z=.56}
     }
   }
+  let focus:keyof Assembly|undefined;
+  const pivot=new T.Group();
+  scene.add(pivot);
+  function inspect(key?:keyof Assembly){
+    focus=key;
+    draw();
+  }
   function draw(){
     if(!build)return;
     build.root.rotation.y=-angle.current*Math.PI/180;
+    const target=focus&&build.mount.get(focus);
+    if(!target){renderer.render(scene,camera);return}
+    // Inspect the fitted geometry at its original aspect ratio without the cabinet scale.
+    const position=target.position.clone(),scale=target.scale.clone();
+    pivot.rotation.set(0,0,0);
+    pivot.scale.setScalar(1);
+    pivot.updateMatrixWorld(true);
+    pivot.add(target);
+    target.position.set(0,0,0);target.scale.setScalar(1);
+    const bounds=new T.Box3().setFromObject(target);
+    target.position.copy(bounds.getCenter(new T.Vector3())).negate();
+    const size=bounds.getSize(new T.Vector3());
+    pivot.scale.setScalar(475/Math.max(size.length(),1));
+    const tilt=focus==="GPU"?-1.35:0;
+    pivot.rotation.set(tilt,build.root.rotation.y+(focus==="Fans"?-.95:focus==="RAM"?-.7:0),0,"YXZ");
+    build.root.visible=false;
     renderer.render(scene,camera);
+    build.root.visible=true;
+    build.root.add(target);target.position.copy(position);target.scale.copy(scale);
+    build.root.updateMatrixWorld(true);
   }
   const resize=new ResizeObserver(()=>{
     const {clientWidth:w,clientHeight:h}=canvas;
@@ -111,7 +137,7 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>,onCad:(value:boo
     }
   }
   function pick(x:number,y:number){
-    if(!build)return;
+    if(!build||focus)return;
     const bounds=canvas.getBoundingClientRect();
     const ray=new T.Raycaster();
     ray.setFromCamera(new T.Vector2(2*(x-bounds.left)/bounds.width-1,1-2*(y-bounds.top)/bounds.height),camera);
@@ -138,14 +164,14 @@ function setup(canvas:HTMLCanvasElement,angle:RefObject<number>,onCad:(value:boo
     }
     if(enabled)frame=requestAnimationFrame(tick);
   }
-  return {pick,update,run,draw,dispose(){
+  return {inspect,pick,update,run,draw,dispose(){
     generation++;cancelAnimationFrame(frame);resize.disconnect();
     if(build)disposeObject(build.root);
     renderer.dispose();
   }};
 }
 
-export default function MeshViewer({parts,onCad,inspectCPU,angle,playing,onReady,onPick}:{onCad:(value:boolean)=>void;inspectCPU:boolean;onPick:(key:string)=>void;parts:Assembly;angle:RefObject<number>;playing:boolean;onReady:(ready:boolean)=>void}){
+export default function MeshViewer({parts,focus,onCad,inspectCPU,angle,playing,onReady,onPick}:{focus?:keyof Assembly;onCad:(value:boolean)=>void;inspectCPU:boolean;onPick:(key:string)=>void;parts:Assembly;angle:RefObject<number>;playing:boolean;onReady:(ready:boolean)=>void}){
   const canvas=useRef<HTMLCanvasElement>(null);
   const viewer=useRef<ReturnType<typeof setup>|null>(null);
   const [failed,setFailed]=useState(false);
@@ -182,6 +208,7 @@ export default function MeshViewer({parts,onCad,inspectCPU,angle,playing,onReady
     return ()=>{el.removeEventListener("pointerdown",down);el.removeEventListener("pointerup",up)};
   },[onPick,failed]);
   useEffect(()=>{viewer.current?.update(parts,inspectCPU)},[parts,inspectCPU]);
+  useEffect(()=>{viewer.current?.inspect(focus)},[focus]);
   useEffect(()=>{viewer.current?.run(playing&&!failed)},[playing,failed]);
   return <canvas hidden={failed} className="qc-webgl" ref={canvas} aria-hidden="true"/>;
 }

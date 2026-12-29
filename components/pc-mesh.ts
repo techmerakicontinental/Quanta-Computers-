@@ -1,3 +1,4 @@
+import {installHardware} from "./hardware-geometry";
 import profiles from "@/lib/cabinet-profiles.json";
 import {buildCabinet,type Profile} from "./cabinet-geometry";
 const cabinets:Record<string,Profile>=profiles;
@@ -121,67 +122,7 @@ export function assemble(parts:Assembly){
   }
   for(let i=0;i<2;i++)box(tower,w-35,h+7,22*i,17,2,7,ink);
   }
-  if(parts.Motherboard){
-    const g=slot("Motherboard",-68,45,-depth+18);
-    box(g,0,0,0,244,305,5,"#21272b");
-    for(let i=0;i<14;i++)box(g,-101+i*15,112,8,9,48,10,steel);
-    for(let i=0;i<4;i++)box(g,66+11*i,42,8,6,132,9,ink);
-    for(let i=0;i<3;i++)box(g,-38,-130+i*36,7,135,7,10,steel);
-    box(g,-97,52,18,42,110,30,steel);
-    box(g,-13,42,8,61,61,8,ink);
-  }
-  if(parts.CPU){
-    const g=slot("CPU",-81,87,-depth+35),intel=/LGA/.test(parts.CPU.compatibility?.socket||"");
-    box(g,0,0,0,54,intel?62:54,5,intel?"#2279b8":"#316445");
-    box(g,0,0,5,45,intel?54:45,7,"#dbdce1");
-    box(g,0,0,9,28,6,1,intel?"#217abb":"#b8471e");
-  }
-  if(parts.RAM){
-    const g=slot("RAM",14,87,-depth+49);
-    for(const x of [-11,11]){
-      box(g,x,0,0,9,134,42,dark);
-      box(g,x,0,23,8,128,5,"!#ff9944");
-    }
-  }
-  if(parts.Storage){
-    const m2=/NVMe|M\.2/i.test(parts.Storage.name+parts.Storage.compatibility?.interface);
-    const g=slot("Storage",m2?-79:101,m2?17:-166,m2?-depth+35:28);
-    box(g,0,0,0,m2?92:112,m2?23:38,10,steel);
-    for(let i=-1;i<=1;i++)box(g,i*24,0,7,18,14,4,ink);
-  }
-  if(parts.GPU){
-    const length=parts.GPU.compatibility?.gpuLengthMm||265;
-    const g=slot("GPU",-w+15+length/2,-53,0);
-    const red=/Radeon/i.test(parts.GPU.name);
-    box(g,0,0,0,length,54,142,dark);
-    box(g,0,28,0,length,3,141,steel);
-    for(let i=0;i<9;i++)box(g,length*.31+i*4,30,0,2,1,110,ink);
-    box(g,-length/2+2,0,0,5,60,150,steel);
-    for(let i=0;i<36;i++)box(g,(i-17.5)*length/38,4,72,3,29,4,steel);
-    box(g,0,-17,74,length-12,5,4,red?"!#ff3530":"!#8add52");
-    for(const sign of [-1,1])fan(g,sign*length*.24,-29,0,50,false,false).rotation.x=Math.PI/2;
-  }
-  if(parts.Cooler){
-    const g=slot("Cooler",-81,87,-depth+55);
-    if(/liquid|AIO/i.test(parts.Cooler.name)){
-      disk(g,0,0,17,35,34,dark);disk(g,0,0,36,27,5,"!"+amber);
-      box(g,20,h-110,50,225,25,120,steel);
-      for(const offset of [-8,8]){
-        const curve=new T.CatmullRomCurve3([new T.Vector3(offset,0,20),new T.Vector3(60,50,135+offset),new T.Vector3(90,h-110,50+offset)]);
-        mesh(g,new T.TubeGeometry(curve,18,5,8),0,0,0,ink);
-      }
-    }else{
-      for(const z of [37,93])for(let i=-8;i<=8;i++)box(g,0,i*6,z,108,3,39,steel);
-      fan(g,0,0,121,55);
-    }
-  }
-  if(parts.PSU){
-    const g=slot("PSU",-w+94,-h+54,0);
-    box(g,0,0,0,175,86,154,dark);box(g,0,0,78,142,44,4,steel);
-    for(let i=-5;i<=5;i++)box(g,i*10,0,81,5,28,4,ink);
-    box(g,-101,0,0,14,46,75,ink);
-  }
-  if(parts.Fans)fan(slot("Fans"),-w+28,138,12,52,true);
+  installHardware(parts,slot,rotors,w,h,depth);
   if(shape?.dual){
     for(const [key,node] of mount){
       if(["CPU","Cooler","RAM","Motherboard"].includes(key)||(key==="Storage"&&node.position.z<0))node.position.z+=70;

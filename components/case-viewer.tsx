@@ -61,6 +61,9 @@ function Chassis({parts,active}:PreviewProps){
   </div>;
 }
 export function CaseViewer({parts,active,onPick}:PreviewProps & {onPick:(key:string)=>void}){
+  const [detail,setDetail]=useState<Category>();
+  const canInspect=parts[active]&&active!=="Case"&&active!=="OS";
+  const focus=canInspect&&detail===active?active:undefined;
   const [cad,setCad]=useState(false);
   const [ready,setReady]=useState(false);
   const scene=useRef<HTMLDivElement>(null);
@@ -68,6 +71,7 @@ export function CaseViewer({parts,active,onPick}:PreviewProps & {onPick:(key:str
   const previous=useRef(parts);
   const angle=useRef(26);
   const [play,setPlay]=useState(false);
+  useEffect(()=>setDetail(undefined),[active]);
   const [visible,setVisible]=useState(false);
 
   useEffect(()=>{
@@ -113,7 +117,7 @@ export function CaseViewer({parts,active,onPick}:PreviewProps & {onPick:(key:str
   },[play,visible]);
 
   return <section className="qc-viewer" aria-label="Interactive PC preview" data-running={play&&visible}>
-    <div className="qc-title"><small>QUANTA CUSTOM SERIES</small>{parts.Case?<h2 className="qc-model">{parts.Case.name}</h2>:<h2>Build your <em>dream PC.</em></h2>}</div>
+    <div className="qc-title"><small>QUANTA CUSTOM SERIES</small>{focus?<h2 className="qc-model">{parts[focus]?.brand} · {parts[focus]?.name}</h2>:parts.Case?<h2 className="qc-model">{parts.Case.name}</h2>:<h2>Build your <em>dream PC.</em></h2>}</div>
     <div ref={scene} className="qc-scene" tabIndex={0} role="group"
       aria-label="3D tower. Drag horizontally or press left and right arrows to rotate."
       onKeyDown={e=>{
@@ -131,19 +135,20 @@ export function CaseViewer({parts,active,onPick}:PreviewProps & {onPick:(key:str
         drag.current=e.clientX;
       }}
       onLostPointerCapture={()=>{drag.current=null}}>
-      <div className="qc-platform"/>
-      <MeshViewer onCad={setCad} inspectCPU={active==="CPU"} onPick={onPick} parts={parts} angle={angle} playing={play&&visible} onReady={setReady}/>
+      {!focus&&<div className="qc-platform"/>}
+      <MeshViewer focus={focus} onCad={setCad} inspectCPU={active==="CPU"} onPick={onPick} parts={parts} angle={angle} playing={play&&visible} onReady={setReady}/>
       {!ready&&<div className="qc-tilt"><Chassis parts={parts} active={active}/></div>}
     </div>
+    {ready&&canInspect&&<button className="qc-inspect" onClick={()=>{setDetail(focus?undefined:active);manual(26-angle.current)}}>{focus?"Back to build":"Inspect part"}</button>}
     <div className="qc-controls">
-      <p>Drag to rotate · Tap a fitted part to change it</p>
+      <p>{focus?"Drag to rotate · Illustrative component design":"Drag to rotate · Tap a fitted part to change it"}</p>
       <div>
         <button aria-label="Rotate left" onClick={()=>manual(30)}><ChevronLeft/></button>
         <button onClick={()=>setPlay(!play)}>{play?<Pause/>:<Play/>}{play?"Pause":"Auto rotate"}</button>
         <button onClick={()=>manual(32-angle.current)}><RotateCcw/>Reset</button>
         <button aria-label="Rotate right" onClick={()=>manual(-30)}><ChevronRight/></button>
       </div>
-      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>{ready&&cad?(parts.Case?.id==="tpcb-cab-29691"?"Lian Li A3 CAD · Recreated wood and glass panels · Illustrative part positions":"Lian Li CAD · Illustrative finish and component positions"):ready?(parts.Case?"Photo-based 3D approximation · Check cabinet photos for exact details":"Illustrative 3D preview"):"Illustrative preview"}{active==="CPU"&&parts.CPU&&parts.Cooler?" · Cooler hidden to show CPU":""}</small>
+      <small role="status">{Object.keys(parts).length} selected · {parts[active]?.name??"Choose a component"}<br/>{focus?"Brand-inspired preview · Finish may vary":ready&&cad?(parts.Case?.id==="tpcb-cab-29691"?"Lian Li A3 CAD · Recreated wood and glass panels · Illustrative part positions":"Lian Li CAD · Illustrative finish and component positions"):ready?(parts.Case?"Photo-based 3D approximation · Check cabinet photos for exact details":"Illustrative 3D preview"):"Illustrative preview"}{active==="CPU"&&parts.CPU&&parts.Cooler?" · Cooler hidden to show CPU":""}</small>
     </div>
   </section>;
 }
