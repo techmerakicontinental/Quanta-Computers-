@@ -1,0 +1,16 @@
+.cab-list{font-size:14px;color:#242424}
+.cab-list p{margin:12px 0;color:#575757;white-space:pre-line;overflow-wrap:anywhere}
+.cab-grid,.cab-gallery,.cab-filters{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.cab-list :is(button,input,select),.cab-gallery{background:white;border:1px solid #ddd;border-radius:10px;padding:12px;min-width:0;color:inherit}
+.cab-list button:hover,.cab-list button[aria-pressed=true]{border-color:#cb430e;box-shadow:0 0 0 1px #cb430e}
+.cab-list button:disabled{opacity:.5}
+.cab-grid button{display:flex;flex-direction:column;gap:10px;text-align:left;line-height:1.4}
+.cab-list img{object-fit:contain;max-width:100%;margin:auto}
+.cab-grid img{width:100%;height:128px}
+.cab-list small,.cab-gallery a{color:#b13a0c;margin-top:auto;font-weight:600}
+.cab-gallery{margin-bottom:18px;align-items:center;background:#fffaf7;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.cab-gallery>img{height:220px;background:white;border-radius:8px}
+.cab-gallery summary{cursor:pointer;margin:10px 0}
+.cab-angles,.cab-pages{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.cab-angles button{padding:3px}
+.cab-pages{justify-content:space-between}

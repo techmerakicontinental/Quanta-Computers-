@@ -9,11 +9,11 @@ const paints:Record<string,string>={white:"#e7e8eb",silver:"#aaaeb4",black:"#242
 export function caseStyle(p?:Product){
   const text=(spec(p,"caseDesign")+" "+p?.name).toLowerCase();
   const finish=(spec(p,"color")||spec(p,"colour")||p?.name||"").toLowerCase();
-  const key=Object.keys(paints).find(k=>finish.includes(k));
+  const key=finish.match(/\b(white|silver|black|red|pink|blue|grey|gray)\b/)?.[1];
   const color=/^#[a-f0-9]{6}$/i.test(finish)?finish:key?paints[key]:paints.black;
   const glass=/glass|panoram|fish.?tank|o11/.test(text);
   const compact=/mini|compact|itx/.test(text);
-  return {color,glass,compact,mesh:!!p&&!glass&&!/solid|silent/.test(text)};
+  return {color,glass,compact,full:/full.tower|evo xl/.test(text),mesh:!!p&&!glass&&!/solid|silent/.test(text)};
 }
 
 export function assemble(parts:Assembly){
@@ -60,7 +60,7 @@ export function assemble(parts:Assembly){
   // X runs rear to front, Y is up, Z faces the glass. Units are millimetres.
   const tower=slot("Case");
   const depth=style.glass?145:style.compact?99:112;
-  const w=style.compact?195:220, h=style.compact?211:240;
+  const w=style.compact?195:style.full?257:220, h=style.compact?211:style.full?270:240;
   box(tower,0,0,-depth,w*2,h*2,8,panel);
   box(tower,0,0,-depth+6,w*2-20,h*2-20,5,dark);
   for(const sign of [-1,1]){
