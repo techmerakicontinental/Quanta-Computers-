@@ -1,3 +1,4 @@
+import {starters} from "@/lib/starters";
 import "./home.css";
 import {StoreReviews} from "@/components/store-reviews";
 import {InquiryFlow} from "@/components/inquiry-flow";
@@ -14,7 +15,7 @@ export default async function Home(){const account=await customer().catch(()=>nu
     ['Storage','Storage','1tb-nvme-ssd'],['PSU','Power supplies','850w-gold-psu']
   ];
   return <div className="qhome">
-    <HeroGallery/>
+    <HeroGallery builds={starters(products)}/>
     <section className="shell qblock">
       <div className="qhead"><h2>Shop by category</h2><Link href="/shop">All categories <ArrowRight size={16}/></Link></div>
       <div className="qparts">{categories.map(([key,title,slug])=>
@@ -27,10 +28,7 @@ export default async function Home(){const account=await customer().catch(()=>nu
       <div className="grid">{products.slice(0,4).map(p=><ProductCard key={p.id} product={p}/>)}</div>
       {!products.length&&<p>New hardware is coming soon.</p>}
     </section>
-    <div className="shell qpaths">
-      <Link href="/pc-builder"><small>01 / CUSTOM PC</small><strong>Build in 3D</strong><span>Choose your parts <ArrowRight/></span></Link>
-      <Link href="/custom-pcs"><small>02 / PREBUILT PCs</small><strong>Start with a full setup</strong><span>Explore systems <ArrowRight/></span></Link>
-    </div>
+
     <InquiryFlow email={account?.email??""} name={account?.name??""} phone={account?.profile?.phone??""}/>
     <div className="shell notice">Sample listings and 3D illustrations are for reference. Actual finishes may vary.</div>
     <StoreReviews signedIn={!!account} products={account?products.map(({id,name})=>({id,name})):[]}/></div>}
