@@ -64,6 +64,9 @@ export async function photo(raw: string) {
       url,
       {
         agent: false,
+        headers: url.hostname === "resource.logitech.com"
+          ? { "User-Agent": "QuantaProductImageManager/1.0", Accept: "image/webp,image/png,image/jpeg" }
+          : undefined,
         family: 4,
         lookup: (_host, _opts, cb) => cb(null, address, 4),
         signal: AbortSignal.timeout(6500),
