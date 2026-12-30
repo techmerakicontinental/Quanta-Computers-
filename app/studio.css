@@ -9,7 +9,7 @@ body:has(.qhome) header.nav .logo span{color:white!important}
 .qhome .qcopy{width:29%;position:relative;z-index:2}
 .qhome .qcopy small{font-size:12px;letter-spacing:.28em}
 .qhome .qcopy small:before{display:none}
-.qhome .qstage h1{font:600 clamp(34px,3.9vw,76px)/1 var(--studio);text-transform:none;letter-spacing:-.055em;margin:14px 0}
+.qhome .qstage :is(h1,h2){font:600 clamp(34px,3.9vw,76px)/1 var(--studio);text-transform:none;letter-spacing:-.055em;margin:14px 0}
 .qhome .qcopy p,.qhome .qsummary{color:#d0d6ff;max-width:295px;font-size:16px}
 .qhome .qlinks a:first-child{flex:none;background:linear-gradient(110deg,#627eff33,#ee95ff30);border:1px solid #b4beff;color:white;border-radius:3px;height:46px;font-size:14px}
 .qhome .qlinks a:hover{background:#2549b9}

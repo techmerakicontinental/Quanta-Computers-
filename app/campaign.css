@@ -1,0 +1,42 @@
+.campaign{isolation:isolate;position:relative;overflow:hidden;display:grid;align-items:center;min-height:clamp(470px,40vw,720px);padding:65px var(--gutter) 92px;background:#050c26}
+.campaign img{z-index:-2;object-fit:cover;opacity:0}
+.campaign img.show{opacity:1}
+.campaign:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050925ec,#080c32a8 30%,transparent 65%);z-index:-1}
+.campaignCopy{width:min(39vw,630px)}
+.campaignCopy small{color:#b0ceff;letter-spacing:.2em;text-transform:uppercase;font:600 12px var(--studio)}
+.qhome .campaign h1{font:650 clamp(48px,5.1vw,94px)/1.02 var(--studio);letter-spacing:-.064em;color:white;margin:20px 0}
+.campaignCopy p{color:#d5defb;font-size:clamp(16px,1.22vw,21px);max-width:390px;line-height:1.55;margin:0 0 29px}
+.campaignCopy a,.quickShop,.campaignControls,.campaignControls button,.brandShelf a,.gearLinks a{display:flex;align-items:center;justify-content:center;gap:12px}
+.campaignCopy a{width:max-content;background:#3366ff;color:white;padding:15px 25px;font-weight:650;border-radius:8px}
+.campaignCopy a:hover{background:#254de3}
+.campaignControls{position:absolute;left:var(--gutter);bottom:28px}
+.campaignControls button{background:#070e3280;color:white;border:1px solid #ffffff52;border-radius:50%;width:38px;height:38px;cursor:pointer;padding:0}
+.campaignControls button[aria-pressed]{border:0;background:none}
+.campaignControls button[aria-pressed]:before{content:"";height:3px;width:100%;background:#ffffff55}
+.campaignControls button[aria-pressed=true]:before{background:#7ab4ff}
+.quickShop{flex-wrap:wrap;padding:18px 4vw;gap:12px 4vw;background:#101540;border-block:1px solid #33396d;font-weight:600;font-size:15px}
+.quickShop a:hover{color:#8ec2ff}
+.qhome :is(#gear,#components,#build-studio){scroll-margin-top:100px}
+#components .qparts{grid-template-columns:repeat(8,minmax(0,1fr))}
+.brandShelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.brandShelf a,.gearLinks a{border:1px solid #535eaa;border-radius:10px;padding:17px 10px;color:white;background:#161e54;font-weight:600;text-align:center}
+.brandShelf a:hover,.gearLinks a:hover{background:#3548ae}
+.gearLinks{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.gearLinks a{padding:9px 16px;font-size:14px}
+@media(max-width:1100px){#components .qparts{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){
+.campaign{padding-top:230px;padding-bottom:78px}
+.campaign img{object-position:90% center;height:270px!important}
+.campaign:before{background:linear-gradient(transparent 90px,#050c26 270px)}
+.campaignCopy{width:100%}
+.qhome .campaign h1{font-size:clamp(35px,9.6vw,57px);margin:12px 0}
+.campaignCopy p{margin-bottom:18px}
+.campaignControls{bottom:18px}
+.quickShop{font-size:13px}
+#components .qparts{grid-template-columns:repeat(2,1fr)}
+.qhome :is(#gear,#components,#build-studio){scroll-margin-top:160px}
+.brandShelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:no-preference){.campaign img{transition:opacity .7s}.campaignCopy{animation:studioEnter .5s ease-out}}
+
+#components img[src="/quanta-hero-0.webp"]{clip-path:polygon(23% 23%,62% 1%,79% 10%,79% 92%,67% 97%,22% 90%);object-fit:fill;filter:hue-rotate(218deg);height:auto;aspect-ratio:1.25;margin-block:auto}#components .qparts a{display:flex;flex-direction:column}#components .qparts span{margin-top:auto;font-size:14px}#components .qparts a{padding-inline:10px}

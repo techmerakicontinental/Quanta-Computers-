@@ -36,6 +36,7 @@ export function HeroGallery({builds,systems=[]}:{systems?:Product[];builds:Retur
     play(false);angle.current=n;stage.current?.dispatchEvent(new Event('quanta-rotate'));
   }
   const system=systems.find(p=>p.id===key)??systems[0];
+  const Heading=system?"h1":"h2";
   const selected=system??build;
   const number=system?systems.indexOf(system)+1:build?builds.indexOf(build)+2:1;
   return <section className="qstage" data-preview={!!build&&ready}>
@@ -44,7 +45,7 @@ export function HeroGallery({builds,systems=[]}:{systems?:Product[];builds:Retur
       <div className="orbit" aria-hidden="true"><i>Q</i><i key={number}>{number}</i></div>
       <div className="qcopy" key={number}>
         <small>QUANTA &nbsp; / &nbsp; 0{number}</small>
-        <h1>{system?system.name.replace(/^Quanta /i,''):build?build.key==='amd'?'AMD':'Intel':'Custom PC'}</h1>
+        <Heading>{system?system.name.replace(/^Quanta /i,""):build?build.key==="amd"?"AMD":"Intel":"Custom PC"}</Heading>
         {system?<p>{system.sample?'Sample system · ':''}₹{system.price.toLocaleString('en-IN')}</p>:!build&&<p>Choose your hardware and explore your build in 3D.</p>}
         {build&&<div className="qsummary" aria-live="polite" key={key}>
           <strong>₹{build.total.toLocaleString('en-IN')}</strong> · {build.parts.length} parts {build.parts.some(p=>p.sample)&&'· Sample build'}<br/>{build.parts[0].name.replace(' Processor','')} + {build.parts[2].name}

@@ -1,3 +1,5 @@
+import {StoreCampaign} from "@/components/store-campaign";
+import "./campaign.css";
 import {starters} from "@/lib/starters";
 
 
@@ -11,14 +13,28 @@ export const dynamic='force-dynamic';
 import Link from 'next/link';import {ArrowRight,ArrowUpRight} from 'lucide-react';import {ProductCard} from '@/components/storefront';import{getProducts}from'@/lib/products';
 export default async function Home(){const account=await customer().catch(()=>null);const products=await getProducts().catch(()=>null);if(!products)return <CatalogUnavailable/>;const now=new Date();const banners=await prisma.banner.findMany({where:{active:true,AND:[{OR:[{startsAt:null},{startsAt:{lte:now}}]},{OR:[{endsAt:null},{endsAt:{gte:now}}]}]},orderBy:{position:"asc"}}).catch(()=>[]);
   const featured=[...new Set([...products.filter(p=>!p.sample),...["GPU","CPU","Motherboard","Cooler"].flatMap(category=>products.filter(p=>p.category===category).slice(0,1)),...products])].slice(0,4);
+  const gear=products.filter(p=>["Mouse","Keyboard","Headset","Monitor"].includes(p.category));
+  const brands=[...new Set(products.map(p=>p.brand).filter(Boolean))].sort();
   const presets=starters(products);
   const categories=[
     ['CPU','Processors','ryzen-7-7800x3d'],['GPU','Graphics cards','geforce-rtx-4070-super'],
     ['Motherboard','Motherboards','z790-wifi-motherboard'],['Cooler','CPU coolers','dual-tower-air-cooler'],
-    ['Storage','Storage','1tb-nvme-ssd'],['PSU','Power supplies','850w-gold-psu']
+    ['RAM','Memory','32gb-ddr5-6000'],['Storage','Storage','1tb-nvme-ssd'],['PSU','Power supplies','850w-gold-psu'],['Case','Cabinets','case']
   ];
   return <div className="qhome">
-    <HeroGallery builds={presets}/>
+    <StoreCampaign gear={gear.length>0}/>
+    <nav className="quickShop" aria-label="Shop by interest">
+      <a href="#components">Components</a><a href="#build-studio">Custom PCs</a><Link href="/custom-pcs">Prebuilt PCs</Link>
+      {gear.length>0&&<a href="#gear">Gaming gear</a>}<a href="#pc-inquiry">Request a quote</a>
+    </nav>
+    <section className="shell qblock" id="components">
+      <div className="qhead"><h2>Components</h2><Link href="/shop">Browse all <ArrowRight size={16}/></Link></div>
+      <div className="qparts">{categories.filter(([key])=>products.some(p=>p.category===key)).map(([key,title,slug],i)=>
+        <Link key={key} href={"/shop?category="+key}><small>0{i+1}</small><img src={slug==="case"?"/quanta-hero-0.webp":"/parts/"+slug+".webp"} alt=""/><span>{title}<ArrowUpRight size={15}/></span></Link>
+      )}</div>
+    </section>
+
+    <div id="build-studio"><HeroGallery builds={presets}/></div>
     <section className="compareStudio shell" id="studio-specs">
       <h2>{presets.length?'Compare starter builds':'Build from scratch'}</h2>
       {presets.some(p=>p.parts.some(part=>part.sample))&&<p>Sample configurations · Select a build to change its parts.</p>}
@@ -29,18 +45,20 @@ export default async function Home(){const account=await customer().catch(()=>nu
       </Link>)}</div>
     </section>
     <section className="shell qblock">
-      <div className="qhead"><h2>Components</h2><Link href="/shop">Browse all <ArrowRight size={16}/></Link></div>
-      <div className="qparts">{categories.map(([key,title,slug],i)=>
-        <Link key={key} href={"/shop?category="+key}><small>0{i+1}</small><img src={"/parts/"+slug+".webp"} alt=""/><span>{title}<ArrowUpRight size={15}/></span></Link>
-      )}</div>
-    </section>
-{banners.map(b=><section className="shell section" key={b.id}><div className="banner"><div><h2>{b.title}</h2><p>{b.subtitle}</p>{b.href&&<Link className="btn" href={b.href}>{b.buttonText||"Explore"}</Link>}</div>{b.imageUrl&&<picture>{b.mobileImageUrl&&<source media="(max-width:600px)" srcSet={b.mobileImageUrl}/>}<img src={b.imageUrl} alt={b.title} style={{maxWidth:"45%",maxHeight:200,objectFit:"contain"}}/></picture>}</div></section>)}
-    <section className="shell qblock">
       <div className="qhead"><h2>Featured hardware</h2><Link href="/shop">Shop all <ArrowRight size={16}/></Link></div>
       <div className="grid">{featured.map(p=><ProductCard key={p.id} product={p}/>)}</div>
       {!products.length&&<p>New hardware is coming soon.</p>}
     </section>
 
+    {brands.length>0&&<section className="shell qblock"><div className="qhead"><h2>Shop by brand</h2></div>
+      <div className="brandShelf">{brands.map(brand=><Link key={brand} href={"/shop?brand="+encodeURIComponent(brand)}>{brand}<ArrowUpRight size={14}/></Link>)}</div>
+    </section>}
+    {gear.length>0&&<section className="shell qblock" id="gear">
+      <div className="qhead"><h2>Gaming gear</h2></div>
+      <div className="gearLinks">{[...new Set(gear.map(p=>p.category))].map(category=><Link href={"/shop?category="+category} key={category}>{category==="Mouse"?"Mice":category+"s"} <ArrowRight size={15}/></Link>)}</div>
+      <div className="grid">{gear.slice(0,4).map(p=><ProductCard key={p.id} product={p}/>)}</div>
+    </section>}
+    {banners.map(b=><section className="shell section" key={b.id}><div className="banner"><div><h2>{b.title}</h2><p>{b.subtitle}</p>{b.href&&<Link className="btn" href={b.href}>{b.buttonText||"Explore"}</Link>}</div>{b.imageUrl&&<picture>{b.mobileImageUrl&&<source media="(max-width:600px)" srcSet={b.mobileImageUrl}/>}<img src={b.imageUrl} alt={b.title} style={{maxWidth:"45%",maxHeight:200,objectFit:"contain"}}/></picture>}</div></section>)}
     <section className="shell buildStories">
       <div className="qhead"><h2>Inside your build</h2></div>
       <div className="storyGrid">
