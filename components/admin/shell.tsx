@@ -32,6 +32,7 @@ const links: [Section, string, typeof Package][] = [
   ["inquiries", "PC inquiries", Inbox],
   ["orders", "Orders", ShoppingCart],
   ["products", "Products", Package],
+  ["product-images", "Product Image Manager", Image],
   ["categories", "Categories", Tags],
   ["brands", "Brands", Building2],
   ["inventory", "Inventory", Boxes],

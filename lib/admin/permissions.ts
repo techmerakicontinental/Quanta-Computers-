@@ -2,7 +2,7 @@ export const sections = [
   "dashboard",
   "orders",
   "inquiries",
-  "products",
+  "products", "product-images",
   "categories",
   "brands",
   "inventory",
@@ -31,7 +31,7 @@ export function permitted(role: string, section: Section) {
     (role === "INVENTORY_MANAGER" &&
       [
         "dashboard",
-        "products",
+        "products", "product-images",
         "categories",
         "brands",
         "inventory",

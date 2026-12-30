@@ -107,6 +107,7 @@ model Brand {
 }
 
 model Product {
+  discovery ImageDiscovery?
   sku              String?                @unique
   shortDescription String?
   taxRate          Decimal                @default(0) @db.Decimal(5, 2)
@@ -440,4 +441,15 @@ model PcInquiry {
 
   @@index([createdAt])
   @@index([phone,createdAt])
+}
+
+model ImageDiscovery {
+ productId String @id
+ product Product @relation(fields:[productId], references:[id], onDelete:Cascade)
+ state String @default("Ready")
+ message String @default("")
+ candidates Json @default("[]")
+ fingerprint String @default("")
+ searched DateTime?
+ updated DateTime @updatedAt
 }

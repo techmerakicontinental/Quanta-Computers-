@@ -1,0 +1,85 @@
+.picmgr .picbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 16px 0;
+}
+.picmgr :is(button, input:not([type="checkbox"]), select) {
+  border: 1px solid var(--line, #ccd5df);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  background: white;
+  color: #18304a;
+  max-width: 100%;
+}
+.picmgr button {
+  cursor: pointer;
+}
+.picmgr button:is(:hover, [aria-pressed="true"]) {
+  background: #13233b;
+  color: white;
+}
+.picmgr :disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+.picmgr dialog {
+  margin: auto;
+  padding: 24px;
+  width: min(900px, 96vw);
+  max-height: 90dvh;
+  background: white;
+  color: #16263c;
+  border: none;
+  border-radius: 16px;
+}
+.picmgr dialog::backdrop {
+  background: #08152999;
+}
+.picmgr fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.picmgr .picgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.picmgr .picgrid > * {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 12px;
+  border: 1px solid #dde5ee;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.picmgr img {
+  max-width: 100%;
+  object-fit: contain;
+  max-height: 52vh;
+  margin: auto;
+}
+.picmgr input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+.picmgr table {
+  width: 100%;
+  text-align: left;
+}
+.picmgr :is(td, th) {
+  padding: 12px;
+  border-bottom: 1px solid #dde5ee;
+}
+.picmgr [role="status"] {
+  position: sticky;
+  top: 0;
+  background: white;
+  color: #145999;
+  z-index: 1;
+}
