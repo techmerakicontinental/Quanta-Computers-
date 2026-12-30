@@ -14,13 +14,15 @@ const symbols = {
 export function ProductVisual({product:p}:{product:Product}) {
   const [failed,setFailed]=useState("");
   const photo=(p.image.startsWith("https://")||p.image.startsWith("/cabinets/")) && p.image!==failed;
+  const note=photo && p.photoNotes?.[p.image];
   const illustration=p.sample && p.category==="Prebuilt";
   const Icon=symbols[p.category] || Package;
   return <div className={"productvisual"+(photo?" uploaded":"")}>
-    {photo ? <Image src={p.image} alt={p.name} fill unoptimized onError={()=>setFailed(p.image)}/> :
+    {photo ? <Image src={p.image} alt={note ? "Representative photo: "+note : p.name} fill unoptimized onError={()=>setFailed(p.image)}/> :
       p.sample && renders.has(p.slug) ? <Image src={"/parts/"+p.slug+".webp"} alt={p.name+" illustration"} fill style={{objectFit:"contain",padding:24}}/> :
       illustration ? <Image src={p.name.toLowerCase().includes("workstation")?"/quanta-hero-2.webp":"/quanta-hero-0.webp"} alt="Illustrative PC setup" fill unoptimized/> :
       <Icon size={68} strokeWidth={1.2} aria-hidden="true"/>}
+    {note && <small title={note} style={{position:"absolute",bottom:6,left:6,zIndex:2,padding:"3px 7px",background:"#191919",color:"white",borderRadius:4,fontSize:11}}>Representative photo</small>}
     {p.sample && <small className="tag">Sample data</small>}
   </div>;
 }
