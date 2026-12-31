@@ -12,8 +12,8 @@
 }
 .stage {
   position: relative;
-  min-height: 420px;
-  aspect-ratio: 1.24;
+  min-height: 0;
+  aspect-ratio: 1.2;
   width: 100%;
   align-self: center;
   background: #09080c;
@@ -36,18 +36,7 @@
   background: none;
   border: none;
 }
-.stage .toggle {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  background: #080916bd;
-  border: 1px solid #ffffff45;
-  border-radius: 50%;
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-}
+
 .story {
   padding: clamp(24px, 4vw, 66px);
   align-self: center;

@@ -1,9 +1,15 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, ArrowUpRight, ArrowUp } from "lucide-react";
+import { ArrowUpRight, ArrowUp } from "lucide-react";
 import s from "./customer-build.module.css";
 const shots = [
+  [
+    "Film",
+    "",
+    "Take a closer look at Afterglow, from the Radeon heatsink and liquid cooler to the six fans lighting up behind curved glass.",
+    "Afterglow customer PC film",
+  ],
   [
     "Overview",
     "2541",
@@ -22,21 +28,15 @@ const shots = [
     "Braided tubes connect the Thermaltake liquid cooler to a roof-mounted radiator. The round display on the pump shows CPU and GPU temperatures.",
     "Liquid cooling tubes and circular temperature display",
   ],
-  [
-    "RGB film",
-    "",
-    "Watch the same build shift from amber to blue and violet. The lighting traces each fan frame and reflects off the curved glass.",
-    "Customer PC cycling through RGB colours",
-  ],
 ];
 export function CustomerBuild({ builder = false }: { builder?: boolean }) {
   const [index, select] = useState(0),
-    [playing, play] = useState(false),
+    [autoplay, setAutoplay] = useState(false),
     [visible, show] = useState(false);
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => play(!motion.matches);
+    const sync = () => setAutoplay(!motion.matches);
     sync();
     motion.addEventListener("change", sync);
     const observer = new IntersectionObserver(
@@ -49,14 +49,6 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
       motion.removeEventListener("change", sync);
     };
   }, []);
-  useEffect(() => {
-    if (!visible || !playing) return;
-    const timer = setInterval(
-      () => select((i) => (i + 1) % shots.length),
-      8000,
-    );
-    return () => clearInterval(timer);
-  }, [visible, playing, index]);
   const [label, id, copy, alt] = shots[index];
   return (
     <section
@@ -73,30 +65,22 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
             alt={alt}
             style={{
               objectPosition: ["center bottom", "center 65%", "center 55%"][
-                index
+                index - 1
               ],
             }}
           />
         ) : (
-          visible && (
-            <video
-              src="/afterglow/rgb.mp4"
-              aria-label={alt}
-              autoPlay
-              muted
-              playsInline
-              loop
-              controls
-            />
-          )
+          <video
+            src={visible ? "/afterglow/afterglow.mp4" : undefined}
+            poster="/afterglow/poster.webp"
+            aria-label={alt}
+            autoPlay={autoplay}
+            muted
+            playsInline
+            loop={autoplay}
+            controls
+          />
         )}
-        <button
-          className={s.toggle}
-          aria-label={playing ? "Pause slideshow" : "Start slideshow"}
-          onClick={() => play(!playing)}
-        >
-          {playing ? <Pause size={17} /> : <Play size={17} />}
-        </button>
       </div>
       <div className={s.story}>
         <div className={s.tag}>
@@ -110,7 +94,6 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
               aria-pressed={index === i}
               onClick={() => {
                 select(i);
-                play(false);
               }}
             >
               {name}
