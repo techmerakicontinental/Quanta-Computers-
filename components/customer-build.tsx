@@ -41,15 +41,24 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
     const sync = () => setAutoplay(!motion.matches);
     sync();
     motion.addEventListener("change", sync);
+    let exitTimer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        show(entry.isIntersecting);
-        if (!entry.isIntersecting) setMuted(true);
+        clearTimeout(exitTimer);
+        if (entry.isIntersecting) {
+          show(true);
+          return;
+        }
+        exitTimer = setTimeout(() => {
+          show(false);
+          setMuted(true);
+        }, 350);
       },
-      { threshold: 0.2 },
+      { threshold: 0 },
     );
     observer.observe(root.current!);
     return () => {
+      clearTimeout(exitTimer);
       observer.disconnect();
       motion.removeEventListener("change", sync);
     };
@@ -76,7 +85,6 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
           />
         ) : (
           <>
-            {" "}
             <video
               ref={film}
               onVolumeChange={(e) =>
@@ -93,7 +101,8 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
             />
             <button
               className={s.sound}
-              onClick={() => {
+              onClick={(event) => {
+                event.stopPropagation();
                 const v = film.current;
                 if (!v) return;
                 if (!v.volume) v.volume = 1;
