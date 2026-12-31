@@ -346,5 +346,9 @@
   "Nextron": [
     "nextron.webp",
     false
+  ],
+  "RMC": [
+    "rmc.webp",
+    false
   ]
 }
