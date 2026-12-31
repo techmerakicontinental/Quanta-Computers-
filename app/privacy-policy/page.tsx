@@ -1,1 +1,3 @@
-export default function Privacy(){return <div className="shell"><div className="shophead"><div className="eyebrow">LEGAL</div><h1>Privacy policy</h1><p className="sub">This development preview does not accept orders or contact submissions. The business must provide and review a complete privacy notice before launch, including data collected, purposes, retention, processors, customer rights, and contact details.</p></div></div>}
+import {CarePage} from "@/components/care-page";
+export const metadata={title:"Privacy policy"};
+export default function Page(){return <CarePage page="privacy-policy"/>}

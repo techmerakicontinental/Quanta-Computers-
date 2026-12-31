@@ -119,3 +119,125 @@
     max-width: 55ch;
   }
 }
+.paths {
+  scroll-margin-top: 114px;
+}
+.planner {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 36px;
+  border: 1px solid #84baff36;
+  background: linear-gradient(120deg, #132442, #09101dde);
+  padding: clamp(18px, 2.2vw, 36px);
+  margin-bottom: 22px;
+  border-radius: 14px;
+}
+.planner > div {
+  min-width: 0;
+}
+.planner > div + div {
+  border-left: 1px solid #ffffff25;
+  padding-left: 32px;
+}
+.planner p {
+  font-size: 15px;
+  max-width: 62ch;
+}
+.planner small {
+  color: #98dfff;
+  letter-spacing: 0.13em;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+.choices {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.choices button,
+.part {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.choices button {
+  border: 1px solid #ffffff35;
+  color: white;
+  background: #060d1a73;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  transition: background 0.2s;
+}
+.choices button:hover {
+  background: #24416f;
+}
+.choices button[aria-pressed="true"] {
+  background: #155bdb;
+  border-color: #4b98ff;
+}
+.part {
+  color: #50d8ff;
+  margin-top: 12px;
+}
+.planner label,
+.ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.planner output {
+  font: 800 34px var(--qc-face);
+}
+.planner input {
+  width: 100%;
+  height: 44px;
+  appearance: none;
+  background: transparent center/100% 6px no-repeat;
+  accent-color: #50d8ff;
+  cursor: pointer;
+  margin: 9px 0 0;
+}
+.planner input::-webkit-slider-thumb {
+  appearance: none;
+  background: white;
+  width: 20px;
+  height: 20px;
+  border: 4px solid #2677ff;
+  box-shadow: 0 0 16px #50d8ff70;
+  border-radius: 100%;
+}
+.ends {
+  font-size: 12px;
+  color: #b9d3ff;
+  margin: 0 0 16px;
+}
+@media (max-width: 900px) {
+  .planner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .planner > div + div {
+    border: 0;
+    border-top: 1px solid #ffffff25;
+    padding: 16px 0 0;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .choices button {
+    padding: 6px;
+    font-size: 13px;
+  }
+  .planner output {
+    font-size: 27px;
+  }
+}

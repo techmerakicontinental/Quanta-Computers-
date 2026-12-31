@@ -10,6 +10,9 @@ const groups = [
     ["Brands", "/brands"],
     ["Prebuilt PCs", "/custom-pcs"],
     ["PC builder", "/pc-builder"],
+    ["Recent builds", "/recent-builds"],
+    ["New arrivals", "/#arrivals"],
+    ["Deals", "/#deals"],
   ],
   [
     "My Quanta",
@@ -17,6 +20,8 @@ const groups = [
     ["Saved builds", "/account/saved-builds"],
     ["Wishlist", "/account/wishlist"],
     ["Orders", "/account/orders"],
+    ["Profile & address", "/account/profile"],
+    ["Shopping cart", "/cart"],
   ],
   [
     "Support",
@@ -29,6 +34,8 @@ const groups = [
     "Policies",
     ["Shipping", "/shipping-policy"],
     ["Returns & warranty", "/return-policy"],
+    ["Cancellations", "/return-policy#topic-1"],
+    ["Refunds", "/return-policy#topic-4"],
     ["Privacy", "/privacy-policy"],
     ["Terms of service", "/terms"],
   ],
@@ -68,7 +75,7 @@ export function StoreFooter({
             {store.businessInfo ||
               "Choose individual components, compare complete PCs or plan a custom build around the games and software you use."}
           </p>
-          <address>
+          <address id="store-contact">
             {store.phone && (
               <a href={"tel:" + store.phone.replace(/[^+0-9]/g, "")}>
                 {store.phone}
@@ -108,11 +115,12 @@ export function StoreFooter({
       </div>
       <div className="endParts">
         <small>Build studio</small>
+        <Link href="/#plan">Plan by budget</Link>
         <Link href="/#studio-specs">Compare builds</Link>
         <Link href="/#customer-build">Afterglow film</Link>
-        <Link href="/#build-studio">3D preview</Link>
+        <Link href="/pc-builder#configure-pc">3D preview</Link>
         <Link href="/#buying-guide">Buying guide</Link>
-        <Link href="/#pc-inquiry">Workstation enquiries</Link>
+        <Link href="/#pc-inquiry">Custom PC enquiries</Link>
       </div>
       <div className="endMark" aria-hidden="true">
         QUANTA

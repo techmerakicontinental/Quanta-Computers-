@@ -12,9 +12,10 @@ const Favorites = createContext<string[] | null>(null);
 
 export function CustomerProvider({value, children}:{value:string[] | null; children:React.ReactNode}) {
   const path = usePathname();
-  const [intro, setIntro] = useState(() => !path.startsWith("/admin"));
+  const [intro, setIntro] = useState(() => path === "/");
   useEffect(() => {
     if (!intro) return;
+    if (window.location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {setIntro(false);return;}
     const timer = window.setTimeout(() => setIntro(false), 3100);
     return () => window.clearTimeout(timer);
   }, [intro]);
@@ -45,7 +46,7 @@ export function CustomerLinks() {
   useEffect(() => {
     setReady(true);
     const dialog = modal.current;
-    if (intro || favorites || !dialog || /^\/(admin|login|register|auth|account|checkout|cart)(\/|$)/.test(path)) return;
+    if (intro || favorites || !dialog || /^\/(admin|login|register|auth|account|checkout|cart|pc-builder|custom-pcs)(\/|$)/.test(path)) return;
     try {
       if (sessionStorage.getItem("quanta-welcome")) return;
       dialog.showModal();

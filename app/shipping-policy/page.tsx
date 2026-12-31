@@ -1,1 +1,3 @@
-export default function Shipping(){return <div className="shell"><div className="shophead"><div className="eyebrow">DELIVERY</div><h1>Shipping policy</h1><p className="sub">Delivery timelines, rates, serviceable pin codes, and carrier terms have not been configured. Shipping information must be confirmed by the business before launch.</p></div></div>}
+import {CarePage} from "@/components/care-page";
+export const metadata={title:"Shipping policy"};
+export default function Page(){return <CarePage page="shipping-policy"/>}

@@ -1,0 +1,207 @@
+.guide.guide {
+  background: #080b12;
+  color: white;
+  font:
+    15px/1.6 Inter,
+    sans-serif;
+  & .wrap {
+    width: min(90%, 1420px);
+    margin: auto;
+    padding: clamp(44px, 5vw, 88px) 0;
+  }
+  & small,
+  & .caption {
+    font:
+      700 11px/1.5 Inter,
+      sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #73dcff;
+  }
+  & :is(h1, h2, h3) {
+    font-family: var(--qc-face), Impact, sans-serif;
+    font-weight: 800;
+    line-height: 0.98;
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    color: white;
+    margin: 14px 0;
+  }
+  & h1 {
+    font-size: clamp(42px, 4.3vw, 80px);
+  }
+  & h2 {
+    font-size: clamp(42px, 4.6vw, 80px);
+    margin-bottom: 32px;
+  }
+  & h3 {
+    font-size: clamp(28px, 2.4vw, 42px);
+  }
+  & :is(h1, h2) span {
+    background: linear-gradient(110deg, #448dff, #50d8ff);
+    background-clip: text;
+    color: transparent;
+  }
+  & p {
+    color: #bccbe0;
+    margin: 0;
+    max-width: 62ch;
+  }
+  & .hero {
+    position: relative;
+    isolation: isolate;
+    background: #080b12;
+    border-bottom: 1px solid #24304b;
+  }
+  & .hero:before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 35%;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, #080b12, transparent 50%),
+      linear-gradient(0deg, #080b12, transparent 22%),
+      url(/afterglow/2541.webp) center 92% / cover;
+  }
+  & .hero .wrap {
+    padding-block: clamp(80px, 8vw, 155px);
+  }
+  & .hero p {
+    max-width: min(440px, 42vw);
+    font-size: 17px;
+    margin-top: 24px;
+  }
+  & .caption {
+    position: absolute;
+    bottom: 22px;
+    right: 5%;
+    color: white;
+  }
+  & .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  & .actions a {
+    padding: 13px 21px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 9px;
+    border: 1px solid #49709a;
+    background: #101d31cc;
+    color: white;
+    font-weight: 700;
+  }
+  & .actions a:first-child {
+    background: #1862dc;
+    border-color: #3984ff;
+  }
+  & .actions a:hover {
+    background: #24559a;
+  }
+  & .cards,
+  & .needs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+    gap: 16px;
+  }
+  & .cards a {
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    padding: clamp(20px, 2vw, 36px);
+    background: linear-gradient(130deg, #172942, #0c1220);
+    border: 1px solid #293e59;
+    transition: border-color 0.2s;
+  }
+  & .cards a:hover {
+    border-color: #50d8ff;
+  }
+  & .cards p {
+    margin-bottom: 24px;
+  }
+  & b {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #30415e;
+    color: white;
+    font-size: 19px;
+  }
+  & b svg {
+    color: #50d8ff;
+  }
+  & .needs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  & .needs div {
+    border-top: 1px solid #37516d;
+    padding: 25px 12px 8px 0;
+  }
+  & details {
+    border-top: 1px solid #2b3b52;
+    padding: 20px 0;
+  }
+  & summary {
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 650;
+  }
+  & details p {
+    margin-top: 12px;
+  }
+  @media (max-width: 990px) {
+    & .needs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    & .cards {
+      grid-template-columns: 1fr;
+    }
+    & h1 {
+      font-size: 4.4vw;
+    }
+  }
+  @media (max-width: 700px) {
+    & .hero:before {
+      inset: auto 0 0;
+      height: 80vw;
+      background:
+        linear-gradient(#080b12, transparent 25%, transparent 70%, #080b12),
+        url(/afterglow/2541.webp) center bottom/cover;
+    }
+    & .hero .wrap {
+      padding: 42px 0 76vw;
+    }
+    & .hero p {
+      max-width: 100%;
+      font-size: 15px;
+      margin-top: 15px;
+    }
+    & h1 {
+      font-size: 7.65vw;
+    }
+    & .actions a {
+      font-size: 13px;
+      padding: 12px;
+      gap: 6px;
+    }
+    & .actions {
+      gap: 8px;
+      margin-top: 20px;
+    }
+    & .needs {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+.shot {
+  height: clamp(140px, 14vw, 222px);
+  border-radius: 10px;
+  background-position: center 78%;
+  background-size: cover;
+  margin-bottom: 20px;
+}

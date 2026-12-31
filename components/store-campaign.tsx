@@ -16,9 +16,9 @@ const campaigns = [
     label: "Custom gaming PCs",
     title: "POWER YOUR",
     accent: "NEXT BUILD.",
-    copy: "Plan a PC around your games, creative work and budget. Pick parts in 3D or ask Quanta for a quote.",
-    cta: "Start building",
-    href: "#build-studio",
+    copy: "Discover premium computer components, custom PCs and performance systems designed around your needs.",
+    cta: "Build your PC",
+    href: "/pc-builder",
   },
   {
     image: "/studio-gear.webp",
@@ -129,7 +129,7 @@ export function StoreCampaign({ gear }: { gear: boolean }) {
             {current.cta}
             <ArrowRight size={18} />
           </Link>
-          <Link href="/shop">Shop hardware</Link>
+          <Link href="/shop">Shop components</Link>
           <a href="#pc-inquiry">Get a quote</a>
         </div>
       </div>

@@ -1,1 +1,3 @@
-export default function Contact(){return <div className="shell"><div className="shophead"><div className="eyebrow">WE&apos;RE HERE TO HELP</div><h1>Contact</h1><p className="sub">Business contact details have not been configured. Please do not submit personal data through this preview.</p></div></div>}
+import {CarePage} from "@/components/care-page";
+export const metadata={title:"Contact Quanta"};
+export default function Page(){return <CarePage page="contact"/>}

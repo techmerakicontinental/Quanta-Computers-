@@ -88,6 +88,18 @@ export function CaseViewer({parts,active,onPick}:PreviewProps & {onPick:(key:str
   const [play,setPlay]=useState(false);
   useEffect(()=>setDetail(undefined),[active]);
   const [visible,setVisible]=useState(false);
+  const [loadMesh,setLoadMesh]=useState(false);
+  const checked=useRef(false);
+  useEffect(()=>{
+    if(!visible || checked.current)return;
+    checked.current=true;
+    try {
+      const gl=document.createElement("canvas").getContext("webgl2");
+      if(!gl)return;
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      setLoadMesh(true);
+    } catch { /* Keep the lightweight chassis on unsupported devices. */ }
+  },[visible]);
 
   useEffect(()=>{
     if(previous.current===parts)return;
@@ -151,7 +163,7 @@ export function CaseViewer({parts,active,onPick}:PreviewProps & {onPick:(key:str
       }}
       onLostPointerCapture={()=>{drag.current=null}}>
       {!focus&&<div className="qc-platform"/>}
-      <MeshViewer focus={focus} onCad={setCad} inspectCPU={active==="CPU"} onPick={onPick} parts={parts} angle={angle} playing={play&&visible} onReady={setReady}/>
+      {loadMesh && <MeshViewer focus={focus} onCad={setCad} inspectCPU={active==="CPU"} onPick={onPick} parts={parts} angle={angle} playing={play&&visible} onReady={setReady}/>}
       {!ready&&<div className="qc-tilt"><Chassis parts={parts} active={active}/></div>}
     </div>
     {ready&&canInspect&&<button className="qc-inspect" onClick={()=>{setDetail(focus?undefined:active);manual(26-angle.current)}}>{focus?"Back to build":"Inspect part"}</button>}

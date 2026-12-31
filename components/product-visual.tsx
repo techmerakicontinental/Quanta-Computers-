@@ -13,7 +13,7 @@ const symbols = {
 
 export function ProductVisual({product:p}:{product:Product}) {
   const [failed,setFailed]=useState("");
-  const photo=(p.image.startsWith("https://")||p.image.startsWith("/cabinets/")) && p.image!==failed;
+  const photo=(p.image.startsWith("https://")||p.image.startsWith("/cabinets/")||p.image.startsWith("/catalog/")) && p.image!==failed;
   const note=photo && p.photoNotes?.[p.image];
   const illustration=p.sample && p.category==="Prebuilt";
   const Icon=symbols[p.category] || Package;

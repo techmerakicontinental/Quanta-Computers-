@@ -1,0 +1,84 @@
+.receipt.receipt {
+  max-width: 860px;
+  padding-block: 32px 72px;
+  color: #111827;
+}
+.receipt a {
+  color: #1857bf;
+  font-weight: 700;
+}
+.head {
+  margin-top: 22px;
+  background: linear-gradient(120deg, #080b12, #13386b);
+  border-radius: 18px;
+  padding: clamp(22px, 4vw, 44px);
+  color: #d5e9ff;
+}
+.head svg {
+  color: #50d8ff;
+}
+.receipt .head h1 {
+  color: white;
+  font-size: clamp(28px, 4vw, 46px);
+  margin: 14px 0;
+  letter-spacing: -0.04em;
+}
+.head p {
+  margin: 4px 0;
+  line-height: 1.55;
+}
+.paper {
+  margin-top: 16px;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid #dce4ee;
+  padding: clamp(16px, 3vw, 34px);
+}
+.paper dl,
+.paper nav,
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  overflow-wrap: anywhere;
+}
+.paper dl {
+  background: #f5f7fa;
+  border-radius: 10px;
+  padding: 16px;
+}
+.paper dt,
+.row small,
+.row time {
+  color: #52627a;
+  font-size: 14px;
+  display: block;
+}
+.paper dd {
+  margin: 6px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+.row {
+  border-bottom: 1px solid #e2e7ee;
+  font-variant-numeric: tabular-nums;
+}
+.row span:first-child {
+  flex: 1;
+  min-width: min(100%, 180px);
+}
+.row small {
+  margin-top: 6px;
+}
+.paper h2 {
+  font-size: 23px;
+  margin: 24px 0 4px;
+}
+@media print {
+  .receipt a,
+  .paper nav {
+    display: none;
+  }
+}

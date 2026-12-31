@@ -1,6 +1,7 @@
 "use client";
 
 
+import {ProductVisual} from './product-visual';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {ArrowRight,Box,ChevronRight,Rotate3D,Pause,Play,RotateCcw} from 'lucide-react';
@@ -44,7 +45,7 @@ export function HeroGallery({builds,systems=[]}:{systems?:Product[];builds:Retur
     <div className="shell qinner">
       <div className="orbit" aria-hidden="true"><i>Q</i><i key={number}>{number}</i></div>
       <div className="qcopy" key={number} data-title-size={!system ? undefined : system.name.length > 64 ? "long" : system.name.length > 30 ? "medium" : "short"}>
-        <small>QUANTA &nbsp; / &nbsp; 0{number}</small>
+        <small>QUANTA &nbsp; / &nbsp; {String(number).padStart(2,"0")}{system&&!system.sample?(system.stock>0?" · In stock":" · Out of stock"):""}</small>
         <Heading>{system?system.name.replace(/^Quanta /i,""):build?build.key==="amd"?"AMD":"Intel":"Custom PC"}</Heading>
         {system?<p>{system.sample?'Sample system · ':''}₹{system.price.toLocaleString('en-IN')}</p>:!build&&<p>Choose your hardware and explore your build in 3D.</p>}
         {build&&<div className="qsummary" aria-live="polite" key={key}>
@@ -55,7 +56,7 @@ export function HeroGallery({builds,systems=[]}:{systems?:Product[];builds:Retur
 
         </div>
       </div>
-      {!build&&<div className="qpoints"><img className="tower" style={{filter:"hue-rotate("+(218+(number-1)*36)+"deg) brightness(1.28) saturate(.84)"}} key={number} src="/quanta-hero-0.webp" alt="Illustrative custom gaming tower"/>
+      {!build&&<div className="qpoints">{system?<div className="systemPhoto" key={system.id}><ProductVisual product={system}/></div>:<img className="tower" style={{filter:"hue-rotate("+(218+(number-1)*36)+"deg) brightness(1.28) saturate(.84)"}} key={number} src="/quanta-hero-0.webp" alt="Illustrative custom gaming tower"/>}
           {!system&&<>
           {['Cooler','GPU','Fans'].map((part,i)=><Link key={part} href={'/shop?category='+part} aria-label={"Shop "+["CPU coolers","graphics cards","case fans"][i]} className={'pin pin'+i}><span>+</span><b>{['CPU cooling','Graphics cards','Case fans'][i]}</b></Link>)}</>}
         </div>}
@@ -72,7 +73,7 @@ export function HeroGallery({builds,systems=[]}:{systems?:Product[];builds:Retur
       </div>}
     </div>
     <div className="shell dock">
-       {system?<div className="qtabs preselect">{systems.map(p=><button key={p.id} title={p.name} aria-pressed={p===selected} onClick={()=>select(p.id)}>{p.name.replace(/^Quanta /i,"")}</button>)}</div>:<>
+       {system?<div className="qtabs preselect">{systems.map(p=><button key={p.id} title={p.name} aria-pressed={p===selected} onClick={()=>select(p.id)}><span className="systemLabel">{p.name.replace(/^Quanta /i,"")}</span></button>)}</div>:<>
        <div className="docklabel"><Box size={25}/><div>Choose a starting point<small>Interactive 3D builder</small></div></div>
        {builds.length>0&&<div className="qtabs" role="group" aria-label="Choose a starting build">
           <button aria-pressed={!build} onClick={()=>{select('');setReady(false)}}><Box size={22}/><span>From scratch<em>Choose every part</em></span><ChevronRight size={17}/></button>

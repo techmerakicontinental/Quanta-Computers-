@@ -1,11 +1,30 @@
 "use client";
-import { useState, useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { PlanContext } from "./build-paths";
+import { useState, useRef, useEffect, useContext } from "react";
+import {
+  ArrowRight,
+  Gamepad2,
+  Clapperboard,
+  Code2,
+  ChartCandlestick,
+  BrainCircuit,
+  Server,
+  MessagesSquare,
+  Bookmark,
+} from "lucide-react";
 import { inquiryEmail, budgets, purposes, timings } from "@/lib/inquiry";
 import { mobile } from "@/lib/registration";
 import { sendInquiry } from "@/app/inquiry";
 import "./inquiry.css";
 
+const icons = [
+  Gamepad2,
+  Clapperboard,
+  Code2,
+  ChartCandlestick,
+  BrainCircuit,
+  Server,
+];
 export function InquiryFlow({
   name = "",
   phone = "",
@@ -27,6 +46,15 @@ export function InquiryFlow({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const { plan } = useContext(PlanContext);
+  useEffect(() => {
+    if (plan) {
+      setPurpose(plan.purpose);
+      setBudget(budgets[4]);
+      setAmount(plan.amount);
+      setError("");
+    }
+  }, [plan]);
   function confirmInquiry() {
     setError("");
     setSent(true);
@@ -74,17 +102,19 @@ export function InquiryFlow({
         <div>
           <small>QUANTA / CUSTOM QUOTE</small>
           <h2>
-            Tell us <span>what you run.</span>
+            Your PC.
+            <br />
+            <span>Your specs.</span>
           </h2>
           <p>
-            Choose your main use and budget. We’ll use your contact details to
-            discuss the parts and your timeline.
+            Tell us how you’ll use your PC and what you’d like to spend. We’ll
+            get in touch to discuss the parts and your timeline.
           </p>
           <a href="/contact">
-            Talk to Quanta <ArrowRight size={16} />
+            <MessagesSquare size={19} /> Talk to Quanta <ArrowRight size={16} />
           </a>
           <a href="/account/saved-builds">
-            Already picked parts? View saved builds <ArrowRight size={16} />
+            <Bookmark size={19} /> View saved builds <ArrowRight size={16} />
           </a>
         </div>
         <div ref={panel} tabIndex={-1} className="qcSheet">
@@ -106,33 +136,29 @@ export function InquiryFlow({
               }}
               onChange={() => setError("")}
             >
-              <h3>Request a PC quote</h3>
+              <h3>Get a custom PC quote</h3>
               <fieldset disabled={busy}>
-                <legend>Primary use</legend>
+                <legend>01 / Primary use</legend>
                 <div>
-                  {purposes.map((label, i) => (
-                    <label
-                      key={label}
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(#030910b8,#030910ef),url(/use-" +
-                          i +
-                          ".webp)",
-                      }}
-                    >
-                      <input
-                        type="radio"
-                        name="purpose"
-                        checked={purpose === label}
-                        onChange={() => setPurpose(label)}
-                      />
-                      {label}
-                    </label>
-                  ))}
+                  {purposes.map((label, i) => {
+                    const PurposeIcon = icons[i];
+                    return (
+                      <label key={label}>
+                        <PurposeIcon size={21} aria-hidden="true" />
+                        <input
+                          type="radio"
+                          name="purpose"
+                          checked={purpose === label}
+                          onChange={() => setPurpose(label)}
+                        />
+                        <span>{label}</span>
+                      </label>
+                    );
+                  })}
                 </div>
               </fieldset>
               <fieldset disabled={busy}>
-                <legend>Budget</legend>
+                <legend>02 / Budget</legend>
                 <div>
                   {budgets.map((b) => (
                     <label key={b}>
@@ -160,6 +186,7 @@ export function InquiryFlow({
                   />
                 </label>
               )}
+              <div className="contactTitle">03 / Contact &amp; timeline</div>
               <label>
                 Buying timeline
                 <select

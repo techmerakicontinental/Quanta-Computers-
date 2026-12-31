@@ -1,1 +1,2 @@
-import type{Metadata}from'next';import{CartView}from'@/components/cart-view';export const metadata:Metadata={title:'Shopping Cart'};export default function Cart(){return <div className="shell"><div className="shophead"><div className="eyebrow">YOUR SELECTION</div><h1>Shopping cart</h1></div><CartView/></div>}
+import {SupportLinks} from "@/components/support-links";
+import type{Metadata}from'next';import{CartView}from'@/components/cart-view';export const metadata:Metadata={title:'Shopping Cart'};export default function Cart(){return <div className="shell"><div className="shophead"><div className="eyebrow">YOUR SELECTION</div><h1>Shopping cart</h1><p className="sub">Review quantities and your subtotal before checkout.</p></div><CartView/><SupportLinks/></div>}

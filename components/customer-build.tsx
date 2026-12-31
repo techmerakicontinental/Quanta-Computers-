@@ -83,14 +83,17 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
               ],
             }}
           />
+        ) : !visible ? (
+          <img loading="lazy" src="/afterglow/poster.webp" alt={alt} />
         ) : (
           <>
+            {" "}
             <video
               ref={film}
               onVolumeChange={(e) =>
                 setMuted(e.currentTarget.muted || e.currentTarget.volume === 0)
               }
-              src={visible ? "/afterglow/afterglow-sound.mp4" : undefined}
+              src="/afterglow/afterglow-sound.mp4"
               poster="/afterglow/poster.webp"
               aria-label={alt}
               autoPlay={autoplay}

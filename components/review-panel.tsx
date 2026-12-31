@@ -14,8 +14,8 @@ function Stars({value}:{value:number}){
 function Card({review:r}:{review:Review}){
   const [open,setOpen]=useState(false);
   return <article>
-    <span className="review-initial">{Array.from(r.name)[0]}</span>
-    <Stars value={r.rating}/><strong>{r.name}</strong><small>{r.date}</small>
+    <div className="reviewBy"><span className="review-initial">{Array.from(r.name)[0]}</span>
+    <div><strong>{r.name}</strong><small>{r.date}</small></div><Stars value={r.rating}/></div>
     <b>{r.product}</b>
     <p>{!open && r.text.length>135?r.text.slice(0,135)+"…":r.text}</p>
     {r.text.length>135&&<button aria-expanded={open} onClick={()=>setOpen(!open)}>{open?"Show less":"See more"}</button>}
@@ -40,7 +40,7 @@ export function ReviewPanel({signedIn,reviews,count,average,products}:{signedIn:
   return <section id="reviews" aria-label="Customer reviews">
     <div className="shell">
       <div className="sectionhead">
-        <div><div className="eyebrow">Quanta Computures</div><h2>Customer reviews</h2>
+        <div><div className="eyebrow">Quanta Computers</div><h2>Customer reviews</h2>
         {average!==null&&<div className="rating-score"><strong>{average.toFixed(1)}</strong><Stars value={average}/>{count} {count===1?"review":"reviews"}</div>}</div>
         {signedIn?<button className="btn" onClick={()=>{setMessage("");setSent(false);dialog.current?.showModal()}}>Leave a Review</button>:<Link className="btn" href="/login?next=reviews">Leave a Review</Link>}
       </div>
@@ -49,7 +49,7 @@ export function ReviewPanel({signedIn,reviews,count,average,products}:{signedIn:
         <div ref={rail} className="review-rail">{reviews.map(r=><Card key={r.id} review={r}/>)}</div>
         {!limits.every(Boolean)&&[ChevronLeft,ChevronRight].map((Icon,i)=><button key={i} disabled={limits[i]} aria-label={i?"Next reviews":"Previous reviews"} onClick={()=>{
           const el=rail.current;
-          if(el)el.scrollBy({left:(i?1:-1)*((el.firstElementChild?.clientWidth??0)+16)});
+          if(el)el.scrollBy({left:(i?1:-1)*((el.firstElementChild?.getBoundingClientRect().width??0)+16)});
         }}><Icon size={20}/></button>)}
       </div>}
       {signedIn&&<dialog ref={dialog} className="quote" aria-label="Leave a Review">

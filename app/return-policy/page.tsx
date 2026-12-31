@@ -1,1 +1,3 @@
-export default function Returns(){return <div className="shell"><div className="shophead"><div className="eyebrow">AFTER THE SALE</div><h1>Returns & warranty</h1><p className="sub">Return windows, exclusions, warranty coverage, and claims procedures require business and legal review before launch.</p></div></div>}
+import {CarePage} from "@/components/care-page";
+export const metadata={title:"Returns & warranty"};
+export default function Page(){return <CarePage page="return-policy"/>}
