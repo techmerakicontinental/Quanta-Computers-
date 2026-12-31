@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+import { ArrowUpRight, ArrowUp, Volume2, VolumeX } from "lucide-react";
 import s from "./customer-build.module.css";
 const shots = [
   [
@@ -33,6 +33,8 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
   const [index, select] = useState(0),
     [autoplay, setAutoplay] = useState(false),
     [visible, show] = useState(false);
+  const film = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -40,7 +42,10 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
     sync();
     motion.addEventListener("change", sync);
     const observer = new IntersectionObserver(
-      ([entry]) => show(entry.isIntersecting),
+      ([entry]) => {
+        show(entry.isIntersecting);
+        if (!entry.isIntersecting) setMuted(true);
+      },
       { threshold: 0.2 },
     );
     observer.observe(root.current!);
@@ -70,16 +75,37 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
             }}
           />
         ) : (
-          <video
-            src={visible ? "/afterglow/afterglow.mp4" : undefined}
-            poster="/afterglow/poster.webp"
-            aria-label={alt}
-            autoPlay={autoplay}
-            muted
-            playsInline
-            loop={autoplay}
-            controls
-          />
+          <>
+            {" "}
+            <video
+              ref={film}
+              onVolumeChange={(e) =>
+                setMuted(e.currentTarget.muted || e.currentTarget.volume === 0)
+              }
+              src={visible ? "/afterglow/afterglow-sound.mp4" : undefined}
+              poster="/afterglow/poster.webp"
+              aria-label={alt}
+              autoPlay={autoplay}
+              muted={muted}
+              playsInline
+              loop={autoplay}
+              controls
+            />
+            <button
+              className={s.sound}
+              onClick={() => {
+                const v = film.current;
+                if (!v) return;
+                if (!v.volume) v.volume = 1;
+                v.muted = !muted;
+                setMuted(v.muted);
+                if (muted && v.paused) void v.play().catch(() => {});
+              }}
+            >
+              {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+              {muted ? "Unmute" : "Mute"}
+            </button>
+          </>
         )}
       </div>
       <div className={s.story}>
@@ -93,6 +119,7 @@ export function CustomerBuild({ builder = false }: { builder?: boolean }) {
               key={name}
               aria-pressed={index === i}
               onClick={() => {
+                if (index !== i) setMuted(true);
                 select(i);
               }}
             >

@@ -127,3 +127,20 @@
     animation: none;
   }
 }
+.stage .sound {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 30px;
+  border: 1px solid #ffffff59;
+  background: #060d1be6;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.stage .sound:hover {
+  background: #244ab2;
+}
