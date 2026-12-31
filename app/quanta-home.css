@@ -1,0 +1,279 @@
+#quanta-home {
+  background: #f5f7fa;
+  color: #111827;
+  & .cinema .campaignCopy h1 {
+    font: 800 clamp(76px, min(12vw, 19svh), 210px)/0.89 var(--qc-face);
+    letter-spacing: -0.035em;
+    word-spacing: 0.02em;
+  }
+  & .cinema h1 span {
+    padding-top: 0.03em;
+    -webkit-text-stroke: 0.026em transparent;
+  }
+  & .campaignLinks a,
+  & .quickShop a,
+  & .qlinks a,
+  & .qhead a,
+  & .buildSteps > a,
+  & .qcBrief button,
+  & .qcSheet a,
+  & .gearLinks a {
+    font: 800 19px/1.15 var(--qc-face);
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    border-radius: 6px;
+  }
+  & .quickShop {
+    background: #080b12;
+    border-color: var(--qc-line);
+    padding-block: 19px;
+  }
+  & .quickShop a {
+    font-size: 17px;
+    color: #dce9ff;
+  }
+  & .quickShop a:hover {
+    color: #50d8ff;
+  }
+  &
+    :is(
+      #path-title,
+      #build-collection-title,
+      .benchHeading h2,
+      .qhead h2,
+      .qcService h2,
+      .buildGuide h2,
+      .buildSteps h2,
+      .qcFind h2,
+      .qcBrief h2,
+      .banner h2
+    ) {
+    font: 800 var(--qc-title)/0.97 var(--qc-face);
+    text-transform: uppercase;
+    letter-spacing: -0.033em;
+    text-wrap: balance;
+  }
+  &
+    :is(
+      #path-title,
+      #build-collection-title,
+      .benchHeading h2,
+      .qcService h2,
+      .buildSteps h2,
+      .qcFind h2,
+      .qcBrief h2,
+      .buildGuide h2
+    )
+    span {
+    color: #50d8ff;
+    background: linear-gradient(105deg, #599aff, #50d8ff);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  & section[aria-labelledby="path-title"] {
+    background:
+      radial-gradient(ellipse at 80% 110%, #122d56, transparent 65%), #080b12;
+  }
+  & section[aria-labelledby="path-title"] a {
+    border-radius: 10px;
+    border-color: var(--qc-line);
+  }
+  & section[aria-labelledby="path-title"] strong {
+    font-weight: 800;
+  }
+  &
+    :is(
+      section[aria-labelledby="path-title"] h3,
+      .qcChecks h3,
+      .qcSheet h3,
+      .storyGrid h3,
+      .buildSteps h3,
+      .qcService caption
+    ) {
+    font: 800 var(--qc-sub)/1.04 var(--qc-face);
+    text-transform: uppercase;
+    letter-spacing: -0.012em;
+  }
+  & .benchStory {
+    background: linear-gradient(155deg, #101e35, #080b12 65%);
+  }
+  & .benchStory .shell h2,
+  & .qcopy h2 {
+    font: 800 clamp(54px, 6vw, 108px)/0.97 var(--qc-face);
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+  }
+  & .benchFacts > div {
+    background: #0d1727;
+    border-radius: 6px;
+    border-top: 2px solid #2677ff;
+  }
+  & .benchFacts strong {
+    font: 800 clamp(56px, 5vw, 94px)/1 var(--qc-face);
+    letter-spacing: -0.03em;
+    color: #50d8ff;
+  }
+  & .substudio strong,
+  & .docklabel > div,
+  & .qtabs button {
+    font-weight: 800;
+  }
+  & .qstage .orbit {
+    opacity: 0.15;
+  }
+  & .qhead {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  & .qhead h2:before {
+    display: none;
+  }
+  & .qhead h2 span {
+    color: #185edf;
+  }
+  & #components .qhead h2 span {
+    color: #50d8ff;
+  }
+  & #components .qparts a {
+    border-radius: 8px;
+    border: 1px solid var(--qc-line);
+  }
+  & .qparts a span {
+    font: 800 clamp(16px, 1.3vw, 22px)/1.08 var(--qc-face);
+    text-transform: uppercase;
+  }
+  & .qblock:not(#components),
+  & .buildStories {
+    padding-block: clamp(36px, 4vw, 76px);
+    border-bottom: 1px solid #dce3ef;
+  }
+  & .shop-product {
+    border: 1px solid #d9e2ef;
+    border-radius: 10px;
+    box-shadow: 0 6px 24px #12284f08;
+  }
+  & .shop-product:hover {
+    border-color: #2677ff;
+    box-shadow: 0 10px 25px #1451bc16;
+  }
+  & .shop-product h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+  & .shop-product .price {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  & .shop-product .btn {
+    font-weight: 750;
+    border-radius: 6px;
+  }
+  & .qcService {
+    background:
+      radial-gradient(ellipse at 95% 0, #122848, transparent 45%), #080b12;
+  }
+  & .qcChecks {
+    gap: 12px;
+    background: none;
+  }
+  & .qcChecks a {
+    background: #111b2bba;
+    border: 1px solid var(--qc-line);
+    border-radius: 8px;
+  }
+  & .qcChecks a:hover {
+    border-color: #50d8ff;
+    background: #112340;
+  }
+  & .qcChecks small {
+    font: 800 28px/1 var(--qc-face);
+    color: #50d8ff;
+  }
+  & .qcService thead {
+    background: #14233b;
+  }
+  & .qcService caption {
+    margin-bottom: 20px;
+  }
+  & .storyGrid a {
+    border-radius: 10px;
+  }
+  & .buildProof {
+    background: #080b12;
+  }
+  & #reviews h2 {
+    font: 800 clamp(38px, 3.8vw, 72px)/1 var(--qc-face);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+  & .buildSteps li:before {
+    font-family: var(--qc-face);
+    font-size: 34px;
+  }
+  & .buildGuide {
+    background:
+      radial-gradient(ellipse at top right, #163b70, transparent 70%), #0d1727;
+  }
+  & .buildGuide summary {
+    font-weight: 750;
+    font-size: clamp(16px, 1.3vw, 21px);
+  }
+  & .qcFind {
+    background: #080b12;
+  }
+  & .qcSheet {
+    border: 1px solid #649df680;
+    background: #091122ef;
+    backdrop-filter: blur(16px);
+    border-radius: 12px;
+  }
+  & .qcSheet h3 {
+    margin-top: 0;
+  }
+  & .qcSheet fieldset label {
+    font-weight: 650;
+  }
+  & .qcSheet button {
+    min-height: 54px;
+  }
+}
+@media (max-width: 760px) {
+  #quanta-home {
+    --qc-title: clamp(39px, 11.3vw, 64px);
+    & .cinema .campaignCopy h1 {
+      font-size: 16vw;
+    }
+    & .campaignLinks a {
+      font-size: 17px;
+    }
+    & .quickShop {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 6px;
+    }
+    & .quickShop a {
+      font-size: clamp(13px, 3.7vw, 17px);
+      text-align: center;
+    }
+    & .qhead a {
+      font-size: 16px;
+    }
+    & .qhead {
+      margin-bottom: 20px;
+    }
+    & .qcService table {
+      font-size: 14px;
+    }
+    & .qcopy h2 {
+      font-size: 13vw;
+    }
+  }
+}
+@media (forced-colors: active) {
+  #quanta-home h2 span {
+    -webkit-text-fill-color: currentColor !important;
+  }
+}

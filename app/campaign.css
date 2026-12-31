@@ -56,12 +56,12 @@ body:not(:has(.admin-app,.admin-login)) .qhome{
  & .campaignControls button[aria-pressed]{background:none;border:none}
  & .quickShop{background:#080b12}
  & :is(#customer-build,#pc-inquiry){scroll-margin-top:155px}
- & :is(.benchStory,.buildProof,#pc-inquiry){background:#080b12;color:white;padding:clamp(44px,6vw,100px) var(--gutter)}
+ & :is(.benchStory,.buildProof){background:#080b12;color:white;padding:clamp(44px,6vw,100px) var(--gutter)}
  & .benchHeading{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
- & :is(.benchHeading,.benchFacts,.buildSteps) small,& #pc-inquiry .eyebrow,& .buildProof #reviews .eyebrow{font:650 11px var(--studio);text-transform:uppercase;letter-spacing:.16em;color:#75dcff}
- & :is(.benchHeading,.buildSteps,#pc-inquiry) h2{font-size:clamp(36px,4vw,68px);line-height:1.06;letter-spacing:-.055em;color:white;margin:12px 0 0}
- & :is(.benchHeading,.buildSteps,#pc-inquiry) h2 span{color:#50d8ff}
- & :is(.benchHeading,.benchFacts,.buildSteps) p,& #pc-inquiry .sectionhead p{max-width:420px;margin:0;line-height:1.65;color:#b5c3d7}
+ & :is(.benchHeading,.benchFacts,.buildSteps) small,& .buildProof #reviews .eyebrow{font:650 11px var(--studio);text-transform:uppercase;letter-spacing:.16em;color:#75dcff}
+ & :is(.benchHeading,.buildSteps) h2{font-size:clamp(36px,4vw,68px);line-height:1.06;letter-spacing:-.055em;color:white;margin:12px 0 0}
+ & :is(.benchHeading,.buildSteps) h2 span{color:#50d8ff}
+ & :is(.benchHeading,.benchFacts,.buildSteps) p{max-width:420px;margin:0;line-height:1.65;color:#b5c3d7}
  & .benchStory>.shell{padding:0;background:radial-gradient(ellipse at top right,#123762,transparent 65%),#101827;border:1px solid #ffffff22}
  & .benchFacts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
  & .benchFacts>div{padding:clamp(16px,2vw,30px);background:#0d1421;border:1px solid #ffffff20;border-radius:15px}
@@ -79,16 +79,10 @@ body:not(:has(.admin-app,.admin-login)) .qhome{
  & .buildSteps li:before{counter-increment:step;content:counter(step,decimal-leading-zero);font:750 24px var(--display);color:#50d8ff}
  & .buildSteps h3{margin:0 0 7px;font-size:21px}
  & .buildSteps a{display:inline-flex;gap:14px;align-items:center;color:#87ddff;font-weight:650}
- & #pc-inquiry{display:grid;grid-template-columns: .85fr 1.15fr;align-items:center;gap:5vw;background:linear-gradient(95deg,#080b12f5,#091629ca),url(/afterglow/2527.webp) center 55%/cover}
- & #pc-inquiry .sectionhead{margin:0}
- & #pc-inquiry .sectionhead p{margin-top:20px}
- & #pc-inquiry .use-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
- & #pc-inquiry .use-grid button{min-height:144px;border:1px solid #ffffff30;padding:16px;gap:10px}
- & #pc-inquiry .use-grid strong{font-size:16px;width:85%;overflow-wrap:anywhere}
  @media(max-width:980px){
- & .buildProof,& #pc-inquiry{grid-template-columns:minmax(0,1fr);gap:44px}
+ & .buildProof{grid-template-columns:minmax(0,1fr);gap:44px}
  & .benchFacts{grid-template-columns:repeat(2,minmax(0,1fr))}
- & .buildSteps p,& #pc-inquiry .sectionhead p{max-width:100%}
+ & .buildSteps p{max-width:100%}
  }
  @media(max-width:760px){
  & .campaign{padding:206px 5vw 86px;min-height:0}
@@ -102,10 +96,6 @@ body:not(:has(.admin-app,.admin-login)) .qhome{
  & .benchFacts{gap:9px}
  & .benchFacts small{letter-spacing:.06em}
  & .benchFacts p{font-size:13px}
- & #pc-inquiry .use-grid{grid-template-columns:1fr;gap:10px}
- & #pc-inquiry .use-grid button{display:flex;align-items:center;min-height:84px;background-size:32% auto}
- & #pc-inquiry .use-grid strong{width:68%}
- & #pc-inquiry .use-grid svg:last-child{margin-left:auto}
  }
  @media(max-width:560px){& .buildProof #reviews .review-rail{grid-auto-columns:100%}}
 }

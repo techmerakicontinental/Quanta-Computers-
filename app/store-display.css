@@ -1,0 +1,510 @@
+/* StoreHeader returns the original admin chrome instead of .qh on admin routes. */
+body:has(header.qh):not(:has(.admin-app, .admin-login)) {
+  --qc-face: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --qc-line: #89baff38;
+  --qc-title: clamp(48px, 5.65vw, 98px);
+  --qc-sub: clamp(26px, 2.35vw, 42px);
+}
+body:has(header.qh):not(:has(.admin-app, .admin-login)) .qh {
+  background: linear-gradient(105deg, #080b12f5, #101c33f2);
+  border-bottom: 1px solid var(--qc-line);
+  & #qh-nav > a,
+  & .qh-group button,
+  & .qh-quote {
+    font: 800 clamp(16px, 1.25vw, 21px)/1.1 var(--qc-face);
+    text-transform: uppercase;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+  }
+  & .qh-group a {
+    font-weight: 700;
+  }
+  & .qh-quote {
+    background: #185edf;
+    border-radius: 6px;
+  }
+  & .qh-brand {
+    color: white;
+  }
+  & .qh-brand span {
+    color: #50d8ff;
+  }
+}
+body:has(header.qh):not(:has(.admin-app, .admin-login)) .quantaEnd {
+  background:
+    radial-gradient(ellipse at bottom, #122b54, transparent 64%), #080b12;
+  & .endLead h2 {
+    font: 800 clamp(40px, 4.5vw, 84px)/1 var(--qc-face);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+  }
+  & .endLead a,
+  & .endGrid h3,
+  & .endParts small {
+    font: 800 20px/1.1 var(--qc-face);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  & .endGrid h3,
+  & .endParts small {
+    color: #50d8ff;
+  }
+  & .endGrid nav a {
+    font-weight: 600;
+  }
+  & .endMark {
+    font: 800 min(25vw, 410px)/0.95 var(--qc-face);
+    letter-spacing: -0.035em;
+    -webkit-text-stroke: 1px #68caffaa;
+  }
+}
+@media (max-width: 760px) {
+  body:has(header.qh):not(:has(.admin-app, .admin-login)) .qh .qh-quote {
+    font-size: 15px;
+  }
+}
+
+/* The homepage keeps its own section layouts. The store uses the same type scale. */
+body:has(header.qh):not(:has(.admin-app, .admin-login))
+  main:not(:has(#quanta-home)) {
+  --deck: 800 clamp(44px, 5.5vw, 96px)/0.98 var(--qc-face);
+  --section-title: 800 clamp(32px, 3.4vw, 62px)/1 var(--qc-face);
+  --action: 800 18px/1.12 var(--qc-face);
+  --ink: #111827;
+  --edge-light: #d9e3f2;
+  --blue-ink: #1557c7;
+  & :is(h1, h2, h3, h4, summary) {
+    overflow-wrap: anywhere;
+  }
+  & :is(h1, h2, h3, h4) {
+    font-family: var(--qc-face);
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    line-height: 1.04;
+  }
+  & h1 {
+    font: var(--deck);
+  }
+  & h2 {
+    font: var(--section-title);
+  }
+  & h3 {
+    font-size: clamp(22px, 1.8vw, 32px);
+  }
+  &
+    :is(
+      .btn,
+      .filter-trigger,
+      .qlinks a,
+      .substudio a,
+      .rig-checkout button,
+      .rig-inspector > button
+    ) {
+    font: var(--action);
+    text-transform: uppercase;
+    letter-spacing: 0.015em;
+    border-radius: 6px;
+  }
+  & :is(a, button, input, select, summary):focus-visible {
+    outline: 3px solid #2677ff;
+    outline-offset: 3px;
+  }
+  & :is(input:not([type="radio"], [type="checkbox"]), textarea, select) {
+    border-radius: 7px;
+  }
+  & :is(.eyebrow, .brand, .rig-kicker) {
+    font: 800 12px/1.45 var(--studio);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  & .shell > .shophead:has(> h1) {
+    background:
+      linear-gradient(98deg, #080b12 4%, #091428ef 43%, #1023494a),
+      url(/afterglow/2527.webp) center 47% / cover;
+    border-radius: 14px;
+    border: 1px solid #243c5d;
+    color: white;
+    padding: clamp(26px, 4.5vw, 78px);
+    & h1 {
+      color: white;
+      font: var(--deck);
+      letter-spacing: -0.03em;
+      max-width: 21ch;
+      margin-block: 12px 16px;
+    }
+    & .sub {
+      color: #dae7ff;
+      line-height: 1.6;
+      max-width: 56ch;
+    }
+    & .eyebrow {
+      color: var(--cyan);
+    }
+    & form {
+      border-radius: 10px;
+      color: var(--ink);
+    }
+  }
+  & .shell > .hardwareHero:has(> h1) {
+    background:
+      linear-gradient(100deg, #080b12 5%, #0b172deb 40%, #08152b35),
+      url(/afterglow/2530.webp) center 46% / cover;
+  }
+  & .shell > .hardwareHero h1 {
+    max-width: 15ch;
+  }
+  &
+    :is(
+      .shoplayout .filters,
+      .comparison,
+      .builder .summary,
+      .customer-cart .part,
+      .card,
+      .detailvisual
+    ) {
+    border-radius: 10px;
+    border-color: var(--edge-light);
+    box-shadow: 0 6px 24px #102a5109;
+  }
+  & .filters h3 {
+    font: 800 24px/1 var(--qc-face);
+    margin: 12px 0;
+  }
+  & .filters label {
+    font-weight: 600;
+    accent-color: #155edf;
+  }
+  & .filters label:has(:checked) {
+    color: var(--blue-ink);
+    background: #eaf2ff;
+    border-radius: 5px;
+  }
+  & .toolbar {
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  & .toolbar .search,
+  & .toolbar .select {
+    border: 1px solid #cbd8ec;
+    background: white;
+    color: var(--ink);
+  }
+  & .toolbar span {
+    font-weight: 700;
+  }
+  & .shop-product.card {
+    border-radius: 10px;
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--edge-light);
+  }
+  & .shop-product .productvisual {
+    border-bottom: 1px solid #ecf1f8;
+  }
+  & .shop-product .item-meta {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  & .shop-product .brand {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+    color: var(--blue-ink);
+  }
+  & .shop-product h3 {
+    font: 800 clamp(15px, 1.08vw, 19px)/1.36 var(--studio);
+    letter-spacing: -0.025em;
+    text-transform: none;
+  }
+  & .shop-product .price {
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  & .shop-product .addrow .btn {
+    font: var(--action);
+    font-size: 17px;
+    border-radius: 6px;
+  }
+  & .compare-choice {
+    font-weight: 650;
+    accent-color: #155edf;
+  }
+  & .shophead:not(:has(h1)) .spec {
+    font: var(--action);
+    text-transform: uppercase;
+    color: #1557c7;
+  }
+  & .detail {
+    align-items: start;
+    gap: clamp(24px, 4vw, 70px);
+  }
+  & .detailvisual {
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 12px 42px #142c530c;
+  }
+  & .detail > div {
+    min-width: 0;
+  }
+  & .detail .brand {
+    color: var(--blue-ink);
+  }
+  & .detail h1 {
+    font: 800 clamp(36px, 3.55vw, 68px)/1.02 var(--qc-face);
+    letter-spacing: -0.018em;
+    margin: 12px 0 20px;
+  }
+  & .detail .price {
+    font-size: clamp(26px, 2.3vw, 40px) !important;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  & .detail .spec {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  & .detail .availability {
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #fff1ed;
+    color: #96320e;
+    font-weight: 700;
+  }
+  & .detail .availability[data-stock="true"] {
+    background: #e4f8f1;
+    color: #086044;
+  }
+  & .detail ~ .section h2 {
+    margin-block: 0 20px;
+  }
+  & .qstage {
+    background: radial-gradient(
+      ellipse at 67% 40%,
+      #184182,
+      #0b172d 48%,
+      #080b12 82%
+    );
+  }
+  & .substudio {
+    background: #080b12;
+    border-bottom: 1px solid var(--qc-line);
+  }
+  & .substudio strong {
+    font: 800 clamp(17px, 1.6vw, 26px)/1 var(--qc-face);
+    text-transform: uppercase;
+  }
+  & .qstage .qcopy h1 {
+    font: 800 clamp(44px, 5.2vw, 98px)/0.99 var(--qc-face);
+    letter-spacing: -0.025em;
+    color: white;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & .qstage .qcopy p {
+    font-weight: 800;
+    color: #83e4ff;
+  }
+  & .qstage .orbit {
+    opacity: 0.15;
+  }
+  & .qstage .qlinks a {
+    background: #185edf;
+    border: 1px solid #4189ff;
+  }
+  & .preselect button {
+    font-weight: 700;
+    border-radius: 7px;
+  }
+  & .preselect button[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px #50d8ff;
+  }
+  & .qhome .qhead h2,
+  & .qhome > .shell > h1 {
+    font-family: var(--qc-face);
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+  & .qhome .qhead h2 {
+    font-size: clamp(44px, 5vw, 82px);
+  }
+  & .qhome > .shell > h1 {
+    font-size: clamp(48px, 6vw, 96px) !important;
+  }
+  & .configurator {
+    border: 1px solid var(--edge-light);
+    border-radius: 12px;
+    box-shadow: 0 18px 60px #0d254012;
+  }
+  & .configurator .rig-header {
+    background: linear-gradient(110deg, #080b12, #132d57);
+    color: white;
+    border-bottom: 1px solid var(--qc-line);
+  }
+  & .rig-header :is(.rig-kicker, .rig-checkout small) {
+    color: #a9dfff;
+  }
+  & .rig-header h1 {
+    font: 800 clamp(24px, 2.2vw, 40px)/1 var(--qc-face);
+    color: white;
+  }
+  & .rig-header h1 strong,
+  & .rig-header .rig-checkout strong {
+    color: #50d8ff;
+  }
+  & .rig-header h1 span {
+    color: #c4d7f4;
+  }
+  & .rig-header .rig-back {
+    background: #ffffff13;
+    color: #fff;
+    border: 1px solid #ffffff36;
+  }
+  & .rig-header .rig-checkout button {
+    font-size: 16px;
+  }
+  & .rig-header .rig-checkout button:disabled {
+    background: #314363;
+    color: #d3e4ff;
+    opacity: 1;
+  }
+  & .rig-navigation button {
+    font: 800 clamp(14px, 1.1vw, 18px)/1.1 var(--qc-face);
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+  & .rig-navigation button.active {
+    background: #e5f1ff;
+    border-color: #2677ff;
+    color: #104db7;
+  }
+  & .rig-navigation .active .rig-nav-icon {
+    background: #185edf;
+    color: white;
+  }
+  & .configurator :is(.rig-picker-intro, .rig-inspector) h2 {
+    font: 800 clamp(26px, 2.5vw, 42px)/1 var(--qc-face);
+    letter-spacing: -0.01em;
+  }
+  & .rig-picker-intro .rig-kicker,
+  & .rig-inspector .rig-kicker {
+    color: #1557c7;
+    font-size: 10px;
+  }
+  & .rig-option {
+    border-radius: 8px;
+  }
+  & .rig-option:enabled:hover {
+    border-color: #2677ff;
+  }
+  & .rig-option.selected {
+    border-color: #2677ff;
+    background: #edf5ff;
+  }
+  @media (min-width: 951px) {
+    & .configurator .qc-viewer {
+      top: 73px;
+      height: clamp(450px, calc(100svh - 73px), 1000px);
+    }
+  }
+  & .qc-viewer .qc-title em {
+    color: #50d8ff;
+  }
+  & .qc-viewer .qc-controls button {
+    border-radius: 6px;
+  }
+  & .rig-inspector .rig-selected {
+    overflow-wrap: anywhere;
+  }
+  & :is(.customer-checkout, .customer-cart) :is(.summary, .filters) {
+    background: #fff;
+    color: #111827;
+    border: 1px solid var(--edge-light);
+    border-radius: 10px;
+  }
+  & :is(.customer-checkout, .customer-cart) .summary {
+    border-top: 3px solid #2677ff;
+  }
+  & :is(.customer-checkout, .customer-cart) .sumrow span {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  & :is(.registration, .customer-checkout, .shophead form) label {
+    font-weight: 650;
+  }
+  &
+    :is(.registration, .customer-checkout, .shophead form)
+    input:not([type="checkbox"], [type="radio"]) {
+    background: #f5f7fa;
+    border: 1px solid #dce3ee;
+    color: #111827;
+  }
+  & :is(.registration, .customer-checkout, .shophead form) input:focus {
+    background: white;
+    border-color: #2677ff;
+  }
+  & .rig-progress span {
+    background: linear-gradient(90deg, #2677ff, #50d8ff);
+  }
+  & .rig-compatibility summary {
+    font-weight: 800;
+  }
+  & :is(.summary, .comparison, .banner) h2 {
+    font-size: clamp(28px, 2.7vw, 46px);
+  }
+  & .sumrow {
+    font-weight: 650;
+  }
+  & .empty {
+    border-radius: 10px;
+  }
+  @media (max-width: 760px) {
+    & .shell > .shophead:has(> h1) {
+      padding: 24px 16px;
+      border-radius: 10px;
+    }
+    & .qstage .qcopy h1 {
+      font-size: clamp(32px, 8.8vw, 52px);
+    }
+    & .substudio a {
+      font-size: 15px;
+    }
+    & .rig-header .rig-kicker {
+      font-size: 9px;
+    }
+    & .rig-header h1 {
+      font-size: 22px;
+    }
+    & .rig-header .rig-checkout button {
+      font-size: 15px;
+    }
+    & .rig-navigation button {
+      font-size: 13px;
+    }
+    & .shop-product .addrow .btn {
+      font-size: 15px;
+    }
+    & .detail h1 {
+      font-size: clamp(31px, 8vw, 44px);
+    }
+    & .filters input,
+    & .toolbar input {
+      font-size: 16px;
+    }
+  }
+}
+/* Keep full catalogue names visible above the system selector. */
+body:has(header.qh):not(:has(.admin-app, .admin-login))
+  main:not(:has(#quanta-home))
+  .qhome
+  .qstage
+  .qinner
+  .qcopy {
+  &[data-title-size="medium"] h1 {
+    font-size: clamp(30px, 3.2vw, 56px);
+  }
+  &[data-title-size="long"] h1 {
+    font-size: clamp(22px, 2.1vw, 40px);
+    line-height: 1.08;
+  }
+}

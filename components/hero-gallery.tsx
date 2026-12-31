@@ -43,7 +43,7 @@ export function HeroGallery({builds,systems=[]}:{systems?:Product[];builds:Retur
     <nav className="substudio"><strong>Quanta / {system?'Prebuilt':'Custom'} PCs</strong><a href="#studio-specs">{system?'All systems':'Compare builds'}</a><Link href={system?'/pc-builder':'/custom-pcs'}>{system?'Build your PC':'Prebuilt PCs'}</Link></nav>
     <div className="shell qinner">
       <div className="orbit" aria-hidden="true"><i>Q</i><i key={number}>{number}</i></div>
-      <div className="qcopy" key={number}>
+      <div className="qcopy" key={number} data-title-size={!system ? undefined : system.name.length > 64 ? "long" : system.name.length > 30 ? "medium" : "short"}>
         <small>QUANTA &nbsp; / &nbsp; 0{number}</small>
         <Heading>{system?system.name.replace(/^Quanta /i,""):build?build.key==="amd"?"AMD":"Intel":"Custom PC"}</Heading>
         {system?<p>{system.sample?'Sample system · ':''}₹{system.price.toLocaleString('en-IN')}</p>:!build&&<p>Choose your hardware and explore your build in 3D.</p>}

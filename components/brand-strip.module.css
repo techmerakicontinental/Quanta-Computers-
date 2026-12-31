@@ -210,3 +210,23 @@
     display: none;
   }
 }
+.band .heading h2,
+.benefits strong {
+  font:
+    800 clamp(21px, 1.72vw, 30px)/1.08 "Barlow Condensed",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: #f5f7fa;
+}
+.benefits strong {
+  font-size: clamp(19px, 1.55vw, 26px);
+}
+.band {
+  background: #0b1322;
+}
+@media (max-width: 580px) {
+  .band .heading h2 {
+    font-size: 18px;
+  }
+}

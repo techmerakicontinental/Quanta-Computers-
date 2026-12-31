@@ -16,7 +16,7 @@ const campaigns = [
     label: "Custom gaming PCs",
     title: "POWER YOUR",
     accent: "NEXT BUILD.",
-    copy: "Start with a processor, pair it with a GPU and see your PC come together in 3D.",
+    copy: "Plan a PC around your games, creative work and budget. Pick parts in 3D or ask Quanta for a quote.",
     cta: "Start building",
     href: "#build-studio",
   },

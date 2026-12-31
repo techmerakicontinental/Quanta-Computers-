@@ -1,0 +1,239 @@
+.qhome :is(.qcService, .qcFind, .qcBrief) {
+  background: #060910;
+  color: white;
+  padding: clamp(52px, 6vw, 106px) 0;
+  border-top: 1px solid #ffffff21;
+  scroll-margin-top: 125px;
+  & h2 {
+    font-size: clamp(36px, 5vw, 86px);
+    letter-spacing: -0.055em;
+    line-height: 1.04;
+    margin: 16px 0 24px;
+    color: white;
+  }
+  & h2 span,
+  & small,
+  & strong,
+  & tfoot a {
+    color: #50d8ff;
+  }
+  & small,
+  & legend {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  & p {
+    line-height: 1.65;
+    color: #bbc7da;
+    max-width: 48ch;
+    margin: 0 0 24px;
+  }
+  & h3,
+  & caption {
+    font-size: clamp(23px, 2vw, 34px);
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    color: white;
+    margin: 12px 0;
+  }
+  & a:hover {
+    color: #50d8ff;
+  }
+  & button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #185edf;
+    color: white;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-weight: 700;
+  }
+  & button:hover {
+    background: #2677ff;
+  }
+  & input:not([type="radio"]),
+  & select {
+    width: 100%;
+    min-width: 0;
+    background: #111827;
+    border: 1px solid #ffffff30;
+    padding: 13px 12px;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+  }
+  & :focus-visible {
+    outline: 2px solid #50d8ff;
+    outline-offset: 2px;
+  }
+}
+.qcChecks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #ffffff21;
+  margin: 40px 0 60px;
+}
+.qcChecks a {
+  display: flex;
+  flex-direction: column;
+  background: #060910;
+  padding: clamp(18px, 2vw, 38px);
+  transition: background 0.25s;
+}
+.qcChecks a:hover {
+  background: #10192a;
+}
+.qcChecks strong {
+  margin-top: auto;
+  font-size: 14px;
+}
+.qcService table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.qcService caption {
+  text-align: left;
+}
+.qcService :is(th, td) {
+  border-bottom: 1px solid #ffffff20;
+  padding: 18px 12px;
+  overflow-wrap: anywhere;
+}
+.qcService td {
+  color: #c7d4e7;
+}
+.qcService thead {
+  background: #111827;
+}
+.qcService tr > :first-child {
+  width: 24%;
+}
+.qcFind > .shell,
+.qcBrief > .shell {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 6vw;
+}
+.qcFind form div {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.qcFind form a {
+  display: inline-block;
+  margin: 6px 20px 0 0;
+  color: #50d8ff;
+  font-size: 14px;
+}
+.qhome .qcBrief {
+  background:
+    linear-gradient(90deg, #04070df5, #04070d8a),
+    url(/afterglow/2527.webp) center/cover;
+}
+.qcBrief a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid #ffffff36;
+  font-weight: 600;
+}
+.qcSheet {
+  background: #070b13f5;
+  border: 1px solid #ffffff30;
+  border-radius: 18px;
+  padding: clamp(18px, 2.5vw, 48px);
+  min-width: 0;
+}
+.qcSheet form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.qcSheet form > :not(label),
+.qcSheet form > label:first-of-type:nth-last-of-type(5) {
+  grid-column: 1/-1;
+}
+.qcSheet fieldset {
+  padding: 0;
+  margin: 0;
+  border: none;
+  min-width: 0;
+}
+.qcSheet legend {
+  color: #94cdff;
+  margin-bottom: 10px;
+}
+.qcSheet fieldset div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.qcSheet label {
+  font-size: 14px;
+  display: grid;
+  gap: 7px;
+}
+.qcSheet fieldset label {
+  position: relative;
+  flex: 1 1 29%;
+  background: #111827 center/cover;
+  border: 1px solid #ffffff26;
+  border-radius: 8px;
+  padding: 12px 6px;
+  text-align: center;
+  cursor: pointer;
+  align-content: center;
+  font-size: 13px;
+  min-width: 120px;
+}
+.qcSheet fieldset input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.qcSheet label:has(:checked) {
+  border-color: #50d8ff;
+  box-shadow: inset 0 0 0 1px #50d8ff;
+  color: #83e6ff;
+}
+.qcSheet fieldset label:focus-within {
+  outline: 2px solid white;
+}
+.qcSheet [role="alert"] {
+  color: #ffafa8 !important;
+  margin: 0 !important;
+}
+@media (max-width: 900px) {
+  .qcFind > .shell,
+  .qcBrief > .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qcChecks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .qcSheet form,
+  .qcChecks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qcService :is(th, td) {
+    padding: 14px 5px;
+    font-size: 13px;
+  }
+  .qcSheet fieldset label {
+    min-width: 105px;
+  }
+}

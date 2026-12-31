@@ -97,6 +97,7 @@ export function StoreFooter({
           ["Motherboard", "Motherboards"],
           ["RAM", "Memory"],
           ["Storage", "Storage"],
+          ["Cooler", "CPU coolers"],
           ["Case", "Cabinets"],
           ["PSU", "Power supplies"],
         ].map(([key, label]) => (
@@ -104,6 +105,14 @@ export function StoreFooter({
             {label}
           </Link>
         ))}
+      </div>
+      <div className="endParts">
+        <small>Build studio</small>
+        <Link href="/#studio-specs">Compare builds</Link>
+        <Link href="/#customer-build">Afterglow film</Link>
+        <Link href="/#build-studio">3D preview</Link>
+        <Link href="/#buying-guide">Buying guide</Link>
+        <Link href="/#pc-inquiry">Workstation enquiries</Link>
       </div>
       <div className="endMark" aria-hidden="true">
         QUANTA
