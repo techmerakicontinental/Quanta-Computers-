@@ -1,3 +1,5 @@
+import {BrandStrip} from "@/components/brand-strip";
+import logos from "@/lib/brand-logos.json";
 import {CustomerBuild} from "@/components/customer-build";
 import {BrandDirectory} from "@/components/brand-directory";import {brandCounts} from "@/lib/brand-counts";
 import {StoreCampaign} from "@/components/store-campaign";
@@ -16,7 +18,13 @@ import Link from 'next/link';import {ArrowRight,ArrowUpRight} from 'lucide-react
 export default async function Home(){const account=await customer().catch(()=>null);const products=await getProducts().catch(()=>null);if(!products)return <CatalogUnavailable/>;const now=new Date();const banners=await prisma.banner.findMany({where:{active:true,AND:[{OR:[{startsAt:null},{startsAt:{lte:now}}]},{OR:[{endsAt:null},{endsAt:{gte:now}}]}]},orderBy:{position:"asc"}}).catch(()=>[]);
   const featured=[...new Set([...products.filter(p=>!p.sample),...["GPU","CPU","Motherboard","Cooler"].flatMap(category=>products.filter(p=>p.category===category).slice(0,1)),...products])].slice(0,4);
   const gear=products.filter(p=>["Mouse","Keyboard","Headset","Monitor"].includes(p.category));
-  const brands=brandCounts(products).sort((a,b)=>b.count-a.count).slice(0,6);
+  const catalogueBrands=brandCounts(products).sort((a,b)=>b.count-a.count);
+  const brands=catalogueBrands.slice(0,6);
+  const stripBrands=["AMD","ASUS","Corsair","Intel","MSI","Samsung","Cooler Master","Gigabyte","NVIDIA","Logitech","Kingston","Thermaltake","Razer","Lian Li","DeepCool","HyperX","Sapphire","Zotac"].flatMap(name=>{
+    const brand=catalogueBrands.find(b=>b.name===name);
+    const logo=logos[name as keyof typeof logos];
+    return brand&&logo?[{name,file:String(logo[0]),dark:["AMD","Lian Li","Sapphire"].includes(name)}]:[];
+  });
   const presets=starters(products);
   const categories=[
     ['CPU','Processors','ryzen-7-7800x3d'],['GPU','Graphics cards','geforce-rtx-4070-super'],
@@ -29,8 +37,9 @@ export default async function Home(){const account=await customer().catch(()=>nu
       <a href="#components">Components</a><a href="#build-studio">Custom PCs</a><Link href="/custom-pcs">Prebuilt PCs</Link>
       {gear.length>0&&<a href="#gear">Gaming gear</a>}<a href="#customer-build">Customer build</a><a href="#pc-inquiry">Request a quote</a>
     </nav>
+    <BrandStrip brands={stripBrands} total={catalogueBrands.length}/>
     <section className="shell qblock" id="components">
-      <div className="qhead"><h2>Components</h2><Link href="/shop">Browse all <ArrowRight size={16}/></Link></div>
+      <div className="qhead"><h2>Choose your <span>components.</span></h2><Link href="/shop">Browse all <ArrowRight size={16}/></Link></div>
       <div className="qparts">{categories.filter(([key])=>products.some(p=>p.category===key)).map(([key,title,slug],i)=>
         <Link key={key} href={"/shop?category="+key}><small>0{i+1}</small><img src={slug==="case"?"/quanta-hero-0.webp":"/parts/"+slug+".webp"} alt=""/><span>{title}<ArrowUpRight size={15}/></span></Link>
       )}</div>
