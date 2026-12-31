@@ -16,7 +16,8 @@ declare global {
   }
 }
 
-export function CheckoutForm({defaults}: {defaults: Record<string,string | null>}) {
+export function CheckoutForm({defaults, codEnabled, onlineEnabled}: {codEnabled:boolean; onlineEnabled:boolean; defaults: Record<string,string | null>}) {
+  const paymentsAvailable = codEnabled || onlineEnabled;
   const router = useRouter();
   const items = useCart((s) => s.items);
   const clear = useCart((s) => s.clear);
@@ -65,8 +66,8 @@ export function CheckoutForm({defaults}: {defaults: Record<string,string | null>
   }
 
   return <>
-    <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
-    <form className="builder customer-checkout" onSubmit={event=>{event.preventDefault();if(!busy)void submit(new FormData(event.currentTarget))}}>
+    {onlineEnabled && <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />}
+    <form className="builder customer-checkout" onSubmit={event=>{event.preventDefault();if(!busy && paymentsAvailable && items.length)void submit(new FormData(event.currentTarget))}}>
       <div className="partlist">
         <section className="filters">
           <h2>Shipping details</h2>
@@ -75,15 +76,16 @@ export function CheckoutForm({defaults}: {defaults: Record<string,string | null>
           <label>Address line 1<input className="search" name="line1" defaultValue={defaults.line1 ?? ""} autoComplete="address-line1" minLength={5} maxLength={180} required /></label>
           <label>Address line 2 (optional)<input className="search" name="line2" defaultValue={defaults.line2 ?? ""} autoComplete="address-line2" maxLength={180} /></label>
           <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
-            <label>City<input className="search" name="city" defaultValue={defaults.city ?? ""} autoComplete="address-level2" required /></label>
-            <label>State<input className="search" name="state" defaultValue={defaults.state ?? ""} autoComplete="address-level1" required /></label>
+            <label>City<input className="search" name="city" minLength={2} maxLength={100} defaultValue={defaults.city ?? ""} autoComplete="address-level2" required /></label>
+            <label>State<input className="search" name="state" minLength={2} maxLength={100} defaultValue={defaults.state ?? ""} autoComplete="address-level1" required /></label>
           </div>
           <label>PIN code<input className="search" name="postalCode" defaultValue={defaults.postalCode ?? ""} inputMode="numeric" pattern="[1-9][0-9]{5}" maxLength={6} autoComplete="postal-code" required /></label>
         </section>
         <section className="filters">
           <h2>Payment method</h2>
-          <label><input type="radio" name="method" value="RAZORPAY" defaultChecked /> Pay online with Razorpay</label>
-          <label><input type="radio" name="method" value="COD" /> Cash on delivery</label>
+          {onlineEnabled && <label><input type="radio" name="method" value="RAZORPAY" defaultChecked /> Pay online with Razorpay</label>}
+          {codEnabled && <label><input type="radio" name="method" value="COD" defaultChecked={!onlineEnabled} /> Cash on delivery</label>}
+          {!paymentsAvailable && <p role="status">Payment options are temporarily unavailable. Please contact the store before ordering.</p>}
         </section>
       </div>
       <aside className="summary">
@@ -92,7 +94,7 @@ export function CheckoutForm({defaults}: {defaults: Record<string,string | null>
         <div className="sumrow"><span>Subtotal estimate</span><strong>{money(subtotal)}</strong></div>
         <p className="spec">Shipping and final prices are recalculated from the database before order creation.</p>
         {error && <p role="alert" className="spec" style={{ color: '#a12c32' }}>{error}</p>}
-        <button className="btn" type="submit" disabled={busy || !items.length} style={{ width: '100%', justifyContent: 'center', marginTop: 15, opacity: (busy || !items.length) ? 0.55 : 1 }}>{busy ? 'Processing…' : 'Place order'}</button>
+        <button className="btn" type="submit" disabled={busy || !items.length || !paymentsAvailable} style={{ width: '100%', justifyContent: 'center', marginTop: 15, opacity: (busy || !items.length || !paymentsAvailable) ? 0.55 : 1 }}>{busy ? 'Processing…' : 'Place order'}</button>
         {!items.length && <p className="spec">Your cart is empty.</p>}
       </aside>
     </form>
