@@ -1,3 +1,4 @@
+import {CustomerBuild} from "@/components/customer-build";
 import {BrandDirectory} from "@/components/brand-directory";import {brandCounts} from "@/lib/brand-counts";
 import {StoreCampaign} from "@/components/store-campaign";
 import "./campaign.css";
@@ -60,6 +61,7 @@ export default async function Home(){const account=await customer().catch(()=>nu
       <div className="grid">{gear.slice(0,4).map(p=><ProductCard key={p.id} product={p}/>)}</div>
     </section>}
     {banners.map(b=><section className="shell section" key={b.id}><div className="banner"><div><h2>{b.title}</h2><p>{b.subtitle}</p>{b.href&&<Link className="btn" href={b.href}>{b.buttonText||"Explore"}</Link>}</div>{b.imageUrl&&<picture>{b.mobileImageUrl&&<source media="(max-width:600px)" srcSet={b.mobileImageUrl}/>}<img src={b.imageUrl} alt={b.title} style={{maxWidth:"45%",maxHeight:200,objectFit:"contain"}}/></picture>}</div></section>)}
+    <CustomerBuild/>
     <section className="shell buildStories">
       <div className="qhead"><h2>Inside your build</h2></div>
       <div className="storyGrid">

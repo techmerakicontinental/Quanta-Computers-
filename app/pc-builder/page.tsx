@@ -1,3 +1,4 @@
+import {CustomerBuild} from "@/components/customer-build";
 import {starters} from "@/lib/starters";
 import {cadFiles} from "@/lib/cabinet-cad";
 import { CatalogUnavailable } from "@/components/catalog-unavailable";
@@ -16,4 +17,4 @@ export default async function PCBuilder({searchParams}:{searchParams:Promise<{bu
    if(file)product.specs.push("model3d: "+file);
  }
  const preset=!build&&starter?starters(products).find(p=>p.key===starter):undefined;
- return <CinematicBuilder products={products} initialIds={saved?.items.map(i=>i.productId)??preset?.parts.map(p=>p.id)} buildId={saved?.id} initialName={saved?.name}/>;}
+ return <><div id="configure-pc"/><CinematicBuilder products={products} initialIds={saved?.items.map(i=>i.productId)??preset?.parts.map(p=>p.id)} buildId={saved?.id} initialName={saved?.name}/><CustomerBuild builder/></>;}
