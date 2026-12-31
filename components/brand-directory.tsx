@@ -58,6 +58,20 @@ export function BrandDirectory({
                     width={144}
                     height={58}
                   />
+                ) : name === "Quanta Computures" ? (
+                  <span
+                    style={{
+                      fontWeight: 800,
+                      fontSize: 17,
+                      letterSpacing: "-.06em",
+                      lineHeight: 1.1,
+                    }}
+                  >
+                    <b style={{ color: "#345cff" }}>Q</b>UANTA{" "}
+                    <span style={{ fontWeight: 400, color: "#58728a" }}>
+                      COMPUTURES
+                    </span>
+                  </span>
                 ) : (
                   <b>{name}</b>
                 )}

@@ -338,5 +338,13 @@
   "Zotac": [
     "zotac.webp",
     false
+  ],
+  "Colorful": [
+    "colorful.webp",
+    false
+  ],
+  "Nextron": [
+    "nextron.webp",
+    false
   ]
 }
