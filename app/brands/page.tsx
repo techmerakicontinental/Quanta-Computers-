@@ -10,7 +10,7 @@ export default async function Brands() {
   return (
     <div
       className="qhome"
-      style={{ background: "#090c30", color: "white", paddingBlock: 48 }}
+      style={{ background: "#080B12", color: "white", paddingBlock: 48 }}
     >
       <div className="shell">
         <h1 style={{ fontSize: "clamp(32px,4vw,56px)", color: "white" }}>

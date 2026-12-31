@@ -72,7 +72,7 @@ export function HeroGallery({builds,systems=[]}:{systems?:Product[];builds:Retur
       </div>}
     </div>
     <div className="shell dock">
-       {system?<div className="qtabs preselect">{systems.map(p=><button key={p.id} aria-pressed={p===selected} onClick={()=>select(p.id)}>{p.name.replace(/^Quanta /i,"")}</button>)}</div>:<>
+       {system?<div className="qtabs preselect">{systems.map(p=><button key={p.id} title={p.name} aria-pressed={p===selected} onClick={()=>select(p.id)}>{p.name.replace(/^Quanta /i,"")}</button>)}</div>:<>
        <div className="docklabel"><Box size={25}/><div>Choose a starting point<small>Interactive 3D builder</small></div></div>
        {builds.length>0&&<div className="qtabs" role="group" aria-label="Choose a starting build">
           <button aria-pressed={!build} onClick={()=>{select('');setReady(false)}}><Box size={22}/><span>From scratch<em>Choose every part</em></span><ChevronRight size={17}/></button>

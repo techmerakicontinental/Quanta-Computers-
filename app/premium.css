@@ -1,0 +1,688 @@
+/* Keep all storefront overrides outside the administration shell and login. */
+body:not(:has(.admin-app, .admin-login)) {
+  --midnight: #080b12;
+  --graphite: #111827;
+  --electric: #2677ff;
+  --cyan: #50d8ff;
+  --paper: #f5f7fa;
+  --brand-dark: var(--graphite);
+  --brand-teal: #1557c7;
+  --accent: var(--electric);
+  --blue: #1557c7;
+  --orange: var(--cyan);
+  --line: #dee5ef;
+  --muted: #526077;
+  --studio: "Inter Variable", sans-serif;
+  --font-quanta: var(--studio);
+  --display: "Manrope Variable", sans-serif;
+  --cobalt: radial-gradient(
+    ellipse at 56% 42%,
+    #143e79,
+    #101d36 50%,
+    var(--midnight)
+  );
+  --panel-shadow: 0 12px 38px #1029560a, 0 2px 5px #10295605;
+  background: var(--paper);
+  color: var(--graphite);
+  font-family: var(--studio);
+  & :is(h1, h2, h3, h4),
+  & .qhome :is(h1, h2, h3, h4),
+  & .configurator :is(h1, h2, h3) {
+    font-family: var(--display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  & :is(input, select, textarea, button) {
+    font-family: var(--studio);
+  }
+  & :is(a, button, select, input, summary):focus-visible {
+    outline: 3px solid var(--electric);
+    outline-offset: 3px;
+  }
+  & input:is([type="checkbox"], [type="radio"]) {
+    accent-color: var(--electric);
+  }
+  & > header.nav {
+    background: #080b12ed;
+    backdrop-filter: blur(24px) saturate(150%);
+    border-bottom: 1px solid #93caff30;
+    box-shadow: 0 8px 30px #080b1214;
+  }
+  & header.nav .logo {
+    font-family: var(--display);
+    font-style: normal;
+    letter-spacing: -0.065em;
+    font-size: clamp(16px, 1.45vw, 24px);
+  }
+  & header.nav .logo span,
+  & header.nav .logo b,
+  & .footer.footer .logo span {
+    color: var(--cyan) !important;
+  }
+  & header.nav .hardware-search {
+    background: #ffffff0c;
+    border: 1px solid #b6cdfb45;
+    border-radius: 14px;
+    backdrop-filter: blur(16px);
+  }
+  & header.nav .hardware-search input {
+    background: transparent;
+    font-size: 14px;
+  }
+  & .hardware-search input::placeholder {
+    color: #bfcce1;
+  }
+  & .hardware-search:focus-within {
+    box-shadow: 0 0 0 2px var(--electric);
+  }
+  & header.nav .navlinks a:hover,
+  & header.nav .customer-links a:hover,
+  & .hardware-search button {
+    color: var(--cyan) !important;
+  }
+  & .footer.footer {
+    background: var(--midnight);
+    color: #cdd7e9;
+    border-top: 1px solid #2677ff59;
+  }
+  & .footer.footer :is(h4, .logo) {
+    color: white;
+  }
+  & .footer.footer a:hover {
+    color: var(--cyan) !important;
+  }
+  &
+    main
+    :is(
+      .btn:not(.secondary),
+      .shop-product .addrow .btn,
+      .campaignCopy a,
+      .platforms button,
+      .rig-checkout button,
+      .rig-inspector > button
+    ) {
+    background: linear-gradient(120deg, #1365e9, #1557cb);
+    color: white;
+    border-radius: 12px;
+    font-weight: 650;
+    border: none;
+    box-shadow:
+      inset 0 1px #ffffff36,
+      0 5px 14px #2677ff24;
+  }
+  &
+    main
+    :is(.btn:not(.secondary), .campaignCopy a, .rig-checkout button):hover {
+    background: #104bb2;
+  }
+  & main button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  & .qhome {
+    background: var(--paper);
+    color: var(--graphite);
+  }
+  & .campaign {
+    background: var(--midnight);
+  }
+  & .campaign:before {
+    background: linear-gradient(95deg, #080b12fa, #080b12bc 35%, #080b120d 78%);
+  }
+  & .campaignCopy small,
+  & .storyGrid small,
+  & .buildGuide small {
+    color: var(--cyan);
+  }
+  & .qhome .campaign h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.01;
+    text-wrap: balance;
+  }
+  & .campaignControls button,
+  & .qhome .qspin button {
+    backdrop-filter: blur(15px);
+    background: #111827aa;
+    border: 1px solid #ffffff47;
+    color: white;
+  }
+  & .quickShop {
+    background: var(--graphite);
+    color: white;
+    border-color: #ffffff1c;
+  }
+  & .qhome :is(.qhead h2, .use-cases h2) {
+    color: var(--graphite);
+  }
+  &
+    .qhome
+    :is(.qhead a, .use-cases .sectionhead p, .use-cases .eyebrow, .notice) {
+    color: #1557c7;
+  }
+  & .qhead h2:before {
+    background: var(--electric);
+    width: 5px;
+    border-radius: 4px;
+    transform: none;
+  }
+  & .qhome :is(.qparts a, .gearLinks a, .brandShelf a) {
+    background: white;
+    color: var(--graphite);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--panel-shadow);
+  }
+  & .qhome .qparts :is(small, svg) {
+    color: #1557c7;
+  }
+  & .qhome .qstage,
+  & .qhome .qstage[data-preview="true"],
+  & .qhome .buildGuide,
+  & .qhome .banner {
+    background: var(--cobalt);
+    color: white;
+    border-color: #2677ff44;
+  }
+  & .qhome .qstage:before {
+    background: linear-gradient(110deg, #080b12ab, transparent 50%);
+  }
+  & .qhome :is(.dock, .compareStudio, #reviews) {
+    background: var(--midnight);
+    color: white;
+  }
+  & .qhome .storyGrid a {
+    background-color: var(--midnight);
+    border-color: #2677ff40;
+  }
+  & main .hardwareHero,
+  & main > .shell > .shophead:has(> h1):not(.hardwareHero) {
+    background:
+      linear-gradient(100deg, #080b12 8%, #111827ed 46%, #0c2b5445),
+      url(/quanta-hero-1.webp) right center/cover;
+  }
+  & main .hardwareHero .eyebrow {
+    color: var(--cyan);
+  }
+  & main .shop-product.card,
+  & .shoplayout .filters,
+  & main .detailvisual,
+  & .comparison {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--panel-shadow);
+    color: var(--graphite);
+  }
+  & main .shop-product.card {
+    overflow: hidden;
+    min-width: 0;
+  }
+  & main .shop-product .productvisual:not(.uploaded) {
+    background: var(--paper);
+    color: #365882;
+  }
+  & main .shop-product .productvisual img {
+    object-fit: contain;
+  }
+  & main .shop-product .tag {
+    background: #111827e6;
+    color: white;
+    border-radius: 7px;
+  }
+  & main .shop-product h3 {
+    font-size: 16px;
+    line-height: 1.42;
+    color: var(--graphite);
+    letter-spacing: -0.02em;
+    font-weight: 750;
+  }
+  & main .shop-product .spec {
+    color: #53627a;
+  }
+  & main .shop-product .brand,
+  & main .detail .brand {
+    color: #1557c7;
+    font-weight: 700;
+  }
+  & main :is(.shop-product, .detail) .price {
+    color: var(--midnight);
+    font-weight: 800;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    letter-spacing: -0.035em;
+  }
+  & main :is(.shop-product, .detail) .price small {
+    margin: 0;
+    color: #637088;
+    font-weight: 450;
+    letter-spacing: 0;
+    font-size: 13px;
+  }
+  & .saving {
+    color: #104aaf;
+    background: #e9f2ff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 6px;
+    letter-spacing: 0;
+  }
+  & .item-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  & main [data-stock] {
+    font-size: 12px;
+    color: #7c4151;
+    font-weight: 600;
+  }
+  & main [data-stock="true"] {
+    color: #116353;
+  }
+  & [data-stock]:before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  & main .shop-product .iconbtn {
+    color: #324059;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+  }
+  & main .shop-product .iconbtn:is(:hover, [aria-pressed="true"]) {
+    color: #1557c7;
+    border-color: var(--electric);
+    background: #e6efff;
+  }
+  & main .shop-product .addrow .btn {
+    min-height: 44px;
+  }
+  & .shoplayout .filters {
+    padding: 20px;
+  }
+  & .shoplayout .filters label,
+  & .compare-choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    min-height: 32px;
+  }
+  & .shoplayout .filters label:has(:checked) {
+    font-weight: 700;
+    color: #1557c7;
+  }
+  & .shoplayout :is(.select, .search) {
+    background: white;
+    color: var(--graphite);
+    border: 1px solid #ced8e7;
+    border-radius: 10px;
+    min-height: 44px;
+    max-width: 100%;
+  }
+  & .shoplayout .toolbar {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  & .toolbar span {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  & .compare-choice {
+    margin-top: 10px;
+    color: #44556d;
+    font-size: 13px;
+  }
+  & .comparison {
+    padding: 18px;
+    margin-bottom: 22px;
+  }
+  & .comparison h3 {
+    margin: 0 0 12px;
+  }
+  & .comparison > div {
+    display: flex;
+    overflow: auto;
+    gap: 12px;
+  }
+  & .comparison article {
+    flex: 1 0 min(210px, 80%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--paper);
+    padding: 14px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+  }
+  & .comparison ul {
+    padding-left: 16px;
+    margin: 0;
+    line-height: 1.65;
+  }
+  & .comparison button {
+    margin-top: auto;
+    align-self: start;
+    color: #1557c7;
+    background: none;
+    border: 0;
+    padding: 9px 0;
+    font-weight: 650;
+  }
+  & .detail {
+    gap: clamp(20px, 4vw, 64px);
+  }
+  & .detail h1 {
+    font-size: clamp(26px, 2.5vw, 44px);
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+  }
+  & .detail .detailvisual img {
+    object-fit: contain;
+  }
+  & .detail .spec {
+    line-height: 1.65;
+  }
+  & main .configurator {
+    --edge: var(--line);
+    background: white;
+    color: var(--graphite);
+  }
+  & main .configurator :is(.rig-navigation, .rig-inspector, .rig-power) {
+    background: var(--paper);
+  }
+  & main .configurator .rig-stage {
+    background: var(--cobalt);
+  }
+  & main .configurator .rig-checkout strong {
+    font-size: clamp(21px, 2vw, 31px);
+    letter-spacing: -0.045em;
+    color: #1557c7;
+  }
+  & .configurator .rig-navigation button {
+    font-size: 12px;
+    border-radius: 12px;
+    padding: 10px 4px;
+  }
+  &
+    main
+    .configurator
+    :is(
+      .rig-navigation button.active,
+      .rig-option.selected,
+      .rig-option:hover
+    ) {
+    background: #eaf2ff;
+    box-shadow: inset 0 0 0 1.5px var(--electric);
+    color: #104aaf;
+    border-radius: 12px;
+  }
+  & main .configurator .rig-option {
+    border-radius: 12px;
+    border-color: var(--line);
+    box-shadow: var(--panel-shadow);
+  }
+  & .configurator .rig-progress {
+    height: 7px;
+    background: #dce5f5;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  & .configurator .rig-progress span {
+    background: linear-gradient(90deg, var(--electric), var(--cyan));
+  }
+  & .configurator .rig-compatibility {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  & .configurator .rig-compatibility summary {
+    font-size: 14px;
+    cursor: pointer;
+  }
+  @media (max-width: 760px) {
+    & .campaign:before {
+      background: linear-gradient(transparent 84px, var(--midnight) 270px);
+    }
+    & .shoplayout .filters {
+      position: static;
+      max-height: none;
+    }
+    & .shoplayout .filters label {
+      min-height: 38px;
+    }
+    & .toolbar label,
+    & .toolbar .search {
+      width: 100%;
+      min-width: 0;
+    }
+    & .shoplayout .toolbar span {
+      justify-content: space-between;
+      width: 100%;
+    }
+    & .configurator .rig-navigation button {
+      min-width: 82px;
+    }
+    & .hardware-search input,
+    & .shoplayout :is(.search, .select) {
+      font-size: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &
+      :is(
+        .shop-product.card,
+        .btn,
+        .iconbtn,
+        .rig-option,
+        .qparts a,
+        .campaignCopy a
+      ) {
+      transition:
+        box-shadow 0.2s,
+        border-color 0.2s,
+        transform 0.2s,
+        background-color 0.2s;
+    }
+    & main .shop-product.card:is(:hover, :focus-within),
+    & .qhome .qparts a:hover {
+      border-color: #94bfff;
+      box-shadow: 0 14px 34px #2677ff1c;
+      transform: translateY(-3px);
+    }
+    & .btn:active {
+      transform: scale(0.98);
+    }
+  }
+}
+body:not(:has(.admin-app, .admin-login)) {
+  & main .shop-product .productvisual {
+    border-bottom: 1px solid #edf1f7;
+  }
+  & .shoplayout > div {
+    min-width: 0;
+  }
+  & .shoplayout .filter-trigger {
+    display: none;
+  }
+  & .qhome .qstage .preselect {
+    overflow-x: auto;
+    align-items: stretch;
+    scroll-snap-type: x proximity;
+    min-width: 0;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #427acd #111827;
+  }
+  & .qhome .qstage .preselect button {
+    flex: 0 0 200px;
+    scroll-snap-align: start;
+    line-height: 1.4;
+    font-size: 14px;
+    padding: 14px;
+    overflow-wrap: anywhere;
+  }
+  & .qhome .qtabs button {
+    background: #111827;
+    border-color: #ffffff2b;
+  }
+  & .qhome .qtabs button:is([aria-pressed="true"], :hover) {
+    background: #163664;
+    border-color: var(--cyan);
+  }
+  & .configurator .rig-navigation button.active .rig-nav-icon {
+    border-color: #2677ff;
+    color: #1557c7;
+    background: white;
+  }
+  & .configurator .rig-navigation button {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  & main .configurator .qc-viewer .qc-platform {
+    background: #2677ff24;
+    border-color: #50d8ff88;
+    box-shadow:
+      0 0 40px #2677ff66,
+      inset 0 0 24px #2677ff44;
+  }
+  & main .configurator .qc-viewer :is(.qc-controls button, .qc-inspect) {
+    background: #111827ad;
+    border-color: #96cef877;
+  }
+  & main .configurator .rig-compatibility p[data-state="ok"] {
+    color: #116353;
+  }
+  & main .configurator .rig-compatibility p[data-state="warn"] {
+    color: #92480d;
+  }
+  @media (max-width: 900px) {
+    & .configurator .rig-navigation button {
+      min-width: 106px;
+      flex: 0 0 106px;
+      padding-inline: 8px;
+    }
+    & .configurator .rig-navigation {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      gap: 9px;
+    }
+    & .shoplayout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    & .shoplayout .filter-trigger {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #bfd4f9;
+      color: #124fac;
+      background: white;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 650;
+      width: 100%;
+      overflow-wrap: anywhere;
+    }
+    & .shoplayout .filters {
+      display: none;
+    }
+    & .shoplayout .filter-trigger[aria-expanded="true"] + .filters {
+      display: block;
+      position: static;
+    }
+    & .shoplayout .filters .filter-trigger {
+      background: #1557cb;
+      color: white;
+    }
+    & .qhome .qstage .preselect button {
+      flex-basis: 155px;
+      font-size: 13px;
+    }
+  }
+}
+body:not(:has(.admin-app, .admin-login)) {
+  & .qhome .qstage .preselect button {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-height: 6.3em;
+  }
+  & .qhome .qstage .preselect button:focus-visible {
+    outline-offset: -4px;
+  }
+  & .qhome .use-grid button {
+    filter: none;
+    color: var(--cyan);
+  }
+  & .qhome .use-grid button:is(:hover, :focus-visible) {
+    outline-color: var(--electric);
+  }
+  & .configurator .rig-selected button {
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  & .configurator .rig-checkout {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  & .shoplayout .filters label {
+    overflow-wrap: anywhere;
+  }
+  & .shoplayout .filters input {
+    flex-shrink: 0;
+  }
+  & .compare-choice:has(:disabled) {
+    cursor: not-allowed;
+    color: #65748b;
+  }
+  & .shophead > a.spec {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  @media (max-width: 380px) {
+    & header.nav .navlinks {
+      overflow-x: auto;
+      justify-content: flex-start;
+      gap: 15px;
+    }
+    & header.nav .navlinks a {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    & header.nav .logo {
+      font-size: 14px;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    & > header.nav {
+      background: var(--midnight);
+      backdrop-filter: none;
+    }
+  }
+}

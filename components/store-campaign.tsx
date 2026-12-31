@@ -5,7 +5,7 @@ import {ArrowRight,ChevronLeft,ChevronRight,Pause,Play} from "lucide-react";
 import {useEffect,useRef,useState} from "react";
 
 const campaigns=[
- {image:"/studio-desk.webp",label:"Custom gaming PCs",title:"Build your battlestation.",copy:"Start with a processor, pair it with a GPU and see your PC come together in 3D.",cta:"Start building",href:"#build-studio"},
+ {image:"/studio-desk.webp",label:"Custom gaming PCs",title:"POWER YOUR NEXT BUILD.",copy:"Start with a processor, pair it with a GPU and see your PC come together in 3D.",cta:"Start building",href:"#build-studio"},
  {image:"/studio-gear.webp",label:"Gaming peripherals",title:"Make every input count.",copy:"Find a keyboard, mouse and headset to finish your setup.",cta:"Explore accessories",href:"#gear"}
 ];
 export function StoreCampaign({gear}:{gear:boolean}){

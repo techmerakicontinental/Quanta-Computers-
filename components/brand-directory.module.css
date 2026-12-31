@@ -8,8 +8,8 @@
   flex-direction: column;
   overflow: hidden;
   color: white;
-  background: #161e54;
-  border: 1px solid #414f98;
+  background: #111827;
+  border: 1px solid #dce4ef;
   border-radius: 14px;
   transition: transform 0.2s;
 }
@@ -44,19 +44,19 @@
   padding: 13px;
   font-size: 15px;
   font-weight: 600;
-  border-top: 1px solid #374785;
+  border-top: 1px solid #33445e;
   flex: 1;
 }
 .caption small {
   display: block;
-  color: #bcc9ef;
+  color: #c7d7eb;
   font-size: 12px;
   font-weight: 400;
   margin-top: 4px;
 }
 .caption svg {
   flex: none;
-  color: #93b7ff;
+  color: #50d8ff;
 }
 .tools {
   margin: 24px 0;
@@ -64,7 +64,7 @@
   flex-wrap: wrap;
 }
 .tools label {
-  background: #161e54;
+  background: #111827;
   padding: 0 14px;
   border-radius: 10px;
   border: 1px solid #535eaa;
