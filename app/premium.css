@@ -686,3 +686,11 @@ body:not(:has(.admin-app, .admin-login)) {
     }
   }
 }
+body:not(:has(.admin-app,.admin-login)) {
+  & .qhome #components .qparts small { color: #546884; }
+  @media (max-width: 380px) {
+    & header.nav .navlinks { flex-wrap: nowrap; }
+    & #reviews .review-frame > button:first-child { left: -10px; }
+    & #reviews .review-frame > button:last-child { right: -10px; }
+  }
+}
