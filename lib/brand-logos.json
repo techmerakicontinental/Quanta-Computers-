@@ -1,0 +1,342 @@
+{
+  "ADATA": [
+    "adata.webp",
+    false
+  ],
+  "AMD": [
+    "amd.webp",
+    true
+  ],
+  "AOC": [
+    "aoc.webp",
+    false
+  ],
+  "APC": [
+    "apc.webp",
+    false
+  ],
+  "ASRock": [
+    "asrock.webp",
+    false
+  ],
+  "ASUS": [
+    "asus.webp",
+    false
+  ],
+  "AULA": [
+    "aula.webp",
+    false
+  ],
+  "Aarvex": [
+    "aarvex.webp",
+    false
+  ],
+  "Acer": [
+    "acer.webp",
+    false
+  ],
+  "Advantech": [
+    "advantech.webp",
+    false
+  ],
+  "Ant Esports": [
+    "ant-esports.webp",
+    true
+  ],
+  "Apacer": [
+    "apacer.webp",
+    true
+  ],
+  "Apple": [
+    "apple.webp",
+    false
+  ],
+  "Arctic": [
+    "arctic.webp",
+    false
+  ],
+  "BenQ": [
+    "benq.webp",
+    false
+  ],
+  "Biwin": [
+    "biwin.webp",
+    true
+  ],
+  "Broadcom": [
+    "broadcom.webp",
+    false
+  ],
+  "Brother": [
+    "brother.webp",
+    true
+  ],
+  "Cadyce": [
+    "cadyce.webp",
+    false
+  ],
+  "Canon": [
+    "canon.webp",
+    false
+  ],
+  "Circle": [
+    "circle.webp",
+    false
+  ],
+  "Cooler Master": [
+    "cooler-master.webp",
+    false
+  ],
+  "Corsair": [
+    "corsair.webp",
+    false
+  ],
+  "Cougar": [
+    "cougar.webp",
+    false
+  ],
+  "Crucial": [
+    "crucial.webp",
+    false
+  ],
+  "Cybeart": [
+    "cybeart.webp",
+    false
+  ],
+  "CyberPower": [
+    "cyberpower.webp",
+    false
+  ],
+  "D-Link": [
+    "d-link.webp",
+    false
+  ],
+  "DAWG": [
+    "dawg.webp",
+    false
+  ],
+  "DeepCool": [
+    "deepcool.webp",
+    false
+  ],
+  "Dell": [
+    "dell.webp",
+    false
+  ],
+  "EVM": [
+    "evm.webp",
+    false
+  ],
+  "Elgato": [
+    "elgato.webp",
+    false
+  ],
+  "Epson": [
+    "epson.webp",
+    false
+  ],
+  "Frontech": [
+    "frontech.webp",
+    false
+  ],
+  "G.Skill": [
+    "g-skill.webp",
+    false
+  ],
+  "Gigabyte": [
+    "gigabyte.webp",
+    false
+  ],
+  "HP": [
+    "hp.webp",
+    false
+  ],
+  "HPE": [
+    "hpe.webp",
+    false
+  ],
+  "Honeywell": [
+    "honeywell.webp",
+    false
+  ],
+  "HyperX": [
+    "hyperx.webp",
+    false
+  ],
+  "Inno3D": [
+    "inno3d.webp",
+    false
+  ],
+  "Intel": [
+    "intel.webp",
+    false
+  ],
+  "Intex": [
+    "intex.webp",
+    false
+  ],
+  "Jabra": [
+    "jabra.webp",
+    false
+  ],
+  "Jin Office": [
+    "jin-office.webp",
+    false
+  ],
+  "Kingston": [
+    "kingston.webp",
+    false
+  ],
+  "LG": [
+    "lg.webp",
+    false
+  ],
+  "Lenovo": [
+    "lenovo.webp",
+    false
+  ],
+  "Lian Li": [
+    "lian-li.webp",
+    true
+  ],
+  "Logitech": [
+    "logitech.webp",
+    false
+  ],
+  "MOZA": [
+    "moza.webp",
+    true
+  ],
+  "MSI": [
+    "msi.webp",
+    false
+  ],
+  "Matrix": [
+    "matrix.webp",
+    false
+  ],
+  "Meetion": [
+    "meetion.webp",
+    false
+  ],
+  "Microsoft": [
+    "microsoft.webp",
+    false
+  ],
+  "NVIDIA": [
+    "nvidia.webp",
+    false
+  ],
+  "NZXT": [
+    "nzxt.webp",
+    true
+  ],
+  "Next Level Racing": [
+    "next-level-racing.webp",
+    true
+  ],
+  "Noctua": [
+    "noctua.webp",
+    false
+  ],
+  "Numeric": [
+    "numeric.webp",
+    false
+  ],
+  "PNY": [
+    "pny.webp",
+    true
+  ],
+  "Polycom": [
+    "polycom.webp",
+    false
+  ],
+  "Prama": [
+    "prama.webp",
+    false
+  ],
+  "Prolab": [
+    "prolab.webp",
+    false
+  ],
+  "Razer": [
+    "razer.webp",
+    false
+  ],
+  "Royal Kludge": [
+    "royal-kludge.webp",
+    false
+  ],
+  "Samsung": [
+    "samsung.webp",
+    false
+  ],
+  "SanDisk Professional": [
+    "sandisk-professional.webp",
+    false
+  ],
+  "Sapphire": [
+    "sapphire.webp",
+    true
+  ],
+  "Seagate": [
+    "seagate.webp",
+    false
+  ],
+  "Securus": [
+    "securus.webp",
+    false
+  ],
+  "Simagic": [
+    "simagic.webp",
+    false
+  ],
+  "Storite": [
+    "storite.webp",
+    false
+  ],
+  "Super Flower": [
+    "super-flower.webp",
+    false
+  ],
+  "TP-Link": [
+    "tp-link.webp",
+    false
+  ],
+  "TeamGroup": [
+    "teamgroup.webp",
+    false
+  ],
+  "Thermal Grizzly": [
+    "thermal-grizzly.webp",
+    true
+  ],
+  "Thermaltake": [
+    "thermaltake.webp",
+    true
+  ],
+  "Thrustmaster": [
+    "thrustmaster.webp",
+    false
+  ],
+  "ViewSonic": [
+    "viewsonic.webp",
+    false
+  ],
+  "Western Digital": [
+    "western-digital.webp",
+    false
+  ],
+  "XPG": [
+    "xpg.webp",
+    false
+  ],
+  "Zebronics": [
+    "zebronics.webp",
+    false
+  ],
+  "Zotac": [
+    "zotac.webp",
+    false
+  ]
+}

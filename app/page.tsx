@@ -1,3 +1,4 @@
+import {BrandDirectory} from "@/components/brand-directory";import {brandCounts} from "@/lib/brand-counts";
 import {StoreCampaign} from "@/components/store-campaign";
 import "./campaign.css";
 import {starters} from "@/lib/starters";
@@ -14,7 +15,7 @@ import Link from 'next/link';import {ArrowRight,ArrowUpRight} from 'lucide-react
 export default async function Home(){const account=await customer().catch(()=>null);const products=await getProducts().catch(()=>null);if(!products)return <CatalogUnavailable/>;const now=new Date();const banners=await prisma.banner.findMany({where:{active:true,AND:[{OR:[{startsAt:null},{startsAt:{lte:now}}]},{OR:[{endsAt:null},{endsAt:{gte:now}}]}]},orderBy:{position:"asc"}}).catch(()=>[]);
   const featured=[...new Set([...products.filter(p=>!p.sample),...["GPU","CPU","Motherboard","Cooler"].flatMap(category=>products.filter(p=>p.category===category).slice(0,1)),...products])].slice(0,4);
   const gear=products.filter(p=>["Mouse","Keyboard","Headset","Monitor"].includes(p.category));
-  const brands=[...new Set(products.map(p=>p.brand).filter(Boolean))].sort();
+  const brands=brandCounts(products).sort((a,b)=>b.count-a.count).slice(0,6);
   const presets=starters(products);
   const categories=[
     ['CPU','Processors','ryzen-7-7800x3d'],['GPU','Graphics cards','geforce-rtx-4070-super'],
@@ -50,8 +51,8 @@ export default async function Home(){const account=await customer().catch(()=>nu
       {!products.length&&<p>New hardware is coming soon.</p>}
     </section>
 
-    {brands.length>0&&<section className="shell qblock"><div className="qhead"><h2>Shop by brand</h2></div>
-      <div className="brandShelf">{brands.map(brand=><Link key={brand} href={"/shop?brand="+encodeURIComponent(brand)}>{brand}<ArrowUpRight size={14}/></Link>)}</div>
+    {brands.length>0&&<section className="shell qblock"><div className="qhead" style={{flexWrap:"wrap"}}><h2>Shop by brand</h2><Link href="/brands">View all brands <ArrowRight size={16}/></Link></div>
+      <BrandDirectory brands={brands}/>
     </section>}
     {gear.length>0&&<section className="shell qblock" id="gear">
       <div className="qhead"><h2>Gaming gear</h2></div>
@@ -78,3 +79,4 @@ export default async function Home(){const account=await customer().catch(()=>nu
     </section>
     <div className="shell notice">Sample listings and 3D illustrations are for reference. Actual finishes may vary.</div>
     <StoreReviews signedIn={!!account} products={account?products.map(({id,name})=>({id,name})):[]}/></div>}
+
