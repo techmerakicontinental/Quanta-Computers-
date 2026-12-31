@@ -27,7 +27,7 @@ export default async function Home(){const account=await customer().catch(()=>nu
     <StoreCampaign gear={gear.length>0}/>
     <nav className="quickShop" aria-label="Shop by interest">
       <a href="#components">Components</a><a href="#build-studio">Custom PCs</a><Link href="/custom-pcs">Prebuilt PCs</Link>
-      {gear.length>0&&<a href="#gear">Gaming gear</a>}<a href="#pc-inquiry">Request a quote</a>
+      {gear.length>0&&<a href="#gear">Gaming gear</a>}<a href="#customer-build">Customer build</a><a href="#pc-inquiry">Request a quote</a>
     </nav>
     <section className="shell qblock" id="components">
       <div className="qhead"><h2>Components</h2><Link href="/shop">Browse all <ArrowRight size={16}/></Link></div>
@@ -61,7 +61,15 @@ export default async function Home(){const account=await customer().catch(()=>nu
       <div className="grid">{gear.slice(0,4).map(p=><ProductCard key={p.id} product={p}/>)}</div>
     </section>}
     {banners.map(b=><section className="shell section" key={b.id}><div className="banner"><div><h2>{b.title}</h2><p>{b.subtitle}</p>{b.href&&<Link className="btn" href={b.href}>{b.buttonText||"Explore"}</Link>}</div>{b.imageUrl&&<picture>{b.mobileImageUrl&&<source media="(max-width:600px)" srcSet={b.mobileImageUrl}/>}<img src={b.imageUrl} alt={b.title} style={{maxWidth:"45%",maxHeight:200,objectFit:"contain"}}/></picture>}</div></section>)}
-    <CustomerBuild/>
+    <section className="benchStory" id="customer-build">
+<div className="benchHeading"><div><small>Customer showcase / 01</small><h2>Inside a <span>Quanta build.</span></h2></div><p>Explore the finished PC in a 27-second film, then switch to the photos for a closer look at the hardware.</p></div>
+<CustomerBuild/>
+<div className="benchFacts">{[
+["06","RGB fans","Three below the graphics card, two at the side and one at the rear."],
+["03","Radiator fans","A separate row of fans sits above the motherboard."],
+["02","Memory modules","Two illuminated sticks frame the cooling tubes."],
+["01","Pump display","The round screen shows CPU and GPU temperatures."]
+].map(([n,label,copy])=><div key={label}><small>{label}</small><strong>{n}</strong><p>{copy}</p></div>)}</div></section>
     <section className="shell buildStories">
       <div className="qhead"><h2>Inside your build</h2></div>
       <div className="storyGrid">
@@ -69,7 +77,7 @@ export default async function Home(){const account=await customer().catch(()=>nu
         <Link href="/pc-builder"><small>02 / COOLING</small><h3>Make room for airflow.</h3><p>Check cooler height and graphics card length before you settle on a case. Rotate your build to explore the layout.</p><span>Open the 3D builder <ArrowRight size={16}/></span></Link>
       </div>
     </section>
-    <InquiryFlow email={account?.email??""} name={account?.name??""} phone={account?.profile?.phone??""}/>
+
     <section className="shell buildGuide">
       <div><small>BUILD GUIDE</small><h2>Before you order</h2></div>
       <div>{[
@@ -80,5 +88,10 @@ export default async function Home(){const account=await customer().catch(()=>nu
       ].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
     <div className="shell notice">Sample listings and 3D illustrations are for reference. Actual finishes may vary.</div>
-    <StoreReviews signedIn={!!account} products={account?products.map(({id,name})=>({id,name})):[]}/></div>}
+    <div className="buildProof">
+<section className="buildSteps"><small>Custom PC planning</small><h2>From wishlist <span>to parts list.</span></h2>
+<ol>{[["Start with your workload","Name the games or apps you use most. For gaming, include your monitor’s resolution and refresh rate."],["Set a budget","Decide how much to spend on the tower and whether you need a monitor or accessories too."],["Check the fit","Use the builder to check available compatibility details. Confirm case clearance and power requirements before ordering."]].map(([title,body])=><li key={title}><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
+<Link href="/pc-builder">Choose your parts <ArrowRight size={17}/></Link></section>
+<StoreReviews signedIn={!!account} products={account?products.map(({id,name})=>({id,name})):[]}/></div>
+<InquiryFlow email={account?.email??""} name={account?.name??""} phone={account?.profile?.phone??""}/></div>}
 

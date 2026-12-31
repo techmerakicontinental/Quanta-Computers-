@@ -46,9 +46,9 @@ export function InquiryFlow({name="",phone="",email=""}:{email?:string;name?:str
 
   return <section className="shell section use-cases" id="pc-inquiry">
     <div className="sectionhead"><div>
-      <div className="eyebrow">Custom PC recommendations</div>
-      <h2>What will you use your PC for?</h2>
-      <p>Choose a use, then tell us your budget and when you plan to buy.</p>
+      <div className="eyebrow">Request a custom quote</div>
+      <h2>What do you want <span>your PC to do?</span></h2>
+      <p>Choose your main use. Then share your budget and buying timeline so we can recommend parts that suit you.</p>
     </div></div>
     <div className="use-grid">{purposes.map((label,i)=>{
       const Icon=icons[i];

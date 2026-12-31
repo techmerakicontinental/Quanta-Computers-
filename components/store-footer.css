@@ -1,0 +1,146 @@
+.quantaEnd {
+  background: #060911;
+  color: #c7d2e3;
+  padding: 0 var(--gutter);
+  border-top: 1px solid #ffffff20;
+  font-size: 14px;
+  overflow: hidden;
+}
+.quantaEnd > div {
+  max-width: 1440px;
+  margin: auto;
+}
+.quantaEnd :is(small, h3) {
+  font: 600 11px var(--studio);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #76dbff;
+  margin: 0 0 18px;
+}
+.endLead,
+.endParts,
+.endBase {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px 34px;
+  border-bottom: 1px solid #ffffff20;
+  padding: 28px 0;
+}
+.endLead {
+  justify-content: space-between;
+  padding-block: 46px;
+  background: radial-gradient(ellipse at 80% 130%, #2677ff22, transparent 55%);
+}
+.endLead h2 {
+  font-size: clamp(26px, 3vw, 44px);
+  margin: 8px 0 0;
+  color: white;
+  line-height: 1.15;
+}
+.endLead a {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: #1661df;
+  padding: 15px 21px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 650;
+}
+.endGrid {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: 34px;
+  padding: 58px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+.endGrid nav,
+.endCompany address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  line-height: 1.45;
+}
+.endGrid h3 {
+  margin-bottom: 5px;
+}
+.endCompany {
+  overflow-wrap: anywhere;
+}
+.endCompany p {
+  max-width: 310px;
+  line-height: 1.7;
+  color: #adbbd1;
+}
+.endCompany address {
+  font-style: normal;
+  gap: 6px;
+}
+.endName {
+  color: white;
+  font: 800 21px var(--display);
+  letter-spacing: -0.06em;
+}
+.endName span,
+.quantaEnd a:hover {
+  color: #50d8ff;
+}
+.endLead a:hover {
+  background: #2677ff;
+  color: white;
+}
+.endParts small,
+.endBase small {
+  margin: 0;
+}
+.endMark {
+  text-align: center;
+  font: 800 min(19.5vw, 306px)/1.1 var(--display);
+  letter-spacing: -0.075em;
+  padding: 20px 0.07em 28px 0;
+  color: transparent;
+  -webkit-text-stroke: 1px #72baff63;
+  background: linear-gradient(#2677ff1c, transparent);
+  background-clip: text;
+  user-select: none;
+}
+.endBase {
+  justify-content: space-between;
+  border-block: 1px solid #ffffff20;
+  border-bottom: 0;
+  font-size: 12px;
+  color: #a4b3c9;
+  line-height: 1.6;
+}
+@media (max-width: 1000px) {
+  .endGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .endCompany {
+    grid-column: 1/-1;
+  }
+  .endCompany p {
+    max-width: 560px;
+  }
+}
+@media (max-width: 660px) {
+  .endGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 18px;
+    padding-block: 34px;
+  }
+  .endParts {
+    gap: 18px;
+  }
+  .endParts small {
+    width: 100%;
+  }
+  .endBase {
+    gap: 12px;
+  }
+  .endGrid nav {
+    gap: 12px;
+  }
+}
